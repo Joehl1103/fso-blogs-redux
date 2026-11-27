@@ -9,6 +9,10 @@ const supertest = require('supertest')
 
 const api = supertest(app.app)
 
+after(async () => {
+    await mongoose.connection.close()
+})
+
 describe('when there is initially one user in the database', () => {
     beforeEach(async () => {
         await helper.deleteAndCreateRootUser()
@@ -141,6 +145,29 @@ describe('when there is initially one user in the database', () => {
     })
 })
 
-after(async () => {
-    await mongoose.connection.close()
+describe('PUT', () => {
+    describe.only('updating password', () => {
+        let token, user
+        beforeEach(async () => {
+            user = await helper.deleteAndCreateRootUser()
+            token = helper.generateToken()
+
+        })
+
+        test('updating password succeeds with 200', async () => {
+            const userWithUpdatedPassword = {
+                username: user.username,
+                password: 'Anoth3rPassword!'
+            }
+
+            const res = await api
+                .put('/api/users')
+                .send(userWithUpdatedPassword)
+                .set('Authentication',`Bearer: ${token}`)
+
+            assert.equal(res.status,200)
+        })
+    })
 })
+
+

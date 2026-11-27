@@ -24,7 +24,7 @@ const deleteAndCreateRootUser = async () => {
     await User.deleteMany({})
     const passwordHash = await bcrypt.hash(rootUserInfo.password, 10)
     const user = new User({ username: rootUserInfo.username, passwordHash })
-    await user.save()
+    return await user.save()
 }
 
 const deleteAndCreateRootBlogs = async () => {
