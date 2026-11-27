@@ -3,27 +3,28 @@ const usersRouter = require('express').Router()
 const User = require('../models/user')
 
 function validatePassword(password) {
-    return /^(?=.*[A-Z])(?=.*[\d])(?=.*[!*@#$%&]).*$/.test(password)
+    let errors = []
+    if(password.length < 3){
+        errors.push('Password must be at least 3 characters long.')
+    }
+    const hasValidChars = /^(?=.*[A-Z])(?=.*[\d])(?=.*[!*@#$%&]).*$/.test(password)
+    if(!hasValidChars){
+        errors.push('Password must contain at least 1 upper case letter, 1 lower case, and 1 symbol: !@#$%&*.')
+    }
+    return errors
 }
 
 usersRouter.post('/', async (request, response) => {
     const { username, name, password } = request.body
     // password validation
-    if (password.length < 3) {
-        return response
-            .status(400)
-            .json({ error: 'Password must be at least 3 characters long' })
-    }
-    const passwordValidation = validatePassword(password)
-    if (!passwordValidation) {
+    const passwordErrorArray = validatePassword(password)
+    if(passwordErrorArray.length > 0){
         return response
             .status(400)
             .json({
-                error:
-          'Password must contain at least 1 upper case letter, 1 lower case, and 1 symbol: !@#$%&*',
+                error: passwordErrorArray.join(' ')
             })
     }
-
     const saltRounds = 10
     const passwordHash = await bcrypt.hash(password, saltRounds)
 

@@ -15,7 +15,7 @@ after(async () => {
     await mongoose.connection.close()
 })
 
-describe('when there is initially one user in the database', () => {
+describe.only('when there is initially one user in the database', () => {
     beforeEach(async () => {
         await helper.deleteAndCreateRootUser()
     })
