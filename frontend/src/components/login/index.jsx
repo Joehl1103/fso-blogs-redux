@@ -6,6 +6,7 @@ import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
 import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
 import NotificationDisplay from "./../NotificationDisplay.jsx";
+import DemoCredentials from "./DemoCredentials"
 
 const LoginForm = () => {
   const dispatch = useDispatch()
@@ -60,7 +61,7 @@ const LoginForm = () => {
           {isLoading ? 'Loading...' : 'login'}
         </button>
       </form>
-      
+      <DemoCredentials/>
     </div>
     </div>
   );
