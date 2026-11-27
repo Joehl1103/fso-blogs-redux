@@ -1,16 +1,11 @@
 import { test, expect, vi } from "vitest"
-import { render, screen } from "@testing-library/react"
+import { render, screen, within } from "@testing-library/react"
 import { Provider } from "react-redux"
 import App from "../App"
 import store from "../store"
 import { MemoryRouter } from "react-router"
 import usersService from "../services/usersService"
 import blogsService from "../services/blogsService.js"
-
-import * as RR from "react-router"
-import * as RRD from "react-router-dom"
-
-console.log(RR === RRD)
 
 test.only("App on login renders login form and demo credentials", async () => {
     vi.spyOn(usersService, "getUsers").mockResolvedValue([])
@@ -23,4 +18,13 @@ test.only("App on login renders login form and demo credentials", async () => {
             </Provider>
         </MemoryRouter>
     )
+    const loginForm = await screen.getByTestId("login-form")
+    expect(loginForm).toBeVisible()
+    for (const el of ['username','password']){
+        const div = await within(loginForm).getByTestId(el)
+        expect(div).toBeVisible()
+        expect(within(div).getByTestId(`${el}-label`)).toBeVisible()
+        expect(within(div).getByTestId(`${el}-input`)).toBeVisible()
+    }
+    expect(screen.getByTestId('demo-credentials')).toBeVisible()
 })

@@ -5,12 +5,11 @@ export default function PasswordInput({ password, setPassword }) {
   const [visible, setVisible] = useState(false);
 
   return (
-    <div className="">
-      <div className="flex flex-row ml-">
+      <div data-testid="password" className="flex flex-row ml-">
         <div>
-          <label className='' htmlFor="password">Password:</label>
+          <label data-testid="password-label" className='' htmlFor="password">Password:</label>
           <input
-              data-testid="password"
+              data-testid="password-input"
               type={visible ? "text" : "password"}
               value={password}
               placeholder="password"
@@ -23,6 +22,5 @@ export default function PasswordInput({ password, setPassword }) {
           {visible ? <EyeInvisibleOutlined /> : <EyeOutlined />}
         </span>
       </div>
-    </div>
   );
 }

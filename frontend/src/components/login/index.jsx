@@ -36,12 +36,12 @@ const LoginForm = () => {
           <div>Hi there! Welcome to my app! Please log-in:</div>
       </div>
       <NotificationDisplay/>
-      <form onSubmit={handleLogin} className="flex flex-col gap-1 mt-5 items-center">
+      <form data-testid="login-form" onSubmit={handleLogin} className="flex flex-col gap-1 mt-5 items-center">
         <div className="flex flex-col gap-2 ">
-        <div className="labelInputClass">
-          <label className="">Username:</label>
+        <div data-testid="username" className="labelInputClass">
+          <label data-testid="username-label" className="">Username:</label>
           <input
-            data-testid="username"
+            data-testid="username-input"
             type="text"
             value={username}
             name="Username"
