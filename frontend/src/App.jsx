@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import BlogDisplay from "./components/blog-components/BlogDisplay";
 import Blog from './components/blog-components/Blog'
-import LoginForm from "./components/LoginForm";
+import LoginForm from "./components/login/index";
 import { useSelector, useDispatch } from 'react-redux'
 import { setLoggedinUserState, logoutAndClearLoggedinUser } from "./reducers/loggedinUserSlice"
 import { Routes, Route, Navigate } from 'react-router-dom'

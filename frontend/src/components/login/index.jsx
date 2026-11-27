@@ -1,11 +1,11 @@
 import { useState } from "react";
 import PasswordInput from "./PasswordInput";
-import { setNotificationAndTimeout } from "../reducers/notificationSlice";
+import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
 import { useDispatch } from "react-redux";
-import { loginAndSetLoggedinUser } from '../reducers/loggedinUserSlice.js'
-import { setTimeoutForLogout } from "../utils/helper.js";
+import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
+import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
-import NotificationDisplay from "./NotificationDisplay.jsx";
+import NotificationDisplay from "./../NotificationDisplay.jsx";
 
 const LoginForm = () => {
   const dispatch = useDispatch()
