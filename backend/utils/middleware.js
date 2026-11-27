@@ -12,12 +12,9 @@ const tokenExtractor = (request, response, next) => {
 }
 
 const userExtractor = async (request, response, next) => {
-    console.log('entering user extractor')
     if (!request.token) {
-        console.log('no token')
         return response.status(401).json({ error: 'no token' })
     }
-    console.log('token', request.token)
     const decodedToken = jwt.verify(request.token, process.env.SECRET)
     const user = await User.findById(decodedToken.id)
     request.user = user
@@ -50,4 +47,29 @@ const errorHandler = (error, request, response, next) => {
     return response.status(401).json({ error: `${error.message}` })
 }
 
-module.exports = { errorHandler, tokenExtractor, userExtractor }
+function validatePassword(password) {
+    let errors = []
+    if(password.length < 3){
+        errors.push('Password must be at least 3 characters long.')
+    }
+    const hasValidChars = /^(?=.*[A-Z])(?=.*[\d])(?=.*[!*@#$%&]).*$/.test(password)
+    if(!hasValidChars){
+        errors.push('Password must contain at least 1 upper case letter, 1 lower case, and 1 symbol: !@#$%&*.')
+    }
+    return errors
+}
+
+function validatePasswordMiddleware(req,res,next){
+    const password = req.body.password
+    const passwordErrorArray = validatePassword(password)
+    if(passwordErrorArray.length > 0){
+        return res
+            .status(400)
+            .json({
+                error: passwordErrorArray.join(' ')
+            })
+    }
+    next()
+}
+
+module.exports = { errorHandler, tokenExtractor, userExtractor, validatePasswordMiddleware }

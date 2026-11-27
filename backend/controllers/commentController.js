@@ -3,7 +3,6 @@ const Comment = require('../models/comment')
 const middleware = require('../utils/middleware')
 
 commentsRouter.get('/', async (request, response) => {
-    console.log('entering get for comments')
     const comments = await Comment.find({})
         .populate('user', { _id: 1, username: 1 })
         .populate('blog', { _id: 1 })
@@ -11,7 +10,6 @@ commentsRouter.get('/', async (request, response) => {
 })
 
 commentsRouter.post('/', middleware.userExtractor, async (request, response) => {
-    console.log('entering post for comments')
     let { content, date, blogId } = request.body
     const user = request.user
     const comment = new Comment({
@@ -27,7 +25,6 @@ commentsRouter.post('/', middleware.userExtractor, async (request, response) => 
 
 commentsRouter.delete('/:id', async (request, response) => {
     const id = request.params.id
-    console.log('id in delete',id)
     try {
         await Comment.deleteOne({ _id: id })
     } catch (e){

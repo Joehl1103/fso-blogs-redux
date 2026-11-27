@@ -13,10 +13,7 @@ const checkAndCreateUser = async (genericUser) => {
     const response = await api.get('/api/users')
 
     if (response.body.length === 0) {
-        console.log('no users in test database')
         await api.post('/api/users', genericUser)
-
-        console.log('user created')
     }
 }
 
@@ -30,10 +27,7 @@ const checkAndCreateBlog = async (genericBlog) => {
     const response = await api.get('/api/blogs')
 
     if (response.body.length === 0) {
-        console.log('no blogs in test database')
         await api.post('/api/users', genericBlog)
-
-        console.log('blog created')
     }
 }
 

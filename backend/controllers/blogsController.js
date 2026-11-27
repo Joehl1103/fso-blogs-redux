@@ -1,9 +1,5 @@
 const blogsRouter = require('express').Router()
 const Blog = require('../models/blog')
-const User = require('../models/user')
-const jwt = require('jsonwebtoken')
-const helper = require('../tests/test_helper')
-const blog = require('../models/blog')
 const middleware = require('../utils/middleware')
 
 blogsRouter.get('/', async (request, response) => {
@@ -12,26 +8,19 @@ blogsRouter.get('/', async (request, response) => {
 })
 
 blogsRouter.post('/', middleware.userExtractor, async (request, response) => {
-    console.log('ENTERING BLOGS POST')
-
     let body = request.body
-    console.log('body in post', body)
     const user = request.user
     if (!user) {
-        console.log('user is missing')
         return response.status(400).json({ error: 'userId missing or not valid' })
     }
 
     if (!body.author && !body.title) {
-        console.log('no author and title')
         response.status(400).send('author and title are missing')
         return
     } else if (!body.author && body.title) {
-        console.log('no author')
         response.status(400).send('author is missing')
         return
     } else if (body.author && !body.title) {
-        console.log('no title')
         response.status(400).send('no title')
         return
     }
@@ -59,32 +48,22 @@ blogsRouter.delete(
     '/:id',
     middleware.userExtractor,
     async (request, response) => {
-        console.log('params', request.params)
         const blogId = request.params.id
         if (!blogId) {
-            console.log('no id')
             return response.status(400).send('id not found in request')
         }
-        console.log('blogid ok. hitting findById')
         let blogToBeDeleted
         try {
             blogToBeDeleted = await Blog.findById(blogId)
         } catch (e) {
-            console.log(`Error deleting blog: ${e.message}`)
             return response.status(500).json({ Error: e.message })
         }
         if (!blogToBeDeleted) {
-            console.log('no blog to be deleted')
             return response.status(404).send('no blog found')
         }
         const userId = request.user._id.toString()
-        // console.log(`userId if of type ${typeof userId}: ${userId}`)
-        // console.log(`blogToBeDeleted user id is of type ${typeof blogToBeDeleted.user}`)
 
         if (userId !== blogToBeDeleted.user.toString()) {
-            console.log(
-                `user id ${userId} is NOT equal to blog user ${blogToBeDeleted.user} `,
-            )
             return response
                 .status(400)
                 .json({
@@ -92,14 +71,10 @@ blogsRouter.delete(
             '`user id ${user} is NOT equal to blog user ${blogToBeDeleted.user} `',
                 })
         }
-        const blogUser = blogToBeDeleted.user.toString()
-        console.log('blogToBeDeleted', blogToBeDeleted)
-        console.log('blogUser', blogUser)
         try {
             await Blog.deleteOne({ _id: blogId })
-            console.log('succesfully deleted!')
             return response.status(204).send('blog successfully deleted')
-        } catch (e) {
+        } catch {
             return response.status(500).json({ error: 'error while deleting' })
         }
     },

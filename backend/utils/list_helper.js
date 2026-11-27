@@ -1,12 +1,4 @@
 const _ = require('lodash')
-const supertest = require('supertest')
-const app = require('../app')
-const bcrypt = require('bcrypt')
-const blogs = require('./blogs.json')
-const User = require('../models/user')
-const jwt = require('jsonwebtoken')
-
-const api = supertest(app)
 
 const dummy = (blogs) => {
     return 1

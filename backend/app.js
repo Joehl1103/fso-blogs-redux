@@ -39,7 +39,7 @@ app.use(
 const dbConnect = mongoose
     .connect(config.MONGODB_URI)
     .then(() => {
-        console.log(`Connected to database at url ${config.MONGODB_URI}`)
+        console.log('Connected to database')
     })
     .catch((error) => {
         console.error(`Error connecting to database: ${error.message}`)

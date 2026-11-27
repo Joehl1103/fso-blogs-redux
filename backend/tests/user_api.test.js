@@ -2,7 +2,6 @@ const mongoose = require('mongoose')
 const { describe, test, beforeEach, after } = require('node:test')
 const assert = require('node:assert')
 const bcrypt = require('bcrypt')
-const User = require('../models/user')
 const helper = require('./test_helper')
 const app = require('../app')
 const supertest = require('supertest')
@@ -20,7 +19,7 @@ describe('when there is initially one user in the database', () => {
         await helper.deleteAndCreateRootUser()
     })
 
-    test.only('creation succeeds with a fresh username and validation requirements', async () => {
+    test('creation succeeds with a fresh username and validation requirements', async () => {
         let usersAtStart = await helper.usersInDb()
 
         const newUser = {
@@ -28,8 +27,6 @@ describe('when there is initially one user in the database', () => {
             name: 'Joe Loomis',
             password: CORRECT_PASSWORD
         }
-
-        console.log('newUser',newUser)
 
         await api
             .post('/api/users')
@@ -125,25 +122,34 @@ describe('when there is initially one user in the database', () => {
 
 describe('PUT', () => {
     describe('updating password', () => {
-        let token, user
+        async function updatePassword(user,id){
+            return await api
+                .put(`/api/users/${id}`)
+                .send(user)
+        }
+        let user,userWithUpdatedPassword
         beforeEach(async () => {
             user = await helper.deleteAndCreateRootUser()
-            token = helper.generateToken()
-
-        })
-
-        test('updating password succeeds with 200', async () => {
-            const userWithUpdatedPassword = {
+            userWithUpdatedPassword = {
                 username: user.username,
                 password: ANOTHER_PASSWORD
             }
+        })
 
-            const res = await api
-                .put(`/api/users/${user._id}`)
-                .send(userWithUpdatedPassword)
-                .set('Authentication',`Bearer: ${token}`)
-
+        test('updating password succeeds with 200 and returns new user', async () => {
+            const res = await updatePassword(userWithUpdatedPassword,user._id)
             assert.equal(res.status,200)
+            const samePassword = await bcrypt.compare(userWithUpdatedPassword.password,res.body.passwordHash)
+            assert.notEqual(user.passwordHash,res.body.passwordHash)
+            assert.equal(samePassword,true)
+        })
+        test('user can login with updated password',async () => {
+            await updatePassword(userWithUpdatedPassword,user._id)
+            const res = await api
+                .post('/api/login')
+                .send(userWithUpdatedPassword)
+            assert.equal(res.status,200)
+
         })
     })
 })

@@ -4,12 +4,7 @@ const mongoose = require('mongoose')
 const supertest = require('supertest')
 const app = require('../app')
 const helper = require('./test_helper')
-const Blog = require('../models/blog')
-const User = require('../models/user')
-const bcrypt = require('bcrypt')
 const api = supertest(app.app)
-
-console.log('top of blog api test')
 
 before(async () => {
     await app.dbConnect
@@ -24,14 +19,12 @@ beforeEach(async () => {
 
 test('get all blogs', async () => {
     const response = await api.get('/api/blogs')
-    console.log(response.body)
     const initialBlogs = await helper.getInitialBlogs()
     assert.strictEqual(response.body.length, initialBlogs.length)
 })
 
 test('name of id equals `id`', async () => {
     const response = await api.get('/api/blogs')
-    console.log(response.body)
     assert.ok(Object.hasOwn(response.body[0], 'id'))
 })
 
@@ -138,8 +131,6 @@ test.describe('that missing title and author give bad request and message test s
 
 describe('deleting tests', () => {
     test('that deleting test successfully gives 204 bad request', async () => {
-        const userResponse = await api.get('/api/users').expect(200)
-
         let firstBlogIdObject
         try {
             firstBlogIdObject = await helper.getFirstBlogId()
@@ -153,7 +144,7 @@ describe('deleting tests', () => {
             .expect(200)
 
         const token = loginResponse.body.token
-        const deleteResponse = await api
+        await api
             .delete(`/api/blogs/${firstBlogId}`)
             .set('Authorization', `Bearer ${token}`)
             .expect(204)
@@ -203,7 +194,5 @@ describe('updating test', () => {
 })
 
 after(async () => {
-    console.log('closing connection')
     await mongoose.connection.close()
-    console.log('connection closed')
 })
