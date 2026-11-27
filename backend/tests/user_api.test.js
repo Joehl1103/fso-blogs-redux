@@ -15,12 +15,12 @@ after(async () => {
     await mongoose.connection.close()
 })
 
-describe.only('when there is initially one user in the database', () => {
+describe('when there is initially one user in the database', () => {
     beforeEach(async () => {
         await helper.deleteAndCreateRootUser()
     })
 
-    test('creation succeeds with a fresh username and validation requirements', async () => {
+    test.only('creation succeeds with a fresh username and validation requirements', async () => {
         let usersAtStart = await helper.usersInDb()
 
         const newUser = {

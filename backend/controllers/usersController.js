@@ -14,6 +14,11 @@ function validatePassword(password) {
     return errors
 }
 
+async function encryptPassword(password){
+    const saltRounds = 10
+    return await bcrypt.hash(password, saltRounds)
+}
+
 usersRouter.post('/', async (request, response) => {
     const { username, name, password } = request.body
     // password validation
@@ -25,8 +30,8 @@ usersRouter.post('/', async (request, response) => {
                 error: passwordErrorArray.join(' ')
             })
     }
-    const saltRounds = 10
-    const passwordHash = await bcrypt.hash(password, saltRounds)
+
+    const passwordHash = await encryptPassword(password)
 
     const user = new User({
         username,
