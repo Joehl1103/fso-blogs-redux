@@ -26,5 +26,6 @@ test.only("App on login renders login form and demo credentials", async () => {
         expect(within(div).getByTestId(`${el}-label`)).toBeVisible()
         expect(within(div).getByTestId(`${el}-input`)).toBeVisible()
     }
+    expect(within(loginForm).getByTestId('login-button')).toBeVisible()
     expect(screen.getByTestId('demo-credentials')).toBeVisible()
 })
