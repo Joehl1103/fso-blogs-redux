@@ -39,7 +39,7 @@ const Nav = ({ loggedinUser }) => {
                         </div>
                     </nav>
                 </div>
-                <div className="grow-1 place-content-center justify-center bg-slate-200 p-2">
+                <div className="grow place-content-center justify-center bg-slate-200 p-2">
                 Logged in as <b>{loggedinUser.username}</b>{" "}
                 </div>
                 <div className="basis-1/8 place-content-center p-1 bg-slate-200">
