@@ -31,9 +31,9 @@ dist-ssr
 node_modules
 
 # Playwright
-/test-results/
-/playwright-report/
-/blob-report/
+playwright-testing/test-results/
+playwright-testing/playwright-report/
+blob-report/
 /playwright/.cache/
 
 # App data
@@ -41,3 +41,5 @@ notes.md
 user-credentials.md
 .vercel
 rest
+# misc
+.claude

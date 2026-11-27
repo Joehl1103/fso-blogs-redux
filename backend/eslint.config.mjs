@@ -14,7 +14,7 @@ export default defineConfig([
     },
     plugins: {
       js,
-      stylistic: stylistic,
+      "@stylistic": stylistic,
     },
     extends: ["js/recommended"],
     rules: {

@@ -16,7 +16,8 @@
     "start:test": "NODE_ENV=test node --watch index.js",
     "start:test:playwright": "NODE_ENV=test node index.js",
     "dev": "NODE_ENV=development node --watch index.js",
-    "prettier-watch": "onchange \"**/*\" -- prettier --write --ignore-unknown {{changed}}"
+    "prettier-watch": "onchange \"**/*\" -- prettier --write --ignore-unknown {{changed}}",
+	"lint": "npx eslint ."
   },
   "repository": {
     "type": "git",
