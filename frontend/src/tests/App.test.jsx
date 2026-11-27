@@ -39,10 +39,10 @@ describe("login page", () => {
 
     test("demo credentials includes a test credential toggle with password",async () => {
         const demoCredentials = screen.getByTestId("demo-credentials")
-        const dcToggleButton = within(demoCredentials).getByRole("button", { name: "dc-dev-toggle"} ) 
+        const dcToggleButton = within(demoCredentials).getByTestId("dc-dev-toggle")
         expect(dcToggleButton).toBeVisible()
         await user.click(dcToggleButton)
-        const dcDevPwInput = screen.getByRole("input", { name: "dc-dev-pw-input"}) 
+        const dcDevPwInput = screen.getByRole("input", { name: "dc-dev-pw-input"})
         expect(dcDevPwInput).toBeVisible()
         await user.type(dcDevPwInput,process.env.DC_DEV_PW)
         expect(screen.getByTestId("dc-dev-alert")).toBeVisible()
