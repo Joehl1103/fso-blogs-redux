@@ -8,6 +8,8 @@ const app = require('../app')
 const supertest = require('supertest')
 
 const api = supertest(app.app)
+const CORRECT_PASSWORD = process.env.TEST_USER_PASSWORD
+const ANOTHER_PASSWORD = process.env.ANOTHER_PASSWORD
 
 after(async () => {
     await mongoose.connection.close()
@@ -19,20 +21,17 @@ describe('when there is initially one user in the database', () => {
     })
 
     test('creation succeeds with a fresh username and validation requirements', async () => {
-        let usersAtStart = undefined
-        try {
-            usersAtStart = await helper.usersInDb()
-        } catch (e) {
-            console.log('error message: ', e.message)
-        }
+        let usersAtStart = await helper.usersInDb()
 
         const newUser = {
             username: 'jaloomis',
             name: 'Joe Loomis',
-            password: process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+            password: CORRECT_PASSWORD
         }
 
-        const response = await api
+        console.log('newUser',newUser)
+
+        await api
             .post('/api/users')
             .send(newUser)
             .expect(201)
@@ -45,18 +44,11 @@ describe('when there is initially one user in the database', () => {
         assert(usernames.includes(newUser.username))
     })
 
-    test.only('creation fails with a fresh username and short username', async () => {
-        let usersAtStart = undefined
-        try {
-            usersAtStart = await helper.usersInDb()
-        } catch (e) {
-            console.log('error message: ', e.message)
-        }
-
+    test('creation fails with a fresh username and short username', async () => {
         const newUser = {
             username: 'ja',
             name: 'Joe Loomis',
-            password: process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+            password: CORRECT_PASSWORD,
         }
 
         const response = await api
@@ -73,17 +65,10 @@ describe('when there is initially one user in the database', () => {
     })
 
     test('creation fails with a fresh username and username with space', async () => {
-        let usersAtStart = undefined
-        try {
-            usersAtStart = await helper.usersInDb()
-        } catch (e) {
-            console.log('error message: ', e.message)
-        }
-
         const newUser = {
             username: 'joe loomis',
             name: 'Joe Loomis',
-            password: process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+            password: CORRECT_PASSWORD,
         }
 
         const response = await api
@@ -98,13 +83,6 @@ describe('when there is initially one user in the database', () => {
     })
 
     test('creation fails with a fresh username and incorrect password validation requirements', async () => {
-        let usersAtStart = undefined
-        try {
-            usersAtStart = await helper.usersInDb()
-        } catch (e) {
-            console.log('error message: ', e.message)
-        }
-
         const newUser = {
             username: 'jaloomis',
             name: 'Joe Loomis',
@@ -130,7 +108,7 @@ describe('when there is initially one user in the database', () => {
         const newUser = {
             username: 'rootey',
             name: 'superuser',
-            password: process.env.TEST_USER_PASSWORD || 'TestPassword123!',
+            password: CORRECT_PASSWORD,
         }
 
         const result = await api
@@ -146,7 +124,7 @@ describe('when there is initially one user in the database', () => {
 })
 
 describe('PUT', () => {
-    describe.only('updating password', () => {
+    describe('updating password', () => {
         let token, user
         beforeEach(async () => {
             user = await helper.deleteAndCreateRootUser()
@@ -157,11 +135,11 @@ describe('PUT', () => {
         test('updating password succeeds with 200', async () => {
             const userWithUpdatedPassword = {
                 username: user.username,
-                password: 'Anoth3rPassword!'
+                password: ANOTHER_PASSWORD
             }
 
             const res = await api
-                .put('/api/users')
+                .put(`/api/users/${user._id}`)
                 .send(userWithUpdatedPassword)
                 .set('Authentication',`Bearer: ${token}`)
 
