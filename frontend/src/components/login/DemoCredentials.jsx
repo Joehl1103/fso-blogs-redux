@@ -12,16 +12,17 @@ const DemoCredentials = () => {
     const [demoCredPassword,setDemoCredPassword] = useState()
     const [devPw,setDevPw] = useState("")
     const [devPwOk,setDevPwOk] = useState(false)
+
     const content = {
-        enabled: {
+        prod: {
             demoCredentialHeader: "Demo credentials dev:",
             username: "genericuser",
             password: "Generic1!"
         },
-        disabled: {
+        dev: {
             demoCredentialHeader: "Demo credentials:",
-            username: "genericuser",
-            password: "Generic1!"
+            username: "DEV",
+            password: "DEV"
         }
     }
 
@@ -33,8 +34,12 @@ const DemoCredentials = () => {
 
     function handleDevPwCheck(){
         console.log('devPw',devPw)
-        if(devPw === import.meta.env.DC_DEV_PW){
+        if(devPw === import.meta.env.VITE_DC_DEV_PW){
             setDevPwOk(true)
+            console.log(devPwOk)
+        } else{
+            setDevPwOk(false)
+            setDevPw("")
         }
     }
 
@@ -49,8 +54,8 @@ const DemoCredentials = () => {
 
     useEffect(() => {
         !enabled ?
-            setContent(content.disabled) :
-            devPwOk ? setContent(content.enabled) : null
+            setContent(content.prod) :
+            devPwOk ? setContent(content.dev) : null
     },[enabled,devPwOk])
 
     return (
@@ -67,11 +72,12 @@ const DemoCredentials = () => {
                     />
                 </Flex>
                 {enabled && 
-                    <Flex direction="row" gap="2" align="center" >
-                        devPw: {devPw}
-                        <PasswordInput password={devPw} setPassword={setDevPw}/>
-                        <IconButton size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
-                        {devPwOk && <Credentials/>}
+                    <Flex direction="column">
+                        <Flex direction="row" gap="2" align="center" >
+                            <PasswordInput password={devPw} setPassword={setDevPw}/>
+                            <IconButton size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
+                        </Flex>
+                            {devPwOk && <Credentials/>}
                     </Flex>
                 }
                 {!enabled && <Credentials/>}
