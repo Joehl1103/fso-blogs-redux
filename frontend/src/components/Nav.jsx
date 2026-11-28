@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
-import { Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
-import { SunIcon, MoonIcon,ExitIcon } from "@radix-ui/react-icons"
+import { AlertDialog, Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
+import { SunIcon, MoonIcon, ExitIcon, CheckIcon, Cross2Icon } from "@radix-ui/react-icons"
 import { NAV_MODE } from '../App'
 
 const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
@@ -11,18 +11,39 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
     const navigate = useNavigate()
 
     const handleLogout = () => {
-        if (window.confirm("Are you sure that you want to logout?")) {
-            dispatch(logoutAndClearLoggedinUser())
-            navigate('/login')
-        }
+        dispatch(logoutAndClearLoggedinUser())
+        navigate('/login')
     }
 
     function handleToggle(){
         setAppearance(prev => prev === 'light' ? 'dark' : 'light')
     }
 
+    function Logout(){
+        return (
+            <AlertDialog.Root>
+                <AlertDialog.Trigger>
+                    <IconButton size="1" ><ExitIcon size="1"/></IconButton>
+                </AlertDialog.Trigger>
+                <AlertDialog.Content>
+                    <Flex gap="3" justify="center">
+                        <AlertDialog.Description>
+                            "Are you sure that you want to logout?"
+                        </AlertDialog.Description>
+                        <AlertDialog.Cancel color="gray">
+                            <IconButton size="1"><Cross2Icon/></IconButton>
+                        </AlertDialog.Cancel>
+                        <AlertDialog.Action size="1" color="red">
+                            <IconButton onClick={handleLogout}><CheckIcon/></IconButton>
+                        </AlertDialog.Action>
+                    </Flex>
+                </AlertDialog.Content>
+            </AlertDialog.Root>
+        )
+    }
+
     return (
-        <Grid columns="minmax(0,1fr) auto minmax(0,1fr)" Flex direction="row" gap="2">
+        <Grid columns="minmax(0,1fr) auto minmax(0,1fr)">
             <Box>
                 {appearance === "light" 
                     ? <Button size="1" onClick={handleToggle}><MoonIcon/></Button>
@@ -41,7 +62,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                     </TabNav.Root>
                     <Flex gap="2" align="center" justify="end">
                         <Text size="1">Logged in as <Strong>{loggedinUser.username}</Strong></Text>
-                        <IconButton size="1" onClick={handleLogout}><ExitIcon size="1"/></IconButton>
+                        <Logout/>
                     </Flex>
                 </Box>
             }

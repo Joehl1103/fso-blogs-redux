@@ -44,11 +44,10 @@ const App = () => {
     return (
         <Theme
                 appearance={appearance}
-                accentColor="ruby"
-                grayColor="amber"
+                accentColor="bronze"
             >
-            <Flex direction="column" style={{ minHeight: "100vh" }}>
-                <Section position="sticky" top="0" height="5em" padding="1em" size="1" py="2" style={{  zIndex: 10 }} >
+            <Flex direction="column" p="0" m="0" style={{ minHeight: "100vh" }}>
+                <Section position="sticky" top="0" height="4em" padding="1em" size="1" py="2" px="2" style={{  zIndex: 10, background: "var(--accent-4)" }} >
                     {loggedinUser.token.length === 0 ?
                         (<Nav 
                             mode={NAV_MODE.LOG_OUT} 
@@ -87,7 +86,7 @@ const App = () => {
                         }/>
                     </Routes>
                 </Section>
-                <Section align="center" justify="center" py="2em">
+                <Section align="center" justify="center" py="2em" style={{ background: "var(--accent-3)"}}>
                     <Footer/>
                 </Section>
             </Flex>
