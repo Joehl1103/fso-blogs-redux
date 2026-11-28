@@ -1,5 +1,5 @@
 import { useState } from "react";
-import PasswordInput from "./PasswordInput";
+import PasswordInput from "../Util/PasswordInput";
 import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
 import { useDispatch } from "react-redux";
 import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
@@ -7,8 +7,7 @@ import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
 import NotificationDisplay from "./../NotificationDisplay.jsx";
 import DemoCredentials from "./DemoCredentials"
-import { Box, Button, Text, TextField, Flex } from "@radix-ui/themes"
-
+import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
 const LoginForm = () => {
     const dispatch = useDispatch()
     const [username, setUsername] = useState('')
@@ -45,25 +44,23 @@ const LoginForm = () => {
             </Box>
             <NotificationDisplay/>
             <form data-testid="login-form" onSubmit={handleLogin}>
-                <Box>
-                    <Flex style={comboBoxStyles} data-testid="username">
-                        <Text as="label" data-testid="username-label">Username:</Text>
-                        <TextField.Root
-                            data-testid="username-input"
-                            type="text"
-                            value={username}
-                            name="Username"
-                            placeholder="username"
-                            onChange={({ target }) => setUsername(target.value)}
-                        />
-                    </Flex>
-                    <Flex style={comboBoxStyles}>
-                        <PasswordInput
-                            data-testid="password"
-                            password={password}
-                            setPassword={setPassword} />
-                    </Flex>
-                </Box>
+                <Grid columns="max-content 10rem" gap="2" align="center">
+                    <Text as="label" data-testid="username-label">Username:</Text>
+                    <TextField.Root
+                        data-testid="username-input"
+                        type="text"
+                        value={username}
+                        name="Username"
+                        placeholder="username"
+                        onChange={({ target }) => setUsername(target.value)}
+                        style={{ width: "10rem" }}
+                    />
+                    <Text as="label" data-testid="username-label">Password:</Text>
+                    <PasswordInput
+                        data-testid="password"
+                        password={password}
+                        setPassword={setPassword} />
+                </Grid>
                 <Button type="submit" data-testid="login-button" disabled={isLoading}>
                     {isLoading ? 'Loading...' : 'login'}
                 </Button>

@@ -1,16 +1,16 @@
 import { useState,useEffect } from "react";
-import BlogDisplay from "./components/blog-components/BlogDisplay";
-import Blog from './components/blog-components/Blog'
+import BlogDisplay from "./components/Blogs/BlogDisplay";
+import Blog from './components/Blogs/Blog'
 import LoginForm from "./components/login/index";
 import { useSelector, useDispatch } from 'react-redux'
 import { setLoggedinUserState, logoutAndClearLoggedinUser } from "./reducers/loggedinUserSlice"
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { initializeUsers } from "./reducers/usersSlice";
 import { initializeBlogs } from "./reducers/blogSlice";
-import UserView from './components/users/UserView'
-import User from './components/users/User'
-import RootRedirect from "./components/route-components/RootRedirect";
-import ProtectedRoute from "./components/route-components/ProtectedRoute";
+import UserView from './components/Users/UserView'
+import User from './components/Users/User'
+import RootRedirect from "./components/Routes/RootRedirect";
+import ProtectedRoute from "./components/Routes/ProtectedRoute";
 import { setToken } from "./reducers/tokenSlice";
 import Nav from './components/Nav'
 import Footer from './components/Footer'

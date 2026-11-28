@@ -3,7 +3,7 @@ import { render, fireEvent, screen } from '@testing-library/react'
 import { Provider } from 'react-redux'
 import { configureStore } from '@reduxjs/toolkit'
 
-import BlogForm from './../components/blog-components/BlogForm'
+import BlogForm from './../components/Blogs/BlogForm'
 import blogInfoReducer from '../reducers/blogInfoSlice.js'
 import tokenReducer from '../reducers/tokenSlice.js'
 

@@ -5,7 +5,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { useParams, useNavigate } from "react-router-dom";
 import { deleteBlog, upLike } from "../../reducers/blogSlice";
 import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
-import RootRedirect from "../route-components/RootRedirect";
+import RootRedirect from "../Routes/RootRedirect";
 import commentsService from '../../services/commentsService'
 import { Link } from 'react-router-dom'
 import { Box, Button, Em, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea } from "@radix-ui/themes"

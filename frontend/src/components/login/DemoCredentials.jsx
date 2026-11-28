@@ -4,7 +4,7 @@ import { faDev } from "@fortawesome/free-brands-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Box, Text, Flex, Switch, TextField, IconButton } from "@radix-ui/themes"
 import styles from "./DemoCredentials.module.css"
-import PasswordInput from "./PasswordInput";
+import PasswordInput from "./../Util/PasswordInput";
 
 const DemoCredentials = () => {
     const [enabled,setEnabled] = useState(false)
