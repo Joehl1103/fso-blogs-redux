@@ -7,7 +7,7 @@ import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
 import NotificationDisplay from "./../NotificationDisplay.jsx";
 import DemoCredentials from "./DemoCredentials"
-import { Box, Button, Text, TextField } from "@radix-ui/themes"
+import { Box, Button, Text, TextField, Flex } from "@radix-ui/themes"
 
 const LoginForm = () => {
     const dispatch = useDispatch()
@@ -30,15 +30,23 @@ const LoginForm = () => {
             setIsLoading(false)
         }
     }
+
+    const comboBoxStyles = {
+        display: "flex",
+        flexDirection: "row",
+        gap: "0.5em",
+        alignItems: "end"
+
+    }
     return (
-        <Box>
+        <Flex direction="column" align="center" justify="center">
             <Box>
                 <Box>Hi there! Welcome to my app! Please log-in:</Box>
             </Box>
             <NotificationDisplay/>
             <form data-testid="login-form" onSubmit={handleLogin}>
                 <Box>
-                    <Box data-testid="username">
+                    <Flex style={comboBoxStyles} data-testid="username">
                         <Text as="label" data-testid="username-label">Username:</Text>
                         <TextField.Root
                             data-testid="username-input"
@@ -48,20 +56,20 @@ const LoginForm = () => {
                             placeholder="username"
                             onChange={({ target }) => setUsername(target.value)}
                         />
-                    </Box>
-                    <Box>
+                    </Flex>
+                    <Flex style={comboBoxStyles}>
                         <PasswordInput
                             data-testid="password"
                             password={password}
                             setPassword={setPassword} />
-                    </Box>
+                    </Flex>
                 </Box>
                 <Button type="submit" data-testid="login-button" disabled={isLoading}>
                     {isLoading ? 'Loading...' : 'login'}
                 </Button>
             </form>
             <DemoCredentials/>
-        </Box>
+        </Flex>
     );
 };
 

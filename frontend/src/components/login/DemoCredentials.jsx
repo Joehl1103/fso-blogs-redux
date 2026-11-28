@@ -1,15 +1,18 @@
 import { useState, useEffect } from "react"
-import { EyeOpenIcon, EyeNoneIcon } from "@radix-ui/react-icons"
+import { EyeOpenIcon, EyeNoneIcon, CheckIcon } from "@radix-ui/react-icons"
 import { faDev } from "@fortawesome/free-brands-svg-icons"  
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Box, Text, Flex, Switch, TextField } from "@radix-ui/themes"
-
+import { Box, Text, Flex, Switch, TextField, IconButton } from "@radix-ui/themes"
+import styles from "./DemoCredentials.module.css"
+import PasswordInput from "./PasswordInput";
 
 const DemoCredentials = () => {
     const [enabled,setEnabled] = useState(false)
+    const [hidden,setHidden] = useState(true)
     const [demoCredentialHeader,setDemoCredentialHeader] = useState()
     const [username, setUsername] = useState()
     const [password,setPassword] = useState()
+    const [devPw,setDevPw] = useState()
     const content = {
         enabled: {
             demoCredentialHeader: "Demo credentials dev:",
@@ -29,6 +32,12 @@ const DemoCredentials = () => {
         setPassword(content.password)
     }
 
+    function handleDevPwCheck(){
+        if(devPw === process.env.DC_DEV_PW){
+            //
+        }
+    }
+
     useEffect(() => {
         !enabled ?
             setContent(content.disabled) :
@@ -36,8 +45,8 @@ const DemoCredentials = () => {
     },[enabled])
 
     return (
-        <Box data-testid="demo-credentials">
-            <Box>
+        <Flex direction="column" align="center" gap="2" data-testid="demo-credentials">
+            <Flex gap="2" align="center">
                 {enabled ? <FontAwesomeIcon icon={faDev}/> : null}
                 <Text as="p">{demoCredentialHeader}</Text>
                 <Switch
@@ -46,17 +55,16 @@ const DemoCredentials = () => {
                     size="1"
                     variant="soft"
                 />
-            </Box>
-            {enabled &&
-                    <Box>
-                        <TextField.Root>
-                        
-                        </TextField.Root>
-                    </Box>
+            </Flex>
+            {enabled && 
+                <Flex direction="row" gap="2" align="center" >
+                    <PasswordInput password={devPw} setPassword={setDevPw}/>
+                    <IconButton size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
+                </Flex>
             }
             <Text as="p"><Text as="span">Username:</Text><Text as="span">{username}</Text></Text>
             <Text as="p"><Text as="span">Password:</Text><Text as="span">{password}</Text></Text>
-        </Box>
+        </Flex>
     )
 }
 

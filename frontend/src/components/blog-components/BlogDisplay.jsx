@@ -1,5 +1,5 @@
 import BlogForm from "./BlogForm";
-import Togglable from "../Togglable";
+import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from 'react-router-dom'
 import NotificationDisplay from "../NotificationDisplay";

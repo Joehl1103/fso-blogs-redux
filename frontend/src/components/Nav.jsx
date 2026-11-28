@@ -27,16 +27,21 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
         setNavVisibility(!navVisibility)
     }
 
+    const navStyle = {
+        padding: 0,
+        margin: 0
+    }
+
     return (
         <>
             <Box>
-                <Box>
+                <Box style={navStyle}>
                     {appearance === "light" ? <Button size="1" onClick={handleToggle}><SunIcon/></Button> : <Button size="1" onClick={handleToggle}><MoonIcon/></Button>}
                 </Box>
                 {mode === "loggedIn" &&
-                    <Box>
+                    <Box style={navStyle}>
                         <Box>
-                            <TabNav>
+                            <TabNav size="1">
                                 <Box onClick={handleNavVisibility}><ImMenu /></Box>
                                 {navVisibility ? (
                                     <Box>

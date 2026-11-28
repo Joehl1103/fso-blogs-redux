@@ -1,4 +1,4 @@
-import Togglable from "../Togglable";
+import Togglable from "../Util/Togglable";
 import DeleteButton from "./DeleteButton";
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
