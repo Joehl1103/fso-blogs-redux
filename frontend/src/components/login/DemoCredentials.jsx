@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react"
-import {  CheckIcon } from "@radix-ui/react-icons"
+import {  CheckIcon, ExclamationTriangleIcon } from "@radix-ui/react-icons"
 import { faDev } from "@fortawesome/free-brands-svg-icons"  
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Card, Text, Flex, Switch, IconButton } from "@radix-ui/themes"
+import { Callout, Card, Text, Flex, Switch, IconButton } from "@radix-ui/themes"
 import PasswordInput from "./../Util/PasswordInput";
 
 const DemoCredentials = () => {
@@ -12,6 +12,7 @@ const DemoCredentials = () => {
     const [demoCredPassword,setDemoCredPassword] = useState()
     const [devPw,setDevPw] = useState("")
     const [devPwOk,setDevPwOk] = useState(false)
+    const [errorMessage,setErrorMessage] = useState("")
 
     const content = {
         prod: {
@@ -21,8 +22,8 @@ const DemoCredentials = () => {
         },
         dev: {
             demoCredentialHeader: "Demo credentials:",
-            username: "DEV",
-            password: "DEV"
+            username: import.meta.VITE_DC_DEV_UN,
+            password: import.meta.VITE_DC_DEV_PW
         }
     }
 
@@ -34,12 +35,16 @@ const DemoCredentials = () => {
 
     function handleDevPwCheck(){
         console.log('devPw',devPw)
-        if(devPw === import.meta.env.VITE_DC_DEV_PW){
+        if(devPw === import.meta.env.VITE_DC_DEV_ACCESS_PW){
             setDevPwOk(true)
             console.log(devPwOk)
         } else{
             setDevPwOk(false)
             setDevPw("")
+            setErrorMessage("Wrong password")
+            setTimeout(() => {
+                setErrorMessage("")
+            },5000)
         }
     }
 
@@ -58,6 +63,20 @@ const DemoCredentials = () => {
             devPwOk ? setContent(content.dev) : null
     },[enabled,devPwOk])
 
+
+    function Notification({errorMessage}){
+       return (
+            <Callout.Root  mb="0.25rem" size="1" color="red" role="alert">
+                <Callout.Icon>
+                    <ExclamationTriangleIcon/>
+                </Callout.Icon>
+                <Callout.Text>
+                    {errorMessage}
+                </Callout.Text>
+            </Callout.Root>
+       ) 
+    }
+
     return (
         <Card mt="2rem">
             <Flex direction="column" align="center" gap="2" data-testid="demo-credentials">
@@ -73,6 +92,7 @@ const DemoCredentials = () => {
                 </Flex>
                 {enabled && 
                     <Flex direction="column">
+                        {errorMessage.length > 0 && <Notification errorMessage={errorMessage}/>}
                         <Flex direction="row" gap="2" align="center" >
                             <PasswordInput password={devPw} setPassword={setDevPw}/>
                             <IconButton size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
