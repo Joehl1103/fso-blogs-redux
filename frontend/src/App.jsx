@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState,useEffect } from "react";
 import BlogDisplay from "./components/blog-components/BlogDisplay";
 import Blog from './components/blog-components/Blog'
 import LoginForm from "./components/login/index";
@@ -15,9 +15,10 @@ import { setToken } from "./reducers/tokenSlice";
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import './styles.css'
-import { Box } from "@radix-ui/themes"
+import { Box, Theme } from "@radix-ui/themes"
 
 const App = () => {
+    const [appearance,setAppearance] = useState("light")
     const loggedinUser = useSelector(state => state.loggedinUser)
     const dispatch = useDispatch()
 
@@ -32,38 +33,52 @@ const App = () => {
         }
         dispatch(initializeUsers())
         dispatch(initializeBlogs())
-    }, []);
+    }, [appearance]);
 
     return (
-        <Box>
-            {loggedinUser.token.length === 0 ? (<></>):(<Nav loggedinUser={loggedinUser}/>)}
+        <Theme 
+                appearance={appearance}
+                accentColor="ruby"
+            >
+            <Box>
+                {loggedinUser.token.length === 0 ?
+                    (<Nav 
+                        mode="loggedOut" 
+                        appearance={appearance} 
+                        setAppearance={setAppearance}/>) :
+                    (<Nav 
+                        mode="loggedIn" 
+                        loggedinUser={loggedinUser} 
+                        setAppearance={setAppearance}/>)
+                }
 
-            <Routes>
-                <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
-                <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/blogs"/>}/>
-                <Route path="/blogs" element={
-                    <ProtectedRoute loggedinUser={loggedinUser}>
-                        <BlogDisplay /> 
-                    </ProtectedRoute>
-                }/>
-                <Route path="/blogs/:id" element={
-                    <ProtectedRoute loggedinUser={loggedinUser}>
-                        <Blog loggedinUser={loggedinUser}/>
-                    </ProtectedRoute>
-                }/>
-                <Route path="/users" element={
-                    <ProtectedRoute loggedinUser={loggedinUser}>
-                        <UserView/>
-                    </ProtectedRoute>
-                }/>
-                <Route path="/users/:id" element={
-                    <ProtectedRoute loggedinUser={loggedinUser}>
-                        <User/>
-                    </ProtectedRoute>
-                }/>
-            </Routes>
-            <Footer/>
-        </Box>
+                <Routes>
+                    <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
+                    <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/blogs"/>}/>
+                    <Route path="/blogs" element={
+                        <ProtectedRoute loggedinUser={loggedinUser}>
+                            <BlogDisplay /> 
+                        </ProtectedRoute>
+                    }/>
+                    <Route path="/blogs/:id" element={
+                        <ProtectedRoute loggedinUser={loggedinUser}>
+                            <Blog loggedinUser={loggedinUser}/>
+                        </ProtectedRoute>
+                    }/>
+                    <Route path="/users" element={
+                        <ProtectedRoute loggedinUser={loggedinUser}>
+                            <UserView/>
+                        </ProtectedRoute>
+                    }/>
+                    <Route path="/users/:id" element={
+                        <ProtectedRoute loggedinUser={loggedinUser}>
+                            <User/>
+                        </ProtectedRoute>
+                    }/>
+                </Routes>
+                <Footer/>
+            </Box>
+        </Theme>
     )
 }
 

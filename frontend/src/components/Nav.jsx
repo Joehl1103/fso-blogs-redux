@@ -4,8 +4,10 @@ import { ImMenu } from 'react-icons/im'
 import { Link, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
 import { Box, Button, Strong } from "@radix-ui/themes"
+import { SunIcon, MoonIcon } from "@radix-ui/react-icons"
 
-const Nav = ({ loggedinUser }) => {
+
+const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
     const [navVisibility,setNavVisibility] = useState(true)
     const dispatch = useDispatch()
     const navigate = useNavigate()
@@ -17,6 +19,10 @@ const Nav = ({ loggedinUser }) => {
         }
     }
 
+    function handleToggle(){
+        setAppearance(appearance === 'light' ? 'dark' : 'light')
+    }
+
     const handleNavVisibility = () => {
         setNavVisibility(!navVisibility)
     }
@@ -25,24 +31,31 @@ const Nav = ({ loggedinUser }) => {
         <>
             <Box>
                 <Box>
-                    <nav>
-                        <Box onClick={handleNavVisibility}><ImMenu /></Box>
-                        {navVisibility ? (
-                            <Box>
-                                <Link to="/blogs">Blogs</Link>
-                                <Link to="/users">Users</Link>
-                            </Box>
-                        ) : (
-                                <Box>Menu</Box>
-                            )}
-                    </nav>
+                    {appearance === "light" ? <Button onClick={handleToggle}><SunIcon/></Button> : <Button onClick={handleToggle}><MoonIcon/></Button>}
                 </Box>
-                <Box>
-                    Logged in as <Strong>{loggedinUser.username}</Strong>{" "}
-                </Box>
-                <Box>
-                    <Button onClick={handleLogout}>logout</Button>
-                </Box>
+                {mode === "loggedIn" &&
+                    <Box>
+                        <Box>
+                            <nav>
+                                <Box onClick={handleNavVisibility}><ImMenu /></Box>
+                                {navVisibility ? (
+                                    <Box>
+                                        <Link to="/blogs">Blogs</Link>
+                                        <Link to="/users">Users</Link>
+                                    </Box>
+                                ) : (
+                                        <Box>Menu</Box>
+                                    )}
+                            </nav>
+                        </Box>
+                        <Box>
+                            Logged in as <Strong>{loggedinUser.username}</Strong>{" "}
+                        </Box>
+                        <Box>
+                            <Button onClick={handleLogout}>logout</Button>
+                        </Box>
+                    </Box>
+                }
             </Box>
         </>
     )

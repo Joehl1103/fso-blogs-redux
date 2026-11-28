@@ -9,9 +9,7 @@ import { Theme } from "@radix-ui/themes"
 ReactDOM.createRoot(document.getElementById("root")).render(
     <Router>
         <Provider store={store}>
-            <Theme>
-                <App />
-            </Theme>
+            <App/>
         </Provider>
     </Router>
 );
