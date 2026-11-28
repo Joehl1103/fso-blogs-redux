@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useParams, useNavigate } from "react-router-dom";
 import { deleteBlog, upLike } from "../../reducers/blogSlice";
-import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
 import RootRedirect from "../Routes/RootRedirect";
 import commentsService from '../../services/commentsService'
 import { Link } from 'react-router-dom'
@@ -65,7 +64,6 @@ const Blog = ({
     const handleBlogDelete = async (id, title, author) => {
         if (window.confirm(`Are you sure that you want to delete ${title} by ${author}?`,)) {
             dispatch(deleteBlog(id, token))
-            dispatch(setNotificationAndTimeout("deleted", `${title} by ${author} successfully deleted`, 5000))
             navigate('/blogs')
         }
     }
@@ -76,7 +74,6 @@ const Blog = ({
             likes: blog.likes + 1,
         }
         dispatch(upLike(blog.id, newBlogObject, token))
-        dispatch(setNotificationAndTimeout("success", `${blog.title} was just upvoted`, 5000))
     }
 
     const handleCommentSubmit = async (event) => {
@@ -90,7 +87,6 @@ const Blog = ({
             await commentsService.createComment(commentObject,token)
             setCommentValue('')
             setRefreshTrigger(prev => prev + 1)
-            dispatch(setNotificationAndTimeout('success','Comment added',5000))
         } catch (e) {
             console.error('Failed to create comment:', e)
         }
@@ -106,7 +102,6 @@ const Blog = ({
         try{
             await commentsService.deleteComment(commentId,token)
             setRefreshTrigger(prev => prev + 1)
-            dispatch(setNotificationAndTimeout('success','Comment deleted',5000))
         } catch (e) {
             console.error('Failed to delete comment:', e)
         }

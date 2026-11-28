@@ -1,7 +1,6 @@
 import { setTitle, setAuthor, setUrl, setAllThreeToBlank } from '../../reducers/blogInfoSlice.js'
 import { addBlog } from '../../reducers/blogSlice.js'
 import { useSelector, useDispatch } from 'react-redux';
-import { setNotificationAndTimeout } from '../../reducers/notificationSlice.js'
 import { Box, Button, Heading, Text, TextField } from "@radix-ui/themes"
 
 const BlogForm = () => {
@@ -19,13 +18,8 @@ const BlogForm = () => {
             likes: 0,
             user: null,
         };
-        try {
-            dispatch(addBlog(blogInfo,token))
-            dispatch(setAllThreeToBlank())
-            dispatch(setNotificationAndTimeout("success", `${title} by ${author} added!`, 5000))
-        } catch (error) {
-            dispatch(setNotificationAndTimeout("error", error.message, 5000))
-        }
+        dispatch(addBlog(blogInfo,token))
+        dispatch(setAllThreeToBlank())
     }
 
     return (

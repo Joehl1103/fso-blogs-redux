@@ -13,12 +13,6 @@ vi.mock('../reducers/blogSlice.js', async () => {
     }
 })
 
-vi.mock('../reducers/notificationSlice.js', async () => {
-    return {
-        setNotificationAndTimeout: vi.fn(() => ({ type: 'notification/mock' }))
-    }
-})
-
 test('submitting the blog form dispatches addBlog with entered fields', async () => {
     const blogSlice = await import('../reducers/blogSlice.js')
     const store = configureStore({

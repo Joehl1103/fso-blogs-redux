@@ -2,10 +2,8 @@ import BlogForm from "./BlogForm";
 import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from 'react-router-dom'
-import NotificationDisplay from "../NotificationDisplay";
 import DeleteButton from "./DeleteButton";
 import { deleteBlog } from "../../reducers/blogSlice";
-import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
 import { Box, Heading, Text } from "@radix-ui/themes"
 
 const BlogDisplay = () => {
@@ -17,13 +15,11 @@ const BlogDisplay = () => {
     const handleBlogDelete = async (id, title, author) => {
         if (window.confirm(`Are you sure that you want to delete ${title} by ${author}?`)) {
             dispatch(deleteBlog(id, token))
-            dispatch(setNotificationAndTimeout('deleted', `${title} by ${author} successfully deleted`, 5000))
         }
     }
 
     return (
         <Box>
-            <NotificationDisplay/>
             <Box>
                 <Togglable buttonLabel="create new blog" cancelLabel="cancel">
                     <BlogForm />
