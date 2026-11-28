@@ -3,7 +3,7 @@ import { TextField, IconButton, Flex, Text } from "@radix-ui/themes"
 import { EyeNoneIcon, EyeOpenIcon } from "@radix-ui/react-icons"
 
 const PasswordInput = ({ password, setPassword }) => {
-    const [hidden,setHidden] = useState(false)
+    const [hidden,setHidden] = useState(true)
 return (
     <TextField.Root 
             value={password}
