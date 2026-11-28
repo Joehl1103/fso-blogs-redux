@@ -1,9 +1,8 @@
 import { useState, useEffect } from "react"
-import { Switch, unstable_PasswordToggleField as PasswordToggleField } from "radix-ui"
 import { EyeOpenIcon, EyeNoneIcon } from "@radix-ui/react-icons"
-import { faDev } from "@fortawesome/free-brands-svg-icons"
+import { faDev } from "@fortawesome/free-brands-svg-icons"  
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Box, Text } from "@radix-ui/themes"
+import { Box, Text, Flex, Switch, TextField } from "@radix-ui/themes"
 
 
 const DemoCredentials = () => {
@@ -41,26 +40,19 @@ const DemoCredentials = () => {
             <Box>
                 {enabled ? <FontAwesomeIcon icon={faDev}/> : null}
                 <Text as="p">{demoCredentialHeader}</Text>
-                <Switch.Root
+                <Switch
                     data-testid="dc-dev-toggle"
-                    checked={enabled}
                     onCheckedChange={() => setEnabled(!enabled)}
-                >
-                    <Switch.Thumb />
-                </Switch.Root>
+                    size="1"
+                    variant="soft"
+                />
             </Box>
             {enabled &&
-                <PasswordToggleField.Root>
                     <Box>
-                        <PasswordToggleField.Input />
-                        <PasswordToggleField.Toggle>
-                            <PasswordToggleField.Icon
-                                visible={<EyeOpenIcon/>}
-                                hidden={<EyeNoneIcon/>}
-                            />
-                        </PasswordToggleField.Toggle>
+                        <TextField.Root>
+                        
+                        </TextField.Root>
                     </Box>
-                </PasswordToggleField.Root>
             }
             <Text as="p"><Text as="span">Username:</Text><Text as="span">{username}</Text></Text>
             <Text as="p"><Text as="span">Password:</Text><Text as="span">{password}</Text></Text>

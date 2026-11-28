@@ -3,7 +3,7 @@ import { useDispatch } from 'react-redux'
 import { ImMenu } from 'react-icons/im'
 import { Link, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
-import { Box, Button, Strong } from "@radix-ui/themes"
+import { Box, Button, Strong, TabNav } from "@radix-ui/themes"
 import { SunIcon, MoonIcon } from "@radix-ui/react-icons"
 
 
@@ -31,12 +31,12 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
         <>
             <Box>
                 <Box>
-                    {appearance === "light" ? <Button onClick={handleToggle}><SunIcon/></Button> : <Button onClick={handleToggle}><MoonIcon/></Button>}
+                    {appearance === "light" ? <Button size="1" onClick={handleToggle}><SunIcon/></Button> : <Button size="1" onClick={handleToggle}><MoonIcon/></Button>}
                 </Box>
                 {mode === "loggedIn" &&
                     <Box>
                         <Box>
-                            <nav>
+                            <TabNav>
                                 <Box onClick={handleNavVisibility}><ImMenu /></Box>
                                 {navVisibility ? (
                                     <Box>
@@ -46,7 +46,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                                 ) : (
                                         <Box>Menu</Box>
                                     )}
-                            </nav>
+                            </TabNav>
                         </Box>
                         <Box>
                             Logged in as <Strong>{loggedinUser.username}</Strong>{" "}
