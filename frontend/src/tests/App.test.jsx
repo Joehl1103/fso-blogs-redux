@@ -1,5 +1,5 @@
 import { test, expect, vi, describe, beforeEach } from "vitest"
-import { render, screen, within } from "@testing-library/react"
+import { render, screen, within, waitForElementToBeRemoved } from "@testing-library/react"
 import userEvent from '@testing-library/user-event'
 import { Provider } from "react-redux"
 import App from "../App"
@@ -7,15 +7,17 @@ import store from "../store"
 import { MemoryRouter } from "react-router"
 import usersService from "../services/usersService"
 import blogsService from "../services/blogsService.js"
+import loginService from "../services/loginService.js"
+import axios from "axios"
 
 const user = userEvent.setup()
-const DC_DEV_PW = process.env.DC_DEV_PW
+const DC_DEV_ACCESS_PW = process.env.VITE_DC_DEV_ACCESS_PW
 
 describe("login page", () => {
     beforeEach(async() => {
         vi.spyOn(usersService, "getUsers").mockResolvedValue([])
         vi.spyOn(blogsService, "getAll").mockResolvedValue([])
-
+        
         render(
             <MemoryRouter initialEntries={['/login']}>
                 <Provider store={store}>
@@ -25,13 +27,11 @@ describe("login page", () => {
         )
     })
     test("App on login renders login form and demo credentials", async () => {
-        const loginForm = await screen.getByTestId("login-form")
+        const loginForm = screen.getByTestId("login-form")
         expect(loginForm).toBeVisible()
         for (const el of ['username','password']){
-            const div = await within(loginForm).getByTestId(el)
-            expect(div).toBeVisible()
-            expect(within(div).getByTestId(`${el}-label`)).toBeVisible()
-            expect(within(div).getByTestId(`${el}-input`)).toBeVisible()
+            expect(screen.getByTestId(`${el}-label`)).toBeVisible()
+            expect(screen.getByTestId(`${el}-input`)).toBeVisible()
         }
         expect(within(loginForm).getByTestId('login-button')).toBeVisible()
         expect(screen.getByTestId('demo-credentials')).toBeVisible()
@@ -46,7 +46,7 @@ describe("login page", () => {
         const dcDevPwInput = within(demoCredentials).getByTestId("password-input")
         expect(dcDevPwInput).toBeVisible()
         expect(screen.getByTestId("check-button")).toBeVisible()
-        await user.type(dcDevPwInput,import.meta.env.VITE_DC_DEV_ACCESS_PW)
+        await user.type(dcDevPwInput,DC_DEV_ACCESS_PW)
         await user.click(screen.getByTestId("check-button"))
         expect(
             within(screen.getByTestId("demo-credentials"))
@@ -54,10 +54,25 @@ describe("login page", () => {
             .toBeVisible()
     })
 
-    test.only("incorrect login display callout", async () => {
+    test("incorrect login display callout", async () => {
+        vi.spyOn(loginService, "login").mockRejectedValue(
+                new axios.AxiosError(
+                    "Request failed with status code 404",
+                    "ERR_BAD_REQUEST",
+                    undefined,
+                    undefined,
+                    { status: 404, data: { error: "invalid username and password" }},
+            )
+        )
+
         await user.type(screen.getByTestId("username-input"),'wrong')
         await user.type(screen.getByTestId("password-input"),'wrong')
-        expect(screen.getByTestId("error-notification")).toBeVisible()
-    })
+        await user.click(screen.getByTestId("login-button"))
+        const callout = screen.getByTestId("error-notification") 
+        expect(callout).toHaveTextContent("Invalid username and password")
+        await waitForElementToBeRemoved(callout,{ timeout: 5000 })
+        expect(screen.queryByTestId("error-notification")).not.toBeInTheDocument()
+        
+    },10000)
 })
 

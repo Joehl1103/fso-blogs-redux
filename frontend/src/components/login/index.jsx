@@ -5,6 +5,7 @@ import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
 import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
 import DemoCredentials from "./DemoCredentials"
+import Notification from "../Util/Notification.jsx";
 import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
 
 const LoginForm = () => {
@@ -13,6 +14,7 @@ const LoginForm = () => {
     const [password, setPassword] = useState('')
     const [isLoading, setIsLoading] = useState(false)
     const navigate = useNavigate()
+    const [errorMessage,setErrorMessage] = useState("")
 
     const handleLogin = async (event) => {
         event.preventDefault();
@@ -22,7 +24,13 @@ const LoginForm = () => {
             setTimeoutForLogout()
             navigate('/blogs')
         } catch (e) {
-            console.error('Login failed:', e)
+            console.log('e',e)
+            if(/401/.test(e.message) || /404/.test(e.message)){
+                setErrorMessage("Invalid username and password")
+            }
+            setTimeout(() => {
+                setErrorMessage("")
+            },5000)
         } finally {
             setIsLoading(false)
         }
@@ -37,6 +45,7 @@ const LoginForm = () => {
             flexGrow="1"
             gap="2"
         >
+            {errorMessage.length > 0 ? <Notification errorMessage={errorMessage}/> : null}
             <Box>
                 <Box>Hi there! Welcome to my app! Please log-in:</Box>
             </Box>
@@ -53,7 +62,7 @@ const LoginForm = () => {
                             onChange={({ target }) => setUsername(target.value)}
                             style={{ width: "10rem" }}
                         />
-                        <Text as="label" data-testid="username-label">Password:</Text>
+                        <Text as="label" data-testid="password-label">Password:</Text>
                         <PasswordInput
                             data-testid="password"
                             password={password}
