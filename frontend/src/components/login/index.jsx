@@ -29,41 +29,43 @@ const LoginForm = () => {
     }
 
     return (
-        <Grid 
-            columns="minmax(0,1fr) auto minmax(0,1fr)" 
+        <Flex 
+            direction="column"
             align="center" 
+            justify="center"
             width="100%"
+            flexGrow="1"
             gap="2"
         >
             <Box>
                 <Box>Hi there! Welcome to my app! Please log-in:</Box>
             </Box>
-                <form data-testid="login-form" onSubmit={handleLogin}>
-                    <Flex direction="column" align="center" gap="2">
-                        <Grid columns="max-content 10rem" gap="2" align="center">
-                            <Text as="label" data-testid="username-label">Username:</Text>
-                            <TextField.Root
-                                data-testid="username-input"
-                                type="text"
-                                value={username}
-                                name="Username"
-                                placeholder="username"
-                                onChange={({ target }) => setUsername(target.value)}
-                                style={{ width: "10rem" }}
-                            />
-                            <Text as="label" data-testid="username-label">Password:</Text>
-                            <PasswordInput
-                                data-testid="password"
-                                password={password}
-                                setPassword={setPassword} />
-                        </Grid>
-                        <Button type="submit" data-testid="login-button" disabled={isLoading}>
-                            {isLoading ? 'Loading...' : 'login'}
-                        </Button>
-                    </Flex>
-                </form>
+            <form data-testid="login-form" onSubmit={handleLogin}>
+                <Flex direction="column" align="center" gap="2">
+                    <Grid columns="max-content 10rem" gap="2" align="center">
+                        <Text as="label" data-testid="username-label">Username:</Text>
+                        <TextField.Root
+                            data-testid="username-input"
+                            type="text"
+                            value={username}
+                            name="Username"
+                            placeholder="username"
+                            onChange={({ target }) => setUsername(target.value)}
+                            style={{ width: "10rem" }}
+                        />
+                        <Text as="label" data-testid="username-label">Password:</Text>
+                        <PasswordInput
+                            data-testid="password"
+                            password={password}
+                            setPassword={setPassword} />
+                    </Grid>
+                    <Button type="submit" data-testid="login-button" disabled={isLoading}>
+                        {isLoading ? 'Loading...' : 'login'}
+                    </Button>
+                </Flex>
+            </form>
             <DemoCredentials/>
-        </Grid>
+        </Flex>
     );
 };
 

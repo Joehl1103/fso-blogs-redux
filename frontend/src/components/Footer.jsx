@@ -1,4 +1,3 @@
-import '../styles.css'
 import { Box, Text } from "@radix-ui/themes"
 
 const Footer = () => {

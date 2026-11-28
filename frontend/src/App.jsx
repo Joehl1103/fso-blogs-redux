@@ -1,7 +1,7 @@
 import { useState,useEffect } from "react";
 import BlogDisplay from "./components/Blogs/BlogDisplay";
 import Blog from './components/Blogs/Blog'
-import LoginForm from "./components/login/index";
+import LoginForm from "./components/Login/index";
 import { useSelector, useDispatch } from 'react-redux'
 import { setLoggedinUserState, logoutAndClearLoggedinUser } from "./reducers/loggedinUserSlice"
 import { Routes, Route, Navigate } from 'react-router-dom'
@@ -14,7 +14,6 @@ import ProtectedRoute from "./components/Routes/ProtectedRoute";
 import { setToken } from "./reducers/tokenSlice";
 import Nav from './components/Nav'
 import Footer from './components/Footer'
-import './styles.css'
 import { Box, Theme, Section, Container, Flex } from "@radix-ui/themes"
 
 export const NAV_MODE = {
@@ -60,7 +59,7 @@ const App = () => {
                             setAppearance={setAppearance}/>)
                     }
                 </Section>
-                <Section flexGrow="1">
+                <Section flexGrow="1" mx="2" style={{ display: "flex", flexDirection: "column"}}>
                     <Routes>
                         <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
                         <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/blogs"/>}/>

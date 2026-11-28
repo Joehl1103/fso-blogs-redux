@@ -1,7 +1,7 @@
 @import "https://unpkg.com/open-props";
 
 .radix-themes {
-  --default-font-family: var(--font-didone);
+  --default-font-family: var(--font-classical-humanist);
 /*   --heading-font-family: Georgia, serif; */
 /*   --default-font-size: var(--font-size-2); */
 /*   --default-font-weight: var(--font-weight-regular); */
