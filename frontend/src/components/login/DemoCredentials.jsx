@@ -41,12 +41,12 @@ const DemoCredentials = () => {
             <Box>
                 {enabled ? <FontAwesomeIcon icon={faDev}/> : null}
                 <Text as="p">{demoCredentialHeader}</Text>
-               <Switch.Root
-                data-testid="dc-dev-toggle"
-                  checked={enabled}
-                  onCheckedChange={() => setEnabled(!enabled)}
+                <Switch.Root
+                    data-testid="dc-dev-toggle"
+                    checked={enabled}
+                    onCheckedChange={() => setEnabled(!enabled)}
                 >
-                  <Switch.Thumb />
+                    <Switch.Thumb />
                 </Switch.Root>
             </Box>
             {enabled &&
@@ -65,7 +65,7 @@ const DemoCredentials = () => {
             <Text as="p"><Text as="span">Username:</Text><Text as="span">{username}</Text></Text>
             <Text as="p"><Text as="span">Password:</Text><Text as="span">{password}</Text></Text>
         </Box>
-     )
+    )
 }
 
 export default DemoCredentials

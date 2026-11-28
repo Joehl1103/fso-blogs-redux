@@ -18,53 +18,53 @@ import './styles.css'
 import { Box } from "@radix-ui/themes"
 
 const App = () => {
-  const loggedinUser = useSelector(state => state.loggedinUser)
-  const dispatch = useDispatch()
+    const loggedinUser = useSelector(state => state.loggedinUser)
+    const dispatch = useDispatch()
 
-  useEffect(() => {
-    const loggedInUser = window.localStorage.getItem("loggedinUser")
-    if (loggedInUser) {
-      const loggedInUserParsed = JSON.parse(loggedInUser)
-      dispatch(setLoggedinUserState(loggedInUserParsed))
-      dispatch(setToken(loggedInUserParsed.token))
-    } else {
-      dispatch(logoutAndClearLoggedinUser())
-    }
-    dispatch(initializeUsers())
-    dispatch(initializeBlogs())
-  }, []);
+    useEffect(() => {
+        const loggedInUser = window.localStorage.getItem("loggedinUser")
+        if (loggedInUser) {
+            const loggedInUserParsed = JSON.parse(loggedInUser)
+            dispatch(setLoggedinUserState(loggedInUserParsed))
+            dispatch(setToken(loggedInUserParsed.token))
+        } else {
+            dispatch(logoutAndClearLoggedinUser())
+        }
+        dispatch(initializeUsers())
+        dispatch(initializeBlogs())
+    }, []);
 
-  return (
-    <Box>
-        {loggedinUser.token.length === 0 ? (<></>):(<Nav loggedinUser={loggedinUser}/>)}
-     
-      <Routes>
-        <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
-        <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/blogs"/>}/>
-        <Route path="/blogs" element={
-           <ProtectedRoute loggedinUser={loggedinUser}>
-            <BlogDisplay /> 
-          </ProtectedRoute>
-        }/>
-        <Route path="/blogs/:id" element={
-          <ProtectedRoute loggedinUser={loggedinUser}>
-            <Blog loggedinUser={loggedinUser}/>
-          </ProtectedRoute>
-        }/>
-        <Route path="/users" element={
-          <ProtectedRoute loggedinUser={loggedinUser}>
-            <UserView/>
-          </ProtectedRoute>
-        }/>
-        <Route path="/users/:id" element={
-          <ProtectedRoute loggedinUser={loggedinUser}>
-            <User/>
-          </ProtectedRoute>
-        }/>
-      </Routes>
-      <Footer/>
-    </Box>
-  )
+    return (
+        <Box>
+            {loggedinUser.token.length === 0 ? (<></>):(<Nav loggedinUser={loggedinUser}/>)}
+
+            <Routes>
+                <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
+                <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/blogs"/>}/>
+                <Route path="/blogs" element={
+                    <ProtectedRoute loggedinUser={loggedinUser}>
+                        <BlogDisplay /> 
+                    </ProtectedRoute>
+                }/>
+                <Route path="/blogs/:id" element={
+                    <ProtectedRoute loggedinUser={loggedinUser}>
+                        <Blog loggedinUser={loggedinUser}/>
+                    </ProtectedRoute>
+                }/>
+                <Route path="/users" element={
+                    <ProtectedRoute loggedinUser={loggedinUser}>
+                        <UserView/>
+                    </ProtectedRoute>
+                }/>
+                <Route path="/users/:id" element={
+                    <ProtectedRoute loggedinUser={loggedinUser}>
+                        <User/>
+                    </ProtectedRoute>
+                }/>
+            </Routes>
+            <Footer/>
+        </Box>
+    )
 }
 
 export default App;

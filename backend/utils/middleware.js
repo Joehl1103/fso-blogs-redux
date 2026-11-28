@@ -29,7 +29,7 @@ const errorHandler = (error, request, response, next) => {
         return response.status(400).json({ error: error.message })
     } else if (
         error.name === 'MongoServerError' &&
-    error.message.includes('E11000 duplicate key erro')
+            error.message.includes('E11000 duplicate key erro')
     ) {
         return response
             .status(400)

@@ -68,7 +68,7 @@ blogsRouter.delete(
                 .status(400)
                 .json({
                     Error:
-            '`user id ${user} is NOT equal to blog user ${blogToBeDeleted.user} `',
+                    '`user id ${user} is NOT equal to blog user ${blogToBeDeleted.user} `',
                 })
         }
         try {

@@ -7,12 +7,12 @@ import usersReducer from './reducers/usersSlice.js'
 import tokenReducer from './reducers/tokenSlice.js'
 
 export default configureStore({
-  reducer: {
-    notification: notificationReducer,
-    blogs: blogReducer,
-    blogInfo: blogInfoReducer,
-    loggedinUser: logggedinUserReducer,
-    users: usersReducer,
-    token: tokenReducer
-  }
+    reducer: {
+        notification: notificationReducer,
+        blogs: blogReducer,
+        blogInfo: blogInfoReducer,
+        loggedinUser: logggedinUserReducer,
+        users: usersReducer,
+        token: tokenReducer
+    }
 })

@@ -16,9 +16,9 @@ const defaultAllowedOrigins = [
 ]
 
 const envAllowedOrigins = (process.env.CORS_ORIGINS ?? '')
-    .split(',')
-    .map((s) => s.trim())
-    .filter(Boolean)
+.split(',')
+.map((s) => s.trim())
+.filter(Boolean)
 
 const allowedOrigins = new Set([...defaultAllowedOrigins, ...envAllowedOrigins])
 const allowVercelPreviews = process.env.CORS_ALLOW_VERCEL_PREVIEWS === 'true'
@@ -37,14 +37,14 @@ app.use(
 )
 
 const dbConnect = mongoose
-    .connect(config.MONGODB_URI)
-    .then(() => {
-        console.log('Connected to database')
-    })
-    .catch((error) => {
-        console.error(`Error connecting to database: ${error.message}`)
-        process.exit(1)
-    })
+.connect(config.MONGODB_URI)
+.then(() => {
+    console.log('Connected to database')
+})
+.catch((error) => {
+    console.error(`Error connecting to database: ${error.message}`)
+    process.exit(1)
+})
 
 app.use(express.json())
 app.use(middleware.tokenExtractor)

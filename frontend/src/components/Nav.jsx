@@ -12,14 +12,14 @@ const Nav = ({ loggedinUser }) => {
 
     const handleLogout = () => {
         if (window.confirm("Are you sure that you want to logout?")) {
-          dispatch(logoutAndClearLoggedinUser())
-          navigate('/login')
+            dispatch(logoutAndClearLoggedinUser())
+            navigate('/login')
         }
-      }
+    }
 
     const handleNavVisibility = () => {
         setNavVisibility(!navVisibility)
-      }
+    }
 
     return (
         <>
@@ -33,12 +33,12 @@ const Nav = ({ loggedinUser }) => {
                                 <Link to="/users">Users</Link>
                             </Box>
                         ) : (
-                            <Box>Menu</Box>
-                        )}
+                                <Box>Menu</Box>
+                            )}
                     </nav>
                 </Box>
                 <Box>
-                Logged in as <Strong>{loggedinUser.username}</Strong>{" "}
+                    Logged in as <Strong>{loggedinUser.username}</Strong>{" "}
                 </Box>
                 <Box>
                     <Button onClick={handleLogout}>logout</Button>

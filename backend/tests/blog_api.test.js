@@ -36,11 +36,11 @@ test.describe('posting blogs', async () => {
         const token = await helper.generateToken()
 
         await api
-            .post('/api/blogs')
-            .send(newBlog)
-            .set('Authorization', `Bearer ${token}`)
-            .expect(201)
-            .expect('Content-Type', /application\/json/)
+        .post('/api/blogs')
+        .send(newBlog)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(201)
+        .expect('Content-Type', /application\/json/)
 
         const response = await api.get('/api/blogs')
         const newBlogPostFromResponse = response.body[2]
@@ -62,11 +62,11 @@ test('if likes missing default to 0', async () => {
     const token = await helper.generateToken()
 
     await api
-        .post('/api/blogs')
-        .send(helper.newBlogsNoLikes)
-        .set('Authorization', `Bearer ${token}`)
-        .expect(201)
-        .expect('Content-Type', /application\/json/)
+    .post('/api/blogs')
+    .send(helper.newBlogsNoLikes)
+    .set('Authorization', `Bearer ${token}`)
+    .expect(201)
+    .expect('Content-Type', /application\/json/)
 
     const response = await api.get('/api/blogs')
     const newBlogPostFromResponse = response.body[2]
@@ -145,9 +145,9 @@ describe('deleting tests', () => {
 
         const token = loginResponse.body.token
         await api
-            .delete(`/api/blogs/${firstBlogId}`)
-            .set('Authorization', `Bearer ${token}`)
-            .expect(204)
+        .delete(`/api/blogs/${firstBlogId}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(204)
 
         const initialBlogs = await helper.getInitialBlogs()
         const blogsAfterDeletion = await helper.blogsInDb()
@@ -163,9 +163,9 @@ describe('deleting tests', () => {
         const token = loginResponse.body.token
 
         await api
-            .delete(`/api/blogs/${helper.nonExistingId}`)
-            .set('Authorization', `Bearer ${token}`)
-            .expect(404)
+        .delete(`/api/blogs/${helper.nonExistingId}`)
+        .set('Authorization', `Bearer ${token}`)
+        .expect(404)
     })
 
     test.only('that no id returns 400', async () => {

@@ -16,25 +16,25 @@ const User = () => {
     const userBlogs = blogs.filter(b => (typeof b.user === 'string' ? b.user : b.user?._id) === userId)
     return (
         <>
-         <Heading as="h2">User</Heading>
+            <Heading as="h2">User</Heading>
             <Box>
                 <ul>
                     <li><u>Name:</u> {user?.name}</li>
                     <li><u>Username:</u> {user?.username}</li>
                 </ul>
             </Box>
-         <Heading as="h2">Added blogs</Heading>
-         <ul>
-            {userBlogs.length === 0 ?
-            (
-                <Box>This user has no blogs to his name</Box>
-            ) : (
-                userBlogs.map(b => (
-                    <li key={b.id}><Link to={`/blogs/${b.id}`}>{b.title}</Link></li>
-                ))
-            )
-           }
-         </ul>
+            <Heading as="h2">Added blogs</Heading>
+            <ul>
+                {userBlogs.length === 0 ?
+                    (
+                        <Box>This user has no blogs to his name</Box>
+                    ) : (
+                        userBlogs.map(b => (
+                            <li key={b.id}><Link to={`/blogs/${b.id}`}>{b.title}</Link></li>
+                        ))
+                    )
+                }
+            </ul>
         </>
     )
 }

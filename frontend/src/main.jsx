@@ -7,11 +7,11 @@ import "@radix-ui/themes/styles.css";
 import { Theme } from "@radix-ui/themes"
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <Router>
-    <Provider store={store}>
-        <Theme>
-            <App />
-        </Theme>
-    </Provider>
-  </Router>
+    <Router>
+        <Provider store={store}>
+            <Theme>
+                <App />
+            </Theme>
+        </Provider>
+    </Router>
 );
