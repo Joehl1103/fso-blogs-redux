@@ -1,9 +1,11 @@
 import axios from 'axios'
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL
+
 const getAllComments = async () => {
     let response = null
     try {
-        response = await axios.get(`${import.meta.env.VITE_API_BASE_URL ?? ''}/api/comments`)
+        response = await axios.get(`${BASE_URL}/api/comments`)
     } catch (e) {
         console.error('Failed to fetch comments:', e)
     }
@@ -20,7 +22,7 @@ const createComment = async (commentObject, token) => {
         headers: { Authorization: token }
     }
 
-    const response = await axios.post(`${import.meta.env.VITE_API_BASE_URL ?? ''}/api/comments`, commentObject, config)
+    const response = await axios.post(`${BASE_URL}/api/comments`, commentObject, config)
     return response.data
 }
 
@@ -30,7 +32,7 @@ const deleteComment = async (id, token) => {
         headers: { Authorization: token }
     }
 
-    const response = await axios.delete(`${import.meta.env.VITE_API_BASE_URL ?? ''}/api/comments/${id}`, config)
+    const response = await axios.delete(`${BASE_URL}/api/comments/${id}`, config)
     return response.data
 }
 export default { getAllComments, createComment, deleteComment }

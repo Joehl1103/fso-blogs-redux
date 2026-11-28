@@ -1,5 +1,7 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL
+
 axios.interceptors.response.use(
     (response) => response,
     (error) => {
@@ -16,7 +18,7 @@ axios.interceptors.response.use(
 
 const getAll = async () => {
     const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/blogs`,
+        `${BASE_URL}/api/blogs`,
     );
     return response.data
 };
@@ -27,7 +29,7 @@ const createBlog = async (blogInfo, token) => {
     };
     try {
         const response = await axios.post(
-            `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/blogs`,
+            `${BASE_URL}/api/blogs`,
             blogInfo,
             config,
         );
@@ -43,7 +45,7 @@ const deleteBlog = async (id, token) => {
     };
     try {
         const response = await axios.delete(
-            `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/blogs/${id}`,
+            `${BASE_URL}/api/blogs/${id}`,
             config,
         );
         return response.data;
@@ -59,7 +61,7 @@ const updateBlog = async (blogObject, id, token) => {
     };
     try {
         const response = await axios.put(
-            `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/blogs/${id}`,
+            `${BASE_URL}/api/blogs/${id}`,
             blogObject,
             config,
         );

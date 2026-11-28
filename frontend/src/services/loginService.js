@@ -1,8 +1,12 @@
 import axios from "axios";
 
+const BASE_URL = import.meta.env.VITE_API_BASE_URL
+
 const login = async (credentials) => {
+    console.log(import.meta.env.VITE_API_BASE_URL)
+    console.log('credentials',credentials)
     const response = await axios.post(
-        `${import.meta.env.VITE_API_BASE_URL ?? ""}/api/login`,
+        `${BASE_URL}/api/login`,
         credentials,
     );
     return response.data;
