@@ -6,6 +6,7 @@ import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
 import DemoCredentials from "./DemoCredentials"
 import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
+
 const LoginForm = () => {
     const dispatch = useDispatch()
     const [username, setUsername] = useState('')
@@ -28,7 +29,12 @@ const LoginForm = () => {
     }
 
     return (
-        <Flex direction="column" align="center" justify="center" gap="2">
+        <Grid 
+            columns="minmax(0,1fr) auto minmax(0,1fr)" 
+            align="center" 
+            width="100%"
+            gap="2"
+        >
             <Box>
                 <Box>Hi there! Welcome to my app! Please log-in:</Box>
             </Box>
@@ -57,7 +63,7 @@ const LoginForm = () => {
                     </Flex>
                 </form>
             <DemoCredentials/>
-        </Flex>
+        </Grid>
     );
 };
 

@@ -1,9 +1,11 @@
 import '../styles.css'
-import { Box } from "@radix-ui/themes"
+import { Box, Text } from "@radix-ui/themes"
 
 const Footer = () => {
     return (
-        <Box className="footer">Created in 2025 by Joseph Loomis</Box>
+        <Box className="footer">
+            <Text size="1">Created in 2025 by Joseph Loomis</Text>
+        </Box>
     )
 }
 

@@ -17,9 +17,15 @@ import Footer from './components/Footer'
 import './styles.css'
 import { Box, Theme, Section, Container, Flex } from "@radix-ui/themes"
 
+export const NAV_MODE = {
+    LOG_IN: "loggedIn",
+    LOG_OUT: "loggedOut"
+}
+
 const App = () => {
     const [appearance,setAppearance] = useState("light")
     const loggedinUser = useSelector(state => state.loggedinUser)
+    console.log('loggedInUSe',loggedinUser)
     const dispatch = useDispatch()
 
     useEffect(() => {
@@ -42,15 +48,16 @@ const App = () => {
                 grayColor="amber"
             >
             <Flex direction="column" style={{ minHeight: "100vh" }}>
-                <Section position="sticky" top="0" height="5em" padding="1em" style={{  zIndex: 10 }} >
+                <Section position="sticky" top="0" height="5em" padding="1em" size="1" py="2" style={{  zIndex: 10 }} >
                     {loggedinUser.token.length === 0 ?
                         (<Nav 
-                            mode="loggedOut" 
+                            mode={NAV_MODE.LOG_OUT} 
                             appearance={appearance} 
                             setAppearance={setAppearance}/>) :
                         (<Nav 
-                            mode="loggedIn" 
+                            mode={NAV_MODE.LOG_IN} 
                             loggedinUser={loggedinUser} 
+                            appearance={appearance}
                             setAppearance={setAppearance}/>)
                     }
                 </Section>
@@ -80,7 +87,7 @@ const App = () => {
                         }/>
                     </Routes>
                 </Section>
-                <Section>
+                <Section align="center" justify="center" py="2em">
                     <Footer/>
                 </Section>
             </Flex>
