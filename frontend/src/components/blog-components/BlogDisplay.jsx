@@ -6,6 +6,7 @@ import NotificationDisplay from "../NotificationDisplay";
 import DeleteButton from "./DeleteButton";
 import { deleteBlog } from "../../reducers/blogSlice";
 import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
+import { Box, Heading, Text } from "@radix-ui/themes"
 
 const BlogDisplay = () => {
   const blogs = useSelector(state => state.blogs)
@@ -21,23 +22,23 @@ const BlogDisplay = () => {
   }
 
   return (
-    <div>
+    <Box>
        <NotificationDisplay/>
-      <div className="mt-2">
+      <Box>
         <Togglable buttonLabel="create new blog" cancelLabel="cancel">
           <BlogForm />
         </Togglable>
-      </div>
+      </Box>
 
-      <h2 className="header">Blogs</h2>
+      <Heading as="h2">Blogs</Heading>
       <ul>
       {blogs && blogs.map((blog) => {
         const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
         const canDelete = blogUserId && loggedinUser.id === blogUserId
 
         return (
-          <li className="flex items-center gap-2" key={blog.id}>
-            <span className="link"><Link to={`/blogs/${blog.id}`}>{blog.title} by {blog.author}</Link></span>
+          <li key={blog.id}>
+            <Text as="span"><Link to={`/blogs/${blog.id}`}>{blog.title} by {blog.author}</Link></Text>
             {canDelete ? (
               <DeleteButton blog={blog} handleBlogDelete={handleBlogDelete} />
             ) : null}
@@ -45,7 +46,7 @@ const BlogDisplay = () => {
         );
       })}
       </ul>
-    </div>
+    </Box>
 
   );
 };

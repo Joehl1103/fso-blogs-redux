@@ -1,22 +1,23 @@
-import { useSelector } from 'react-redux' 
+import { useSelector } from 'react-redux'
+import { Box } from "@radix-ui/themes"
 
 const NotificationDisplay = () => {
   const { notificationType, notificationMessage } = useSelector(state => state.notification)
   if (notificationType === "success" || notificationType === 'deleted') {
     return (
-      <div className="notification-container">
-        <div id="notification" className="notification-success">
+      <Box>
+        <Box id="notification">
           {notificationMessage}
-        </div>
-      </div>
+        </Box>
+      </Box>
     );
   } else if (notificationType === "error") {
     return (
-      <div className="notification-container">
-        <div id="notification" className="notification-failure">
+      <Box>
+        <Box id="notification">
           {`error: ${notificationMessage}`}
-        </div>
-      </div>
+        </Box>
+      </Box>
     );
   }
   return null

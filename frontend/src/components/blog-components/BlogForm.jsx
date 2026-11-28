@@ -2,6 +2,7 @@ import { setTitle, setAuthor, setUrl, setAllThreeToBlank } from '../../reducers/
 import { addBlog } from '../../reducers/blogSlice.js'
 import { useSelector, useDispatch } from 'react-redux';
 import { setNotificationAndTimeout } from '../../reducers/notificationSlice.js'
+import { Box, Button, Heading, Text, TextField } from "@radix-ui/themes"
 
 const BlogForm = () => {
   const { title, author, url } = useSelector(state => state.blogInfo)
@@ -29,46 +30,43 @@ const BlogForm = () => {
 
   return (
     <>
-      <h2 className="header">Add new blog</h2>
+      <Heading as="h2">Add new blog</Heading>
       <form onSubmit={handleSubmit}>
-        <div className="flex flex-col gap-2 p-2">
-          <div className="labelInputClass">
-            <label className="mr-18px">Title:</label>
-            <input
+        <Box>
+          <Box>
+            <Text as="label">Title:</Text>
+            <TextField.Root
               data-testid="title"
               type="text"
               name="title"
               value={title}
               onChange={({ target }) => dispatch(setTitle(target.value))}
-              className="input"
             />
-          </div>
-          <div className="labelInputClass">
-            <label>Author:</label>
-            <input
+          </Box>
+          <Box>
+            <Text as="label">Author:</Text>
+            <TextField.Root
               data-testid="author"
               type="text"
               name="author"
               value={author}
               onChange={({ target }) => dispatch(setAuthor(target.value))}
-              className="input ml-0.5px w-142px"
             />
-          </div>
-          <div className="labelInputClass">
-            <label className="mr-25px">Url:</label>
-            <input
+          </Box>
+          <Box>
+            <Text as="label">Url:</Text>
+            <TextField.Root
               data-testid="url"
               type="text"
               name="url"
               value={url}
               onChange={({ target }) => dispatch(setUrl(target.value))}
-              className="input"
             />
-          </div>
-        </div>
-        <button className="btn mb-1" data-testid="createBlogButton" type="submit">
+          </Box>
+        </Box>
+        <Button data-testid="createBlogButton" type="submit">
           create new blog
-        </button>
+        </Button>
       </form>
     </>
   );

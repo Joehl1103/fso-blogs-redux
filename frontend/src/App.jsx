@@ -15,6 +15,7 @@ import { setToken } from "./reducers/tokenSlice";
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import './styles.css'
+import { Box } from "@radix-ui/themes"
 
 const App = () => {
   const loggedinUser = useSelector(state => state.loggedinUser)
@@ -34,7 +35,7 @@ const App = () => {
   }, []);
 
   return (
-    <div className="">
+    <Box>
         {loggedinUser.token.length === 0 ? (<></>):(<Nav loggedinUser={loggedinUser}/>)}
      
       <Routes>
@@ -62,7 +63,7 @@ const App = () => {
         }/>
       </Routes>
       <Footer/>
-    </div>
+    </Box>
   )
 }
 

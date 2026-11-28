@@ -1,11 +1,13 @@
+import { Button } from "@radix-ui/themes"
+
 const DeleteButton = ({ blog, handleBlogDelete }) => {
   return (
     <>
-      <button className="btn"
+      <Button
         onClick={() => handleBlogDelete(blog.id, blog.title, blog.author)}
       >
         delete blog
-      </button>
+      </Button>
       <br />
     </>
   );

@@ -1,29 +1,30 @@
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
+import { Box, Table } from "@radix-ui/themes"
 
 const UserView = () => {
     const users = useSelector(state => state.users)
  return (
-    <div className="relative overflow-x-auto flex-col justify-items-center mt-5">
-        <table className="border-collapse ">
-            <thead className="bg-sky-400 ">
-                <tr>
-                    <th className="header-cell-left">Username</th>
-                    <th className="header-cell-right">Number of Blogs</th>
-                </tr>
-            </thead>
-            <tbody>
+    <Box>
+        <Table.Root>
+            <Table.Header>
+                <Table.Row>
+                    <Table.ColumnHeaderCell>Username</Table.ColumnHeaderCell>
+                    <Table.ColumnHeaderCell>Number of Blogs</Table.ColumnHeaderCell>
+                </Table.Row>
+            </Table.Header>
+            <Table.Body>
                 {users.map(u => {
                     return(
-                        <tr key={u._id} className="bg-sky-100">
-                            <td className="body-cell-left"><Link to={`/users/${u._id}`}>{u.username}</Link></td>
-                            <td className="body-cell-right">{u.blogs.length}</td>
-                        </tr>
+                        <Table.Row key={u._id}>
+                            <Table.Cell><Link to={`/users/${u._id}`}>{u.username}</Link></Table.Cell>
+                            <Table.Cell>{u.blogs.length}</Table.Cell>
+                        </Table.Row>
                     )
                 })}
-            </tbody>
-        </table>
-    </div>
+            </Table.Body>
+        </Table.Root>
+    </Box>
  )
 }
 

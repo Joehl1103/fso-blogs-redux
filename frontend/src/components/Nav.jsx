@@ -3,6 +3,7 @@ import { useDispatch } from 'react-redux'
 import { ImMenu } from 'react-icons/im'
 import { Link, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
+import { Box, Button, Strong } from "@radix-ui/themes"
 
 const Nav = ({ loggedinUser }) => {
     const [navVisibility,setNavVisibility] = useState(true)
@@ -20,32 +21,29 @@ const Nav = ({ loggedinUser }) => {
         setNavVisibility(!navVisibility)
       }
 
-    const navClassName = navVisibility ? 'flex flex-row gap-4 bg-red-300 p-1' : 'flex flex-row bg-red-300 gap-4 p-1'
-    const menuIconClassName = navVisibility ? 'text-red-800 p-1 cursor-pointer' : 'text-red-800 p-1 cursor-pointer'
-    const menuTextClassName = navVisibility ? 'hidden' : 'visible text-red-800 pt-1'
-    const linkClassname = navVisibility ? 'flex flex-row gap-4 pt-1 pl-0' : 'invisible'
-    const linkTextClassName = 'text-red-900 hover:font-bold no-underline'
     return (
         <>
-            <div className="flex w-full">
-                
-                <div className="grow">
-                    <nav className={navClassName}>
-                        <div onClick={handleNavVisibility}><ImMenu className={menuIconClassName}/></div>
-                        <div className={menuTextClassName}>Menu</div>
-                        <div className={linkClassname}>
-                            <Link className={linkTextClassName} to="/blogs">Blogs</Link>
-                            <Link className={linkTextClassName} to="/users">Users</Link>
-                        </div>
+            <Box>
+                <Box>
+                    <nav>
+                        <Box onClick={handleNavVisibility}><ImMenu /></Box>
+                        {navVisibility ? (
+                            <Box>
+                                <Link to="/blogs">Blogs</Link>
+                                <Link to="/users">Users</Link>
+                            </Box>
+                        ) : (
+                            <Box>Menu</Box>
+                        )}
                     </nav>
-                </div>
-                <div className="grow place-content-center justify-center bg-slate-200 p-2">
-                Logged in as <b>{loggedinUser.username}</b>{" "}
-                </div>
-                <div className="basis-1/8 place-content-center p-1 bg-slate-200">
-                    <button className="btn" onClick={handleLogout}>logout</button>
-                </div>
-            </div> 
+                </Box>
+                <Box>
+                Logged in as <Strong>{loggedinUser.username}</Strong>{" "}
+                </Box>
+                <Box>
+                    <Button onClick={handleLogout}>logout</Button>
+                </Box>
+            </Box>
         </>
     )
 }

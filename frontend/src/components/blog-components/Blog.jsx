@@ -8,6 +8,7 @@ import { setNotificationAndTimeout } from "../../reducers/notificationSlice";
 import RootRedirect from "../route-components/RootRedirect";
 import commentsService from '../../services/commentsService'
 import { Link } from 'react-router-dom'
+import { Box, Button, Em, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea } from "@radix-ui/themes"
 
 const Blog = ({
   loggedinUser,
@@ -50,12 +51,12 @@ const Blog = ({
   }
 
   if (!users || users.length === 0 || !blogs) {
-    return <div>...loading</div>
+    return <Box>...loading</Box>
   }
 
   const blog = blogs.filter(b => b.id === blogId)[0]
   if (!blog) {
-    return <div>...loading</div>
+    return <Box>...loading</Box>
   }
 
   const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
@@ -112,70 +113,70 @@ const Blog = ({
   }
 
   return (
-    <div>
-      <div className="">
-        <h2 className="header">Blog</h2>
-        <div className="m-2">
-        <h3 data-testid="blog-title">{blog.title} by {blog.author}</h3>
-          <div className="flex-col">
-            <div>Author: {blog.author}</div>
-            <div>Url: <a href={blog.url}>{blog.url}</a></div>
-            <div className="flex gap-1">
-              <div>Likes: {blog.likes}</div>
-              <button className="btn" data-testid={"like-button"} onClick={() => handleLike(blog)}>
+    <Box>
+      <Box>
+        <Heading as="h2">Blog</Heading>
+        <Box>
+        <Heading as="h3" data-testid="blog-title">{blog.title} by {blog.author}</Heading>
+          <Box>
+            <Box>Author: {blog.author}</Box>
+            <Box>Url: <ThemeLink href={blog.url}>{blog.url}</ThemeLink></Box>
+            <Box>
+              <Box>Likes: {blog.likes}</Box>
+              <Button data-testid={"like-button"} onClick={() => handleLike(blog)}>
                 like
-              </button>
-            </div>
-            <div className="flex gap-2">
-              <div>
+              </Button>
+            </Box>
+            <Box>
+              <Box>
                 Blog added by{' '}
                 {blogUser ? (
-                  <span className="link"><Link to={`/users/${blogUser._id}`}>{blogUser.username}</Link></span>
+                  <Text as="span"><Link to={`/users/${blogUser._id}`}>{blogUser.username}</Link></Text>
                 ) : (
-                  <span>unknown</span>
+                  <Text as="span">unknown</Text>
                 )}
-              </div>
-              <div>
+              </Box>
+              <Box>
                 {blogUserId && loggedinUser.id === blogUserId ? (
                   <DeleteButton blog={blog} handleBlogDelete={handleBlogDelete} />
                 ) : null}
-              </div>
-            </div>
-          </div>
-          </div>
-      </div>
-      <div>
-        <div>
-          <h2 className="header mb-1">Comments</h2> 
+              </Box>
+            </Box>
+          </Box>
+          </Box>
+      </Box>
+      <Box>
+        <Box>
+          <Heading as="h2">Comments</Heading>
           <Togglable buttonLabel="add comment" cancelLabel="close">
             <form onSubmit={handleCommentSubmit}>
-              <label>Add comment:</label><br/>
-              <textarea className="input h-20 w-60 font-sans" value={commentValue} onChange={({ target }) => setCommentValue(target.value)} /><br/>
-              <button className="btn mb-1" type="submit">submit</button>
+              <Text as="label">Add comment:</Text><br/>
+              <TextArea value={commentValue} onChange={({ target }) => setCommentValue(target.value)} /><br/>
+              <Button type="submit">submit</Button>
             </form>
           </Togglable>
-         </div>
-         <div>
+         </Box>
+         <Box>
           {blogComments && blogComments.length > 0 ? (
             blogComments.map(c => {
             return (
-              <div className="m-3" key={c.id}>
-                <hr/>
-                <div><q>{c.content}</q></div>
-                <div><i>on {formatDate(new Date(c.date))} by {c.user?.username ?? 'unknown'}</i> 
-                  {c.user?._id === loggedinUser.id && 
-                    <button className="btn ml-1" onClick={() => handleCommentDelete(c.id)}>
+              <Box key={c.id}>
+                <Separator/>
+                <Box><Quote>{c.content}</Quote></Box>
+                <Box><Em>on {formatDate(new Date(c.date))} by {c.user?.username ?? 'unknown'}</Em>
+                  {c.user?._id === loggedinUser.id &&
+                    <Button onClick={() => handleCommentDelete(c.id)}>
                       delete
-                    </button>}
-                </div>
-              </div>
+                    </Button>}
+                </Box>
+              </Box>
             )
             }))
           : (
             null)}
-         </div>
-      </div>
-    </div>
+         </Box>
+      </Box>
+    </Box>
   );
 };
 
