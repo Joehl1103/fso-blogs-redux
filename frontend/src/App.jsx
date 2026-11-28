@@ -24,7 +24,6 @@ export const NAV_MODE = {
 const App = () => {
     const [appearance,setAppearance] = useState("light")
     const loggedinUser = useSelector(state => state.loggedinUser)
-    console.log('loggedInUSe',loggedinUser)
     const dispatch = useDispatch()
 
     useEffect(() => {

@@ -4,6 +4,7 @@ import { faDev } from "@fortawesome/free-brands-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Callout, Card, Text, Flex, Switch, IconButton } from "@radix-ui/themes"
 import PasswordInput from "./../Util/PasswordInput";
+import Notification from "../Util/Notification"
 
 const DemoCredentials = () => {
     const [enabled,setEnabled] = useState(false)
@@ -62,18 +63,7 @@ const DemoCredentials = () => {
     },[enabled,devPwOk])
 
 
-    function Notification({errorMessage}){
-       return (
-            <Callout.Root  mb="0.25rem" size="1" color="red" role="alert">
-                <Callout.Icon>
-                    <ExclamationTriangleIcon/>
-                </Callout.Icon>
-                <Callout.Text>
-                    {errorMessage}
-                </Callout.Text>
-            </Callout.Root>
-       ) 
-    }
+  
 
     return (
         <Card mt="2rem">
