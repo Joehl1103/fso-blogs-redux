@@ -6,6 +6,7 @@ const PasswordInput = ({ password, setPassword }) => {
     const [hidden,setHidden] = useState(true)
 return (
     <TextField.Root 
+            data-testid="password-input"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             type={hidden ? "password" : 'text'} 

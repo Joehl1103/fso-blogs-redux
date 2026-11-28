@@ -16,14 +16,14 @@ const DemoCredentials = () => {
 
     const content = {
         prod: {
-            demoCredentialHeader: "Demo credentials dev:",
+            demoCredentialHeader: "Demo credentials:",
             username: "genericuser",
             password: "Generic1!"
         },
         dev: {
-            demoCredentialHeader: "Demo credentials:",
-            username: import.meta.VITE_DC_DEV_UN,
-            password: import.meta.VITE_DC_DEV_PW
+            demoCredentialHeader: "Demo credentials dev:",
+            username: import.meta.env.VITE_DC_DEV_UN,
+            password: import.meta.env.VITE_DC_DEV_PW
         }
     }
 
@@ -34,10 +34,8 @@ const DemoCredentials = () => {
     }
 
     function handleDevPwCheck(){
-        console.log('devPw',devPw)
         if(devPw === import.meta.env.VITE_DC_DEV_ACCESS_PW){
             setDevPwOk(true)
-            console.log(devPwOk)
         } else{
             setDevPwOk(false)
             setDevPw("")
@@ -50,7 +48,7 @@ const DemoCredentials = () => {
 
     function Credentials(){
         return (
-            <Flex direction="column" align="center">
+            <Flex data-testid="dc-dev-credentials" direction="column" align="center">
                 <Text as="p"><Text as="span">Username: </Text><Text as="span">{demoCredUsername}</Text></Text>
                 <Text as="p"><Text as="span">Password: </Text><Text as="span">{demoCredPassword}</Text></Text>
             </Flex>
@@ -95,7 +93,7 @@ const DemoCredentials = () => {
                         {errorMessage.length > 0 && <Notification errorMessage={errorMessage}/>}
                         <Flex direction="row" gap="2" align="center" >
                             <PasswordInput password={devPw} setPassword={setDevPw}/>
-                            <IconButton size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
+                            <IconButton data-testid="check-button" size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
                         </Flex>
                             {devPwOk && <Credentials/>}
                     </Flex>

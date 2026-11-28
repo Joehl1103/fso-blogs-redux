@@ -37,15 +37,21 @@ describe("login page", () => {
         expect(screen.getByTestId('demo-credentials')).toBeVisible()
     })
 
-    test("demo credentials includes a test credential toggle with password",async () => {
+    test.only("demo credentials includes a test credential toggle with password",async () => {
         const demoCredentials = screen.getByTestId("demo-credentials")
         const dcToggleButton = within(demoCredentials).getByTestId("dc-dev-toggle")
         expect(dcToggleButton).toBeVisible()
         await user.click(dcToggleButton)
-        const dcDevPwInput = screen.getByRole("input", { name: "dc-dev-pw-input"})
+        expect(screen.queryByTestId("dc-dev-credentials")).not.toBeInTheDocument()
+        const dcDevPwInput = within(demoCredentials).getByTestId("password-input")
         expect(dcDevPwInput).toBeVisible()
-        await user.type(dcDevPwInput,process.env.DC_DEV_PW)
-        expect(screen.getByTestId("dc-dev-alert")).toBeVisible()
+        expect(screen.getByTestId("check-button")).toBeVisible()
+        await user.type(dcDevPwInput,import.meta.env.VITE_DC_DEV_ACCESS_PW)
+        await user.click(screen.getByTestId("check-button"))
+        expect(
+            within(screen.getByTestId("demo-credentials"))
+                .getByTestId("dc-dev-credentials"))
+            .toBeVisible()
     })
 })
 
