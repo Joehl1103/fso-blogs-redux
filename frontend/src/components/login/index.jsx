@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PasswordInput from "../Util/PasswordInput";
 import { useDispatch } from "react-redux";
+import store from "../../store.js";
 import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
 import { setTimeoutForLogout } from "../../utils/helper.js";
 import { useNavigate } from 'react-router'
@@ -9,7 +10,7 @@ import Notification from "../Util/Notification.jsx";
 import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
 
 const LoginForm = () => {
-    const dispatch = useDispatch()
+    const dispatch = /** @type {typeof store.dispatch} */ (useDispatch())
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const [isLoading, setIsLoading] = useState(false)
@@ -22,9 +23,8 @@ const LoginForm = () => {
         try {
             await dispatch(loginAndSetLoggedinUser(username, password))
             setTimeoutForLogout()
-            navigate('/blogs')
+            navigate('/home')
         } catch (e) {
-            console.log('e',e)
             if(/401/.test(e.message) || /404/.test(e.message)){
                 setErrorMessage("Invalid username and password")
             }

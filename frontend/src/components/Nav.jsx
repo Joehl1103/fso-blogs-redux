@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch } from 'react-redux'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
 import { AlertDialog, Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
 import { SunIcon, MoonIcon, ExitIcon, CheckIcon, Cross2Icon } from "@radix-ui/react-icons"
@@ -42,6 +42,19 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
         )
     }
 
+    const NAV_LINKS = [
+        { label: "Home", to: "/home", section: "/home", testId: "home" },
+        { label: "Blogs", to: "/blogs", section: "/blogs", testId: "blogs" },
+        { label: "Users", to: "/users", section: "/users", testId: "users" },
+    ]
+
+    function inSection(pathname, section){
+        return pathname === section || pathname.startsWith(`${section}/`)
+    }
+
+    const { pathname } = useLocation()
+    const links = NAV_LINKS.filter((link) => !inSection(pathname,link.section))
+
     return (
         <Grid columns="minmax(0,1fr) auto minmax(0,1fr)">
             <Box>
@@ -53,15 +66,15 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
             {mode === NAV_MODE.LOG_IN &&
                 <Box data-testid="nav" display="contents">
                     <TabNav.Root size="1">
-                        <TabNav.Link data-testid="home" asChild>
-                            <Link to="/">Home</Link>
-                        </TabNav.Link>
-                        <TabNav.Link data-testid="blogs" asChild>
-                            <Link to="/blogs">Blogs</Link>
-                        </TabNav.Link>
-                        <TabNav.Link data-testid="users" asChild>
-                            <Link to="/users">Users</Link>
-                        </TabNav.Link>
+                        {
+                            links.map(link => {
+                                return (
+                                    <TabNav.Link key={link.to} data-testid={link.testId} asChild>
+                                        <Link to={link.to}>{link.label}</Link>
+                                    </TabNav.Link>
+                                )
+                            })
+                        }
                     </TabNav.Root>
                     <Flex gap="2" align="center" justify="end">
                         <Text size="1">Logged in as <Strong>{loggedinUser.username}</Strong></Text>

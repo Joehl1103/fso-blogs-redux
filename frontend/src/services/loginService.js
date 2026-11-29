@@ -9,6 +9,7 @@ const login = async (credentials) => {
         `${BASE_URL}/api/login`,
         credentials,
     );
+    console.log('response',response)
     return response.data;
 };
 

@@ -2,10 +2,15 @@ import { test, expect, vi, describe, beforeEach, afterEach } from "vitest"
 import { render, screen, within, waitForElementToBeRemoved } from "@testing-library/react"
 import userEvent from '@testing-library/user-event'
 import { Provider } from "react-redux"
+import { configureStore } from "@reduxjs/toolkit"
 import App from "../App"
 import store from "../store"
+import blogReducer from "../reducers/blogSlice"
+import blogInfoReducer from "../reducers/blogInfoSlice"
+import loggedinUserReducer from "../reducers/loggedinUserSlice"
+import usersReducer from "../reducers/usersSlice"
+import tokenReducer from "../reducers/tokenSlice"
 import { MemoryRouter } from "react-router"
-import { useLocation } from "react-router-dom"
 import usersService from "../services/usersService"
 import blogsService from "../services/blogsService.js"
 import loginService from "../services/loginService.js"  
@@ -13,12 +18,6 @@ import axios from "axios"
 
 const user = userEvent.setup()
 const DC_DEV_ACCESS_PW = process.env.VITE_DC_DEV_ACCESS_PW
-
-
-function SOMETHING(){
-    const { pathname } = useLocation()
-    console.log('pathname',pathname)
-}
 
 
 describe("login page", () => {
@@ -84,7 +83,7 @@ describe("login page", () => {
     },10000)
 })
 
-describe.only("navigation",() => {
+describe("navigation",() => {
     describe("logged in", () => {
         beforeEach(async () => {
             const loggedInUser = {
@@ -98,11 +97,24 @@ describe.only("navigation",() => {
             vi.spyOn(usersService, "getUsers").mockResolvedValue([])
             vi.spyOn(blogsService, "getAll").mockResolvedValue([])
 
+            const loggedInStore = configureStore({
+                reducer: {
+                    blogs: blogReducer,
+                    blogInfo: blogInfoReducer,
+                    loggedinUser: loggedinUserReducer,
+                    users: usersReducer,
+                    token: tokenReducer,
+                },
+                preloadedState: {
+                    loggedinUser: loggedInUser,
+                    token: `Bearer ${loggedInUser.token}`,
+                },
+            })
+
             render(
-                <MemoryRouter initialEntries={['/']}>
-                    <Provider store={store}>
+                <MemoryRouter initialEntries={['/home']}>
+                    <Provider store={loggedInStore}>
                         <App/>
-                        <SOMETHING/>
                     </Provider>
                 </MemoryRouter>
             )
@@ -113,33 +125,32 @@ describe.only("navigation",() => {
         })
         
         test('logged in displays home page', async () => {
-            expect(screen.getByRole("heading", { name: "Blogs"})).toBeVisible()
+            expect(await screen.findByText("Home", { selector: "div" })).toBeVisible()
         })
 
         test("nav does not display current page", async () => {
-            const thing = {
-                blogs: {
-                    nav: "Blogs",
-                    route: "/blogs",
-                    testId: "blogs"
-                },
-                users: {
-                    nav: "Users",
-                    route: "/users",
-                    testId: "users"
-                },
-                home: {
-                    nav: "Home",
-                    route: "/home",
-                    testId: "home"
-                }
-            }
+            const nav = () => within(screen.getByTestId("nav"))
 
-            for(const el of Object.values(thing)){
-                const navBefore = screen.getByTestId("nav")
-                await user.click(within(navBefore).getByTestId(`${el.testId}`))
-                expect(screen.getByTestId(`${el.testId}`)).not.toBeVisible()
-            }
+            expect(await screen.findByText("Home", { selector: "div" })).toBeVisible()
+            expect(nav().queryByTestId("home")).not.toBeInTheDocument()
+            expect(nav().getByTestId("blogs")).toBeVisible()
+            expect(nav().getByTestId("users")).toBeVisible()
+
+            await user.click(nav().getByTestId("blogs"))
+            expect(await screen.findByRole("heading", { name: "Blogs" })).toBeVisible()
+            expect(nav().queryByTestId("blogs")).not.toBeInTheDocument()
+            expect(nav().getByTestId("home")).toBeVisible()
+            expect(nav().getByTestId("users")).toBeVisible()
+
+            await user.click(nav().getByTestId("users"))
+            expect(await screen.findByRole("columnheader", { name: "Username" })).toBeVisible()
+            expect(nav().queryByTestId("users")).not.toBeInTheDocument()
+            expect(nav().getByTestId("blogs")).toBeVisible()
+            expect(nav().getByTestId("home")).toBeVisible()
+
+            await user.click(nav().getByTestId("home"))
+            expect(await screen.findByText("Home", { selector: "div" })).toBeVisible()
+            expect(nav().queryByTestId("home")).not.toBeInTheDocument()
         })
     })
 })

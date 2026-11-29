@@ -35,12 +35,8 @@ export const { setLoggedinUserState, clearLoggedinUserState } = userSlice.action
 
 export const loginAndSetLoggedinUser = (username, password) => {
     return async dispatch => {
-        let user = ''
-        try {
-            user = await loginService.login({ username, password })
-        } catch (e) {
-            throw new Error(`error: ${e.message}`)
-        }
+        console.log('here')
+        const user = await loginService.login({ username, password })
         dispatch(setLoggedinUserState(user))
         window.localStorage.setItem("loggedinUser", JSON.stringify(user))
         dispatch(setToken(user.token))
