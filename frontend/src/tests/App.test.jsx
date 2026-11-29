@@ -210,25 +210,46 @@ describe("blogs", () => {
             await user.click(screen.getByTestId("add-blog"))
             expect(screen.getByTestId("blog-form")).toBeVisible()
         })
+        describe("blog list", () => {
+            async function fillOutFormAndSubmit(){
+                await user.click(screen.getByTestId("add-blog"))
+                const form = screen.getByTestId("blog-form")
+                await user.type(within(form).getByTestId("title"),"new blog")
+                await user.type(within(form).getByTestId("author"),"new author")
+                await user.type(within(form).getByTestId("url"),"http://newblog.com")
+                await user.click(within(form).getByTestId("createBlogButton"))
+            }
 
-        test.only("adding a blog adds it to the display", async () => {
-            vi.spyOn(blogsService,"createBlog").mockResolvedValue({
-                id: "blog-2",
-                title: "new blog",
-                author: "new author",
-                url: "http://newblog.com",
-                likes: 0,
-                user: "user-id"
+            test("adding a blog adds it to the display", async () => {
+                vi.spyOn(blogsService,"createBlog").mockResolvedValue({
+                    id: "blog-2",
+                    title: "new blog",
+                    author: "new author",
+                    url: "http://newblog.com",
+                    likes: 0,
+                    user: "user-id"
+                })
+                await fillOutFormAndSubmit()
+                expect(screen.queryByTestId("blog-form")).not.toBeInTheDocument()
+                expect(screen.getByTestId("blog-2")).toHaveTextContent("new blog")
             })
-            await user.click(screen.getByTestId("add-blog"))
-            const form = screen.getByTestId("blog-form")
-            await user.type(within(form).getByTestId("title"),"new blog")
-            await user.type(within(form).getByTestId("author"),"new author")
-            await user.type(within(form).getByTestId("url"),"http://newblog.com")
-            await user.click(within(form).getByTestId("createBlogButton"))
-            expect(screen.queryByTestId("blog-form")).not.toBeInTheDocument()
-            expect(screen.getByTestId("blog-2")).toHaveTextContent("new blog")
+
+            test.only("when adding blog throws error, is displayed in form", async () => {
+                vi.spyOn(blogsService, "createBlog").mockRejectedValue(
+                        new axios.AxiosError(
+                            "Request failed with status code 400",
+                            "ERR_BAD_REQUEST",
+                            undefined,
+                            undefined,
+                            { status: 400, data: { error: "Something went wrong with submission" }},
+                    )
+                )
+                await fillOutFormAndSubmit()
+                expect(screen.getByTestId("blog-form")).toBeVisible()
+                expect(screen.getByTestId("error-notification")).toBeVisible()
+            })
         })
+        
 
     })
 
