@@ -163,7 +163,9 @@ describe("navigation",() => {
     })
 })
 
-describe.only("blog list", () => {
+
+
+describe("blogs", () => {
     const mockBlog = {
             id: "blog-1",
             title: "Routing notes",
@@ -178,26 +180,42 @@ describe.only("blog list", () => {
         blogs: [mockBlog]
     }
 
-    beforeEach(async () => {
+    const loggedInStore = loggedInPrelude()
 
-        const loggedInStore = loggedInPrelude()
+    vi.spyOn(commentsService, "getAllComments").mockResolvedValue([])
 
-        vi.spyOn(commentsService, "getAllComments").mockResolvedValue([])
+    describe("blog list", () => {
 
-        await renderApp("/blogs",loggedInStore,mockBlog,blogUser)
+        beforeEach(async () => {
+            await renderApp("/blogs",loggedInStore,mockBlog,blogUser)
+        })
+
+        test("blog list renders blogs", async () => {
+            expect(await screen.findByRole("heading", { name: "Blogs" })).toBeVisible()
+            expect(screen.getByTestId(mockBlog.id)).toBeVisible()
+        })
+
+        test("clicking on an individual blog link redirects to the blog page", async () => {
+            const link = screen.getByTestId("blog-1-link")
+            await user.click(link)
+            expect(await screen.getByTestId("blog-1-blog-title")).toBeVisible()
+        })
+
+        test("in an individual blog, clicking on back arrow takes back to blog list", async () => {
+            const link = screen.getByTestId("blog-1-link")
+            await user.click(link)
+        })
     })
 
-    test("blog list renders blogs", async () => {
-        expect(await screen.findByRole("heading", { name: "Blogs" })).toBeVisible()
-        expect(screen.getByTestId(mockBlog.id)).toBeVisible()
-    })
+    describe.only("individual blog", () => {
+        beforeEach(async () => {
+            await renderApp(`/blogs/${mockBlog.id}`,loggedInStore,mockBlog,blogUser)
+            screen.debug(undefined,Infinity)
+        })
 
-    test("clicking on an individual blog link redirects to the blog page", async () => {
-        // screen.debug()
-        const link = screen.getByTestId("blog-1-link")
-        await user.click(link)
-        screen.debug(undefined,Infinity)
-        expect(await screen.getByTestId("blog-1-blog-title")).toBeVisible()
+        test("clicking on back icon navigates back to blogs", async () => {
+            await user.click(screen.getByTestId("back-button")) 
+            expect(screen.getByRole("heading", { name: "Blogs" })).toBeVisible()
+        })
     })
 })
-

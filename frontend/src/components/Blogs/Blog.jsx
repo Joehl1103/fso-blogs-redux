@@ -7,7 +7,8 @@ import { deleteBlog, upLike } from "../../reducers/blogSlice";
 import RootRedirect from "../Routes/RootRedirect";
 import commentsService from '../../services/commentsService'
 import { Link } from 'react-router-dom'
-import { Box, Button, Em, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea } from "@radix-ui/themes"
+import { Box, Button, Em, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea, IconButton } from "@radix-ui/themes"
+import { ArrowLeftIcon } from "@radix-ui/react-icons"
 
 const Blog = ({
     loggedinUser,
@@ -109,6 +110,9 @@ const Blog = ({
 
     return (
         <Box>
+            <Box>
+                <IconButton data-testid="back-button" onClick={() => navigate("/blogs")}><ArrowLeftIcon/></IconButton>
+            </Box>
             <Box>
                 <Heading as="h2">Blog</Heading>
                 <Box>
