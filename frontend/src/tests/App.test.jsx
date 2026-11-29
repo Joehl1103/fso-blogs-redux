@@ -206,10 +206,30 @@ describe("blogs", () => {
             await user.click(link)
         })
 
-        test.only("clicking on add blog brings up a dialog", async () => {
+        test("clicking on add blog brings up a dialog", async () => {
             await user.click(screen.getByTestId("add-blog"))
             expect(screen.getByTestId("blog-form")).toBeVisible()
         })
+
+        test.only("adding a blog adds it to the display", async () => {
+            vi.spyOn(blogsService,"createBlog").mockResolvedValue({
+                id: "blog-2",
+                title: "new blog",
+                author: "new author",
+                url: "http://newblog.com",
+                likes: 0,
+                user: "user-id"
+            })
+            await user.click(screen.getByTestId("add-blog"))
+            const form = screen.getByTestId("blog-form")
+            await user.type(within(form).getByTestId("title"),"new blog")
+            await user.type(within(form).getByTestId("author"),"new author")
+            await user.type(within(form).getByTestId("url"),"http://newblog.com")
+            await user.click(within(form).getByTestId("createBlogButton"))
+            expect(screen.queryByTestId("blog-form")).not.toBeInTheDocument()
+            expect(screen.getByTestId("blog-2")).toHaveTextContent("new blog")
+        })
+
     })
 
     describe("individual blog", () => {
@@ -222,5 +242,6 @@ describe("blogs", () => {
             await user.click(screen.getByTestId("back-button")) 
             expect(screen.getByRole("heading", { name: "Blogs" })).toBeVisible()
         })
-    })
+
+            })
 })

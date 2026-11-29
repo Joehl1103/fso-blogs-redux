@@ -1,3 +1,4 @@
+import { useState } from "react";
 import BlogForm from "./BlogForm";
 import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
@@ -10,10 +11,13 @@ import { PlusCircledIcon } from "@radix-ui/react-icons";
 // import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
+
 const BlogDisplay = () => {
+    const [open,setOpen] = useState(false)
+    const [error,setError] = useState("")
     const blogs = useSelector(state => state.blogs)
-    const token = useSelector(state => state.token)
     const loggedinUser = useSelector(state => state.loggedinUser)
+    const token = useSelector(state => state.token)
     const dispatch = useDispatch()
 
     const handleBlogDelete = async (id, title, author) => {
@@ -21,6 +25,7 @@ const BlogDisplay = () => {
             dispatch(deleteBlog(id, token))
         }
     }
+    
 
     const overlayStyle = {
         backgrounColor: "var(--bronze-12)",
@@ -47,7 +52,7 @@ const BlogDisplay = () => {
         <Flex data-testid="blog-list" direction="column" gap="2">
             <Flex gap="2" align="center" justify="center">
                 <Heading as="h2" >Blogs</Heading>
-                <Dialog.Root>
+                <Dialog.Root open={open} onOpenChange={setOpen}>
                     <Dialog.Trigger asChild>
                         <IconButton size="1" variant="ghost" title="add a new blog" data-testid="add-blog"><PlusCircledIcon/></IconButton>
                     </Dialog.Trigger>
@@ -56,14 +61,7 @@ const BlogDisplay = () => {
                         <Dialog.Content style={contentStyle}>
                             <Dialog.Title>Add new blog</Dialog.Title>
                             <Dialog.Description></Dialog.Description>
-                            <BlogForm/>
-                            <Box>
-                                <Dialog.Close asChild>
-                                    <Button data-testid="createBlogButton" type="submit">
-                                        Save
-                                    </Button>
-                                </Dialog.Close>
-                            </Box>
+                            <BlogForm setOpen={setOpen}/>
                             <Dialog.Close asChild>
                                 <Button>Close</Button>
                             </Dialog.Close>
@@ -71,43 +69,38 @@ const BlogDisplay = () => {
                     </Dialog.Portal>
                 </Dialog.Root>
             </Flex>
-                <Table.Root>
-                    <Table.Header>
-                       <Table.Row> 
-                            <Table.ColumnHeaderCell>Author</Table.ColumnHeaderCell>
-                            <Table.ColumnHeaderCell>Title</Table.ColumnHeaderCell>
-                            <Table.ColumnHeaderCell></Table.ColumnHeaderCell>
-                       </Table.Row>
-                    </Table.Header>
-                    <Table.Body>
-                        {
-                            blogs && blogs.map((blog) => {
-                                const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
-                                const canDelete = blogUserId && loggedinUser.id === blogUserId
-                                return (
-                                    <Table.Row data-testid={blog.id} key={blog.id} >
-                                        <Table.RowHeaderCell>{blog.author}</Table.RowHeaderCell>
-                                        <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}>{blog.title}</Link></Table.RowHeaderCell>
-                                        <Table.RowHeaderCell>
-                                        {
-                                            canDelete 
-                                            ? <TrashIconButton
-                                                onClick={() => handleBlogDelete(blog.id,blog.title,blog.author)}
-                                              />
-                                            : null
-                                        }
-                                        </Table.RowHeaderCell>
-                                    </Table.Row>
-                                )
-                            })
-                        }
-                    </Table.Body>
-                </Table.Root>
-            {/* <Box align="center"> */}
-            {/*     <Togglable buttonLabel="create new blog" cancelLabel="cancel"> */}
-            {/*         <BlogForm /> */}
-            {/*     </Togglable> */}
-            {/* </Box> */}
+            <Table.Root>
+                <Table.Header>
+                   <Table.Row> 
+                        <Table.ColumnHeaderCell>Author</Table.ColumnHeaderCell>
+                        <Table.ColumnHeaderCell>Title</Table.ColumnHeaderCell>
+                        <Table.ColumnHeaderCell></Table.ColumnHeaderCell>
+                   </Table.Row>
+                </Table.Header>
+                <Table.Body data-testid="blog-list">
+                    {
+                        blogs && blogs.map((blog) => {
+                            const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
+                            const canDelete = blogUserId && loggedinUser.id === blogUserId
+                            return (
+                                <Table.Row data-testid={blog.id} key={blog.id} >
+                                    <Table.RowHeaderCell>{blog.author}</Table.RowHeaderCell>
+                                    <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}>{blog.title}</Link></Table.RowHeaderCell>
+                                    <Table.RowHeaderCell>
+                                    {
+                                        canDelete 
+                                        ? <TrashIconButton
+                                            onClick={() => handleBlogDelete(blog.id,blog.title,blog.author)}
+                                          />
+                                        : null
+                                    }
+                                    </Table.RowHeaderCell>
+                                </Table.Row>
+                            )
+                        })
+                    }
+                </Table.Body>
+            </Table.Root>
         </Flex>
 
     );
