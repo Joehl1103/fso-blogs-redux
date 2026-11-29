@@ -1,17 +1,25 @@
-import { test, expect, vi, describe, beforeEach } from "vitest"
+import { test, expect, vi, describe, beforeEach, afterEach } from "vitest"
 import { render, screen, within, waitForElementToBeRemoved } from "@testing-library/react"
 import userEvent from '@testing-library/user-event'
 import { Provider } from "react-redux"
 import App from "../App"
 import store from "../store"
 import { MemoryRouter } from "react-router"
+import { useLocation } from "react-router-dom"
 import usersService from "../services/usersService"
 import blogsService from "../services/blogsService.js"
-import loginService from "../services/loginService.js"
+import loginService from "../services/loginService.js"  
 import axios from "axios"
 
 const user = userEvent.setup()
 const DC_DEV_ACCESS_PW = process.env.VITE_DC_DEV_ACCESS_PW
+
+
+function SOMETHING(){
+    const { pathname } = useLocation()
+    console.log('pathname',pathname)
+}
+
 
 describe("login page", () => {
     beforeEach(async() => {
@@ -74,5 +82,65 @@ describe("login page", () => {
         expect(screen.queryByTestId("error-notification")).not.toBeInTheDocument()
         
     },10000)
+})
+
+describe.only("navigation",() => {
+    describe("logged in", () => {
+        beforeEach(async () => {
+            const loggedInUser = {
+                token: "test-token",
+                username: "testuser",
+                name: "Test User",
+                id: "user-id",
+            }
+
+            localStorage.setItem("loggedinUser", JSON.stringify(loggedInUser))
+            vi.spyOn(usersService, "getUsers").mockResolvedValue([])
+            vi.spyOn(blogsService, "getAll").mockResolvedValue([])
+
+            render(
+                <MemoryRouter initialEntries={['/']}>
+                    <Provider store={store}>
+                        <App/>
+                        <SOMETHING/>
+                    </Provider>
+                </MemoryRouter>
+            )
+        })
+
+        afterEach(() => {
+            localStorage.clear()
+        })
+        
+        test('logged in displays home page', async () => {
+            expect(screen.getByRole("heading", { name: "Blogs"})).toBeVisible()
+        })
+
+        test("nav does not display current page", async () => {
+            const thing = {
+                blogs: {
+                    nav: "Blogs",
+                    route: "/blogs",
+                    testId: "blogs"
+                },
+                users: {
+                    nav: "Users",
+                    route: "/users",
+                    testId: "users"
+                },
+                home: {
+                    nav: "Home",
+                    route: "/home",
+                    testId: "home"
+                }
+            }
+
+            for(const el of Object.values(thing)){
+                const navBefore = screen.getByTestId("nav")
+                await user.click(within(navBefore).getByTestId(`${el.testId}`))
+                expect(screen.getByTestId(`${el.testId}`)).not.toBeVisible()
+            }
+        })
+    })
 })
 

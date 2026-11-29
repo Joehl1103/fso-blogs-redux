@@ -51,12 +51,15 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                 }
             </Box>
             {mode === NAV_MODE.LOG_IN &&
-                <Box display="contents">
+                <Box data-testid="nav" display="contents">
                     <TabNav.Root size="1">
-                        <TabNav.Link asChild>
+                        <TabNav.Link data-testid="home" asChild>
+                            <Link to="/">Home</Link>
+                        </TabNav.Link>
+                        <TabNav.Link data-testid="blogs" asChild>
                             <Link to="/blogs">Blogs</Link>
                         </TabNav.Link>
-                        <TabNav.Link asChild>
+                        <TabNav.Link data-testid="users" asChild>
                             <Link to="/users">Users</Link>
                         </TabNav.Link>
                     </TabNav.Root>
