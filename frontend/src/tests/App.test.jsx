@@ -125,13 +125,13 @@ describe("navigation",() => {
         })
         
         test('logged in displays home page', async () => {
-            expect(await screen.findByText("Home", { selector: "div" })).toBeVisible()
+            expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible()
         })
 
         test("nav does not display current page", async () => {
             const nav = () => within(screen.getByTestId("nav"))
 
-            expect(await screen.findByText("Home", { selector: "div" })).toBeVisible()
+            expect(await screen.findByRole("heading",{ name: "Home" })).toBeVisible()
             expect(nav().queryByTestId("home")).not.toBeInTheDocument()
             expect(nav().getByTestId("blogs")).toBeVisible()
             expect(nav().getByTestId("users")).toBeVisible()
@@ -149,7 +149,7 @@ describe("navigation",() => {
             expect(nav().getByTestId("home")).toBeVisible()
 
             await user.click(nav().getByTestId("home"))
-            expect(await screen.findByText("Home", { selector: "div" })).toBeVisible()
+            expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible()
             expect(nav().queryByTestId("home")).not.toBeInTheDocument()
         })
     })
