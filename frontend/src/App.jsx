@@ -1,5 +1,5 @@
 import { useState,useEffect } from "react";
-import BlogDisplay from "./components/Blogs/BlogDisplay";
+import BlogDisplay from "./components/Blogs/index";
 import Blog from './components/Blogs/Blog'
 import Home from "./components/Home/index"
 import LoginForm from "./components/Login/index";
