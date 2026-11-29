@@ -8,7 +8,7 @@ import { setLoggedinUserState, logoutAndClearLoggedinUser } from "./reducers/log
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { initializeUsers } from "./reducers/usersSlice";
 import { initializeBlogs } from "./reducers/blogSlice";
-import UserView from './components/Users/UserView'
+import UserView from './components/Users/index'
 import User from './components/Users/User'
 import RootRedirect from "./components/Routes/RootRedirect";
 import ProtectedRoute from "./components/Routes/ProtectedRoute";

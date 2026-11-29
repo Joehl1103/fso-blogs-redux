@@ -2,7 +2,7 @@ import { Flex, Heading, Text } from "@radix-ui/themes";
 
 function Home(){
     return(
-        <Flex direction="column" gap="3" maxWidth="40rem">
+        <Flex direction="column" gap="3" maxWidth="40rem" mx="5">
             <Heading as="h1" align="center">Home</Heading>
             <Text as="p">
                 This is a shared list of blogs. Sign in to add a post, open one, and see who else is writing.

@@ -14,24 +14,57 @@ import { MemoryRouter } from "react-router"
 import usersService from "../services/usersService"
 import blogsService from "../services/blogsService.js"
 import loginService from "../services/loginService.js"  
+import commentsService from "../services/commentsService.js"    
 import axios from "axios"
 
 const user = userEvent.setup()
 const DC_DEV_ACCESS_PW = process.env.VITE_DC_DEV_ACCESS_PW
 
+function renderApp(initialPath, store, mockedBlogs = undefined) {
+    vi.spyOn(usersService, "getUsers").mockResolvedValue([])
+    if(!mockedBlogs){
+        vi.spyOn(blogsService, "getAll").mockResolvedValue([])
+    } else {
+        vi.spyOn(blogsService, "getAll").mockResolvedValue([mockedBlogs])
+    }
+    render(
+        <MemoryRouter initialEntries={[initialPath]}>
+            <Provider store={store}>
+                <App/>
+            </Provider>
+        </MemoryRouter>
+    )
+}
+
+function loggedInPrelude(){
+     const loggedInUser = {
+                token: "test-token",
+                username: "testuser",
+                name: "Test User",
+                id: "user-id",
+            }
+
+     localStorage.setItem("loggedinUser", JSON.stringify(loggedInUser))
+
+     return configureStore({
+        reducer: {
+            blogs: blogReducer,
+            blogInfo: blogInfoReducer,
+            loggedinUser: loggedinUserReducer,
+            users: usersReducer,
+            token: tokenReducer,
+        },
+        preloadedState: {
+        loggedinUser: loggedInUser,
+        token: `Bearer ${loggedInUser.token}`,
+        },
+    })
+}
+
 
 describe("login page", () => {
     beforeEach(async() => {
-        vi.spyOn(usersService, "getUsers").mockResolvedValue([])
-        vi.spyOn(blogsService, "getAll").mockResolvedValue([])
-        
-        render(
-            <MemoryRouter initialEntries={['/login']}>
-                <Provider store={store}>
-                    <App/>
-                </Provider>
-            </MemoryRouter>
-        )
+        renderApp("/login",store)
     })
     test("App on login renders login form and demo credentials", async () => {
         const loginForm = screen.getByTestId("login-form")
@@ -86,38 +119,9 @@ describe("login page", () => {
 describe("navigation",() => {
     describe("logged in", () => {
         beforeEach(async () => {
-            const loggedInUser = {
-                token: "test-token",
-                username: "testuser",
-                name: "Test User",
-                id: "user-id",
-            }
-
-            localStorage.setItem("loggedinUser", JSON.stringify(loggedInUser))
-            vi.spyOn(usersService, "getUsers").mockResolvedValue([])
-            vi.spyOn(blogsService, "getAll").mockResolvedValue([])
-
-            const loggedInStore = configureStore({
-                reducer: {
-                    blogs: blogReducer,
-                    blogInfo: blogInfoReducer,
-                    loggedinUser: loggedinUserReducer,
-                    users: usersReducer,
-                    token: tokenReducer,
-                },
-                preloadedState: {
-                    loggedinUser: loggedInUser,
-                    token: `Bearer ${loggedInUser.token}`,
-                },
-            })
-
-            render(
-                <MemoryRouter initialEntries={['/home']}>
-                    <Provider store={loggedInStore}>
-                        <App/>
-                    </Provider>
-                </MemoryRouter>
-            )
+           
+            const loggedInStore = loggedInPrelude()
+            renderApp("/login",loggedInStore)
         })
 
         afterEach(() => {
@@ -152,6 +156,35 @@ describe("navigation",() => {
             expect(await screen.findByRole("heading", { name: "Home" })).toBeVisible()
             expect(nav().queryByTestId("home")).not.toBeInTheDocument()
         })
+    })
+})
+
+describe("blog list", () => {
+    const blog = {
+            id: "blog-1",
+            title: "Routing notes",
+            author: "Ada",
+            url: "https://example.com",
+            likes: 0,
+            user: "user-id",
+        }
+    beforeEach(() => {
+
+        const loggedInStore = loggedInPrelude()
+
+        vi.spyOn(commentsService, "getAllComments").mockResolvedValue([])
+
+        renderApp("/blogs",loggedInStore,blog)
+    })
+
+    test.only("blog list renders blogs", async () => {
+        screen.debug()
+        expect(await screen.findByRole("heading", { name: "Blogs" })).toBeVisible()
+        expect(screen.getByTestId(blog.id)).toBeVisible()
+    })
+
+    test("clicking on an individual blog link redirects to the blog page", async () => {
+        
     })
 })
 

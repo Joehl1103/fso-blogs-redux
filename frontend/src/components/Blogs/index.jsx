@@ -6,6 +6,8 @@ import DeleteButton from "./DeleteButton";
 import { deleteBlog } from "../../reducers/blogSlice";
 import { Box, Flex, Heading, IconButton, Table, Text } from "@radix-ui/themes"
 import { TrashIcon } from "@radix-ui/react-icons";
+// import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
+// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const BlogDisplay = () => {
     const blogs = useSelector(state => state.blogs)
@@ -36,9 +38,9 @@ const BlogDisplay = () => {
                                 const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
                                 const canDelete = blogUserId && loggedinUser.id === blogUserId
                                 return (
-                                    <Table.Row key={blog.id} >
+                                    <Table.Row data-testid={blog.id} key={blog.id} >
                                         <Table.RowHeaderCell>{blog.author}</Table.RowHeaderCell>
-                                        <Table.RowHeaderCell>{blog.title}</Table.RowHeaderCell>
+                                        <Table.RowHeaderCell><Link to={"/" + blog.id}>{blog.title}</Link></Table.RowHeaderCell>
                                         <Table.RowHeaderCell>
                                         {
                                             canDelete 
