@@ -11,7 +11,12 @@ const BlogForm = ({ setOpen, setError }) => {
     async function handleSubmit(event){
         event.preventDefault()
         if(!title || !author || !url){
-            
+            const arr = [[title,'title'],[author,"author"],[url,"url"]]
+            setError(`The following fields are missing from the form: ${arr.map(i => !i[0] ? i[1] : "").join(", ")}`)
+            setTimeout(() => {
+                setError("")
+            },5000)
+            return
         }
         try {
             const blogInfo = {
