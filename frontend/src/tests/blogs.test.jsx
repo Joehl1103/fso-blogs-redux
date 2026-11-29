@@ -46,20 +46,21 @@ describe("blogs", () => {
         })
         describe("blog list", () => {
             test("adding a blog adds it to the display", async () => {
-                vi.spyOn(blogsService, "createBlog").mockResolvedValue({
+                const newBlog = {
                     id: "blog-2",
                     title: "new blog",
                     author: "new author",
                     url: "http://newblog.com",
                     likes: 0,
                     user: "user-id"
-                })
-                await fillOutFormAndSubmit(user)
+                }
+                vi.spyOn(blogsService, "createBlog").mockResolvedValue(newBlog)
+                await fillOutFormAndSubmit(user, newBlog)
                 expect(blogFormQuery()).not.toBeInTheDocument()
                 expect(blogRow("blog-2")).toHaveTextContent("new blog")
             })
 
-            test.only("when adding blog throws error, is displayed in form", async () => {
+            test("when adding blog throws error, is displayed in form", async () => {
                 vi.spyOn(blogsService, "createBlog").mockRejectedValue(
                         new axios.AxiosError(
                             "Request failed with status code 400",
@@ -69,9 +70,20 @@ describe("blogs", () => {
                             { status: 400, data: { error: "Something went wrong with submission" }},
                     )
                 )
-                await fillOutFormAndSubmit(user)
+                await fillOutFormAndSubmit(user, {
+                    title: "new blog",
+                    author: "new author",
+                    url: "http://newblog.com",
+                })
                 expect(blogForm()).toBeVisible()
                 expect(formError()).toBeVisible()
+            })
+
+            test.only("adding a blog with missing fields displays fields in error", async () => {
+                await user.click(screen.getByTestId("add-blog"))
+                await user.click(screen.getByTestId("createBlogButton"))
+                expect(blogForm()).toBeVisible()
+                expect(formError()).toHaveTextContent("The following fields are missing from the form: title, author, url")
             })
         })
 
