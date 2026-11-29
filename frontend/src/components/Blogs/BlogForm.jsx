@@ -30,7 +30,6 @@ const BlogForm = ({ setOpen, setError }) => {
             await dispatch(setAllThreeToBlank())
             setOpen(prev => !prev)
         } catch (e){
-            console.log('e',e)
             setError(e.message)
             setTimeout(() => {
                 setError("")

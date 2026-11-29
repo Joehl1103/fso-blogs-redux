@@ -142,9 +142,8 @@ const Blog = ({
                 <Box>
                     <Flex gap="2" align="center">
                     <Heading as="h2">Comments</Heading>
-                    <Togglable buttonLabel={<PlusCircledIcon/>} cancelLabel="close">
+                    <Togglable labelContent={"Add comment:"} buttonLabel={<PlusCircledIcon/>} cancelLabel="close">
                         <form onSubmit={handleCommentSubmit}>
-                            <Text as="label">Add comment:</Text><br/>
                             <TextArea value={commentValue} onChange={({ target }) => setCommentValue(target.value)} /><br/>
                             <Button type="submit">submit</Button>
                         </form>

@@ -31,7 +31,7 @@ test('submitting the blog form dispatches addBlog with entered fields', async ()
 
     render(
         <Provider store={store}>
-            <BlogForm />
+            <BlogForm setOpen={vi.fn()} setError={vi.fn()} />
         </Provider>
     )
 
