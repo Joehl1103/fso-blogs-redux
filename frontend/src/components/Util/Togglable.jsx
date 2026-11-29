@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Box, Button } from "@radix-ui/themes"
+import { Box, Button, IconButton } from "@radix-ui/themes"
 
-const Togglable = ({ buttonLabel, cancelLabel, children }) => {
+const Togglable = ({ textContent = undefined, buttonLabel, cancelLabel, children }) => {
     const [visible, setVisible] = useState(false);
 
     // if visible is true then set display to none
@@ -15,13 +15,16 @@ const Togglable = ({ buttonLabel, cancelLabel, children }) => {
 
     return (
         <Box>
+            {textContent ? <Text as="label">{textContent}</Text> : null }
             <Box style={hideWhenVisible}>
-                <Button
+                <IconButton
+                    size="1"
+                    variant="ghost"
                     data-testid="toggle-on-button"
                     onClick={toggleVisibility}
                 >
                     {buttonLabel}
-                </Button>
+                </IconButton>
             </Box>
             <Box className="details" style={showWhenVisible}>
                 {children}

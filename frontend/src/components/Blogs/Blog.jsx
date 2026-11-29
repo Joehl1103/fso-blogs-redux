@@ -7,7 +7,7 @@ import RootRedirect from "../Routes/RootRedirect";
 import commentsService from '../../services/commentsService'
 import { Link } from 'react-router-dom'
 import { Box, Button, Em, Flex, Grid, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea, IconButton } from "@radix-ui/themes"
-import { ArrowLeftIcon } from "@radix-ui/react-icons"
+import { ArrowLeftIcon, PlusCircledIcon } from "@radix-ui/react-icons"
 import { TrashIconButton } from "../Util/icons"
 import { faThumbsUp } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -140,14 +140,16 @@ const Blog = ({
             </Box>
             <Box>
                 <Box>
+                    <Flex gap="2" align="center">
                     <Heading as="h2">Comments</Heading>
-                    <Togglable buttonLabel="add comment" cancelLabel="close">
+                    <Togglable buttonLabel={<PlusCircledIcon/>} cancelLabel="close">
                         <form onSubmit={handleCommentSubmit}>
                             <Text as="label">Add comment:</Text><br/>
                             <TextArea value={commentValue} onChange={({ target }) => setCommentValue(target.value)} /><br/>
                             <Button type="submit">submit</Button>
                         </form>
                     </Togglable>
+                    </Flex>
                 </Box>
                 <Box>
                     {blogComments && blogComments.length > 0 ? (

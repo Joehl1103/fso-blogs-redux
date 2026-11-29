@@ -205,9 +205,14 @@ describe("blogs", () => {
             const link = screen.getByTestId("blog-1-link")
             await user.click(link)
         })
+
+        test.only("clicking on add blog brings up a dialog", async () => {
+            await user.click(screen.getByTestId("add-blog"))
+            expect(screen.getByTestId("blog-form")).toBeVisible()
+        })
     })
 
-    describe.only("individual blog", () => {
+    describe("individual blog", () => {
         beforeEach(async () => {
             await renderApp(`/blogs/${mockBlog.id}`,loggedInStore,mockBlog,blogUser)
             screen.debug(undefined,Infinity)

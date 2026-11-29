@@ -1,7 +1,7 @@
 import { setTitle, setAuthor, setUrl, setAllThreeToBlank } from '../../reducers/blogInfoSlice.js'
 import { addBlog } from '../../reducers/blogSlice.js'
 import { useSelector, useDispatch } from 'react-redux';
-import { Box, Button, Heading, Text, TextField } from "@radix-ui/themes"
+import { Box, Heading, Text, TextField } from "@radix-ui/themes"
 
 const BlogForm = () => {
     const { title, author, url } = useSelector(state => state.blogInfo)
@@ -24,8 +24,7 @@ const BlogForm = () => {
 
     return (
         <>
-            <Heading as="h2">Add new blog</Heading>
-            <form onSubmit={handleSubmit}>
+            <form data-testid="blog-form" onSubmit={handleSubmit}>
                 <Box>
                     <Box>
                         <Text as="label">Title:</Text>
@@ -58,9 +57,6 @@ const BlogForm = () => {
                         />
                     </Box>
                 </Box>
-                <Button data-testid="createBlogButton" type="submit">
-                    create new blog
-                </Button>
             </form>
         </>
     );
