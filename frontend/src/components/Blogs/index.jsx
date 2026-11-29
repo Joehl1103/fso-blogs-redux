@@ -2,10 +2,9 @@ import BlogForm from "./BlogForm";
 import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from 'react-router-dom'
-import DeleteButton from "./DeleteButton";
 import { deleteBlog } from "../../reducers/blogSlice";
-import { Box, Flex, Heading, IconButton, Table, Text } from "@radix-ui/themes"
-import { TrashIcon } from "@radix-ui/react-icons";
+import { Box, Flex, Heading, Table, Text } from "@radix-ui/themes"
+import { TrashIconButton } from "../Util/icons";
 // import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
@@ -44,12 +43,9 @@ const BlogDisplay = () => {
                                         <Table.RowHeaderCell>
                                         {
                                             canDelete 
-                                            ? <IconButton 
-                                                size="1" 
+                                            ? <TrashIconButton
                                                 onClick={() => handleBlogDelete(blog.id,blog.title,blog.author)}
-                                                >
-                                                <TrashIcon/>
-                                              </IconButton>
+                                              />
                                             : null
                                         }
                                         </Table.RowHeaderCell>

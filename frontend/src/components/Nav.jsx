@@ -3,7 +3,8 @@ import { useDispatch } from 'react-redux'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
 import { AlertDialog, Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
-import { SunIcon, MoonIcon, ExitIcon, CheckIcon, Cross2Icon } from "@radix-ui/react-icons"
+import { SunIcon, MoonIcon, ExitIcon, Cross2Icon } from "@radix-ui/react-icons"
+import { CheckIconButton } from "./Util/icons"
 import { NAV_MODE } from '../App'
 
 const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
@@ -34,7 +35,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                             <IconButton size="1"><Cross2Icon/></IconButton>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action size="1" color="red">
-                            <IconButton onClick={handleLogout}><CheckIcon/></IconButton>
+                            <CheckIconButton onClick={handleLogout}/>
                         </AlertDialog.Action>
                     </Flex>
                 </AlertDialog.Content>

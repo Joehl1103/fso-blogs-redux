@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react"
-import {  CheckIcon, ExclamationTriangleIcon } from "@radix-ui/react-icons"
 import { faDev } from "@fortawesome/free-brands-svg-icons"  
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Callout, Card, Text, Flex, Switch, IconButton } from "@radix-ui/themes"
+import { Callout, Card, Text, Flex, Switch } from "@radix-ui/themes"
+import { CheckIconButton } from "../Util/icons"
 import PasswordInput from "./../Util/PasswordInput";
 import Notification from "../Util/Notification"
 
@@ -83,7 +83,7 @@ const DemoCredentials = () => {
                         {errorMessage.length > 0 && <Notification errorMessage={errorMessage}/>}
                         <Flex direction="row" gap="2" align="center" >
                             <PasswordInput password={devPw} setPassword={setDevPw}/>
-                            <IconButton data-testid="check-button" size="1" onClick={handleDevPwCheck}><CheckIcon /></IconButton>
+                            <CheckIconButton data-testid="check-button" size="1" onClick={handleDevPwCheck} />
                         </Flex>
                             {devPwOk && <Credentials/>}
                     </Flex>

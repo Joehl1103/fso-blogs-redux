@@ -1,5 +1,4 @@
 import Togglable from "../Util/Togglable";
-import DeleteButton from "./DeleteButton";
 import { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import { useParams, useNavigate } from "react-router-dom";
@@ -7,8 +6,11 @@ import { deleteBlog, upLike } from "../../reducers/blogSlice";
 import RootRedirect from "../Routes/RootRedirect";
 import commentsService from '../../services/commentsService'
 import { Link } from 'react-router-dom'
-import { Box, Button, Em, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea, IconButton } from "@radix-ui/themes"
+import { Box, Button, Em, Flex, Grid, Heading, Link as ThemeLink, Quote, Separator, Text, TextArea, IconButton } from "@radix-ui/themes"
 import { ArrowLeftIcon } from "@radix-ui/react-icons"
+import { TrashIconButton } from "../Util/icons"
+import { faThumbsUp } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const Blog = ({
     loggedinUser,
@@ -109,38 +111,30 @@ const Blog = ({
     }
 
     return (
-        <Box>
+        <Grid rows="1fr auto 1fr">
             <Box>
                 <IconButton data-testid="back-button" onClick={() => navigate("/blogs")}><ArrowLeftIcon/></IconButton>
             </Box>
             <Box>
-                <Heading as="h2">Blog</Heading>
                 <Box>
-                    <Heading as="h3" data-testid={blog.id + "-blog-title"}>{blog.title} by {blog.author}</Heading>
-                    <Box>
-                        <Box>Author: {blog.author}</Box>
-                        <Box>Url: <ThemeLink href={blog.url}>{blog.url}</ThemeLink></Box>
+                    <Flex gap="2" justify="center" align="center">
+                        <Heading as="h3" align="center" data-testid={blog.id + "-blog-title"}>{blog.title}</Heading>
                         <Box>
-                            <Box>Likes: {blog.likes}</Box>
-                            <Button data-testid={"like-button"} onClick={() => handleLike(blog)}>
-                                like
-                            </Button>
-                        </Box>
-                        <Box>
-                            <Box>
-                                Blog added by{' '}
-                                {blogUser ? (
-                                    <Text as="span"><Link to={`/users/${blogUser._id}`}>{blogUser.username}</Link></Text>
-                                ) : (
-                                        <Text as="span">unknown</Text>
-                                    )}
-                            </Box>
-                            <Box>
                                 {blogUserId && loggedinUser.id === blogUserId ? (
-                                    <DeleteButton blog={blog} handleBlogDelete={handleBlogDelete} />
+                                    <TrashIconButton onClick={() => handleBlogDelete(blog.id, blog.title, blog.author)} />
                                 ) : null}
-                            </Box>
                         </Box>
+                    </Flex>
+                    <Box>
+                        <Box><Text as="span">Author: <Link to={`/users/${blogUser._id}`}>{blogUser.username}</Link></Text></Box>
+                        <Box>Url: <ThemeLink href={blog.url}>{blog.url}</ThemeLink></Box>
+                        <Flex gap="2" align="center">
+                            <Text>Likes: {blog.likes}</Text>
+                            <IconButton variant="ghost" Button size="1" data-testid={"like-button"} onClick={() => handleLike(blog)}>
+                                <FontAwesomeIcon icon={faThumbsUp}/>
+                            </IconButton>
+                        </Flex>
+                        
                     </Box>
                 </Box>
             </Box>
@@ -175,7 +169,7 @@ const Blog = ({
                             null)}
                 </Box>
             </Box>
-        </Box>
+        </Grid>
     );
 };
 
