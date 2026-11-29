@@ -22,7 +22,7 @@ const BlogDisplay = () => {
     }
 
     return (
-        <Flex direction="column" gap="2">
+        <Flex data-testid="blog-list" direction="column" gap="2">
             <Heading as="h2" align="center">Blogs</Heading>
                 <Table.Root>
                     <Table.Header>
@@ -40,13 +40,13 @@ const BlogDisplay = () => {
                                 return (
                                     <Table.Row data-testid={blog.id} key={blog.id} >
                                         <Table.RowHeaderCell>{blog.author}</Table.RowHeaderCell>
-                                        <Table.RowHeaderCell><Link to={"/" + blog.id}>{blog.title}</Link></Table.RowHeaderCell>
+                                        <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}>{blog.title}</Link></Table.RowHeaderCell>
                                         <Table.RowHeaderCell>
                                         {
                                             canDelete 
                                             ? <IconButton 
                                                 size="1" 
-                                                handleBlogDelete={() => handleBlogDelete(blog.id,blog.title,blog.author)}
+                                                onClick={() => handleBlogDelete(blog.id,blog.title,blog.author)}
                                                 >
                                                 <TrashIcon/>
                                               </IconButton>

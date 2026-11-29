@@ -16,24 +16,31 @@ import blogsService from "../services/blogsService.js"
 import loginService from "../services/loginService.js"  
 import commentsService from "../services/commentsService.js"    
 import axios from "axios"
+import { act } from "react-dom/test-utils";
 
 const user = userEvent.setup()
 const DC_DEV_ACCESS_PW = process.env.VITE_DC_DEV_ACCESS_PW
 
-function renderApp(initialPath, store, mockedBlogs = undefined) {
-    vi.spyOn(usersService, "getUsers").mockResolvedValue([])
+async function renderApp(initialPath, store, mockedBlogs = undefined, mockedUsers = undefined) {
+    if(!mockedUsers){
+        vi.spyOn(usersService, "getUsers").mockResolvedValue([])
+    } else {
+        vi.spyOn(usersService, "getUsers").mockResolvedValue([mockedUsers])
+    }
     if(!mockedBlogs){
         vi.spyOn(blogsService, "getAll").mockResolvedValue([])
     } else {
         vi.spyOn(blogsService, "getAll").mockResolvedValue([mockedBlogs])
     }
-    render(
-        <MemoryRouter initialEntries={[initialPath]}>
-            <Provider store={store}>
-                <App/>
-            </Provider>
-        </MemoryRouter>
-    )
+    await act(async () => {
+        render(
+            <MemoryRouter initialEntries={[initialPath]}>
+                <Provider store={store}>
+                    <App/>
+                </Provider>
+            </MemoryRouter>
+        )
+    })
 }
 
 function loggedInPrelude(){
@@ -64,7 +71,7 @@ function loggedInPrelude(){
 
 describe("login page", () => {
     beforeEach(async() => {
-        renderApp("/login",store)
+        await renderApp("/login",store)
     })
     test("App on login renders login form and demo credentials", async () => {
         const loginForm = screen.getByTestId("login-form")
@@ -104,7 +111,6 @@ describe("login page", () => {
                     { status: 404, data: { error: "invalid username and password" }},
             )
         )
-
         await user.type(screen.getByTestId("username-input"),'wrong')
         await user.type(screen.getByTestId("password-input"),'wrong')
         await user.click(screen.getByTestId("login-button"))
@@ -121,7 +127,7 @@ describe("navigation",() => {
         beforeEach(async () => {
            
             const loggedInStore = loggedInPrelude()
-            renderApp("/login",loggedInStore)
+            await renderApp("/login",loggedInStore)
         })
 
         afterEach(() => {
@@ -139,13 +145,11 @@ describe("navigation",() => {
             expect(nav().queryByTestId("home")).not.toBeInTheDocument()
             expect(nav().getByTestId("blogs")).toBeVisible()
             expect(nav().getByTestId("users")).toBeVisible()
-
             await user.click(nav().getByTestId("blogs"))
             expect(await screen.findByRole("heading", { name: "Blogs" })).toBeVisible()
             expect(nav().queryByTestId("blogs")).not.toBeInTheDocument()
             expect(nav().getByTestId("home")).toBeVisible()
             expect(nav().getByTestId("users")).toBeVisible()
-
             await user.click(nav().getByTestId("users"))
             expect(await screen.findByRole("columnheader", { name: "Username" })).toBeVisible()
             expect(nav().queryByTestId("users")).not.toBeInTheDocument()
@@ -159,32 +163,41 @@ describe("navigation",() => {
     })
 })
 
-describe("blog list", () => {
-    const blog = {
+describe.only("blog list", () => {
+    const mockBlog = {
             id: "blog-1",
             title: "Routing notes",
             author: "Ada",
             url: "https://example.com",
             likes: 0,
             user: "user-id",
-        }
-    beforeEach(() => {
+    }
+
+    const blogUser = {
+        _id: "user-id",
+        blogs: [mockBlog]
+    }
+
+    beforeEach(async () => {
 
         const loggedInStore = loggedInPrelude()
 
         vi.spyOn(commentsService, "getAllComments").mockResolvedValue([])
 
-        renderApp("/blogs",loggedInStore,blog)
+        await renderApp("/blogs",loggedInStore,mockBlog,blogUser)
     })
 
-    test.only("blog list renders blogs", async () => {
-        screen.debug()
+    test("blog list renders blogs", async () => {
         expect(await screen.findByRole("heading", { name: "Blogs" })).toBeVisible()
-        expect(screen.getByTestId(blog.id)).toBeVisible()
+        expect(screen.getByTestId(mockBlog.id)).toBeVisible()
     })
 
     test("clicking on an individual blog link redirects to the blog page", async () => {
-        
+        // screen.debug()
+        const link = screen.getByTestId("blog-1-link")
+        await user.click(link)
+        screen.debug(undefined,Infinity)
+        expect(await screen.getByTestId("blog-1-blog-title")).toBeVisible()
     })
 })
 

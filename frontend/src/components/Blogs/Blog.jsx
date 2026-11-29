@@ -112,7 +112,7 @@ const Blog = ({
             <Box>
                 <Heading as="h2">Blog</Heading>
                 <Box>
-                    <Heading as="h3" data-testid="blog-title">{blog.title} by {blog.author}</Heading>
+                    <Heading as="h3" data-testid={blog.id + "-blog-title"}>{blog.title} by {blog.author}</Heading>
                     <Box>
                         <Box>Author: {blog.author}</Box>
                         <Box>Url: <ThemeLink href={blog.url}>{blog.url}</ThemeLink></Box>

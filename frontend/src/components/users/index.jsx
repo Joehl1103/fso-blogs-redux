@@ -4,6 +4,7 @@ import { Box, Table } from "@radix-ui/themes"
 
 const UserView = () => {
     const users = useSelector(state => state.users)
+    console.log('users',users)
     return (
         <Box>
             <Table.Root>
