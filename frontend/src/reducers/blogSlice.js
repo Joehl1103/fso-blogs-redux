@@ -11,7 +11,11 @@ export const blogSlice = createSlice({
             return action.payload
         },
         newBlog: (state, action) => {
-            return state.concat(action.payload)
+            if(action.payload !== undefined){
+                return state.concat(action.payload)
+            }
+            console.log('payload',action.payload)
+            throw new Error('Payload is undefined')
         },
         delBlog: (state, action) => {
             return state.filter(blog => blog.id !== action.payload)
@@ -36,13 +40,15 @@ export const { setBlogs, newBlog, plusLike, delBlog } = blogSlice.actions
 export const initializeBlogs = () => {
     return async dispatch => {
         const blogs = await blogService.getAll()
-        blogs.sort(reverse);
-        dispatch(setBlogs(blogs))
+        const blogsClean = blogs.filter(b => b !== undefined)
+        const sorted = blogsClean.sort(reverse);
+        dispatch(setBlogs(sorted))
     }
 }
 
 // todo add the global state of the token when addblog is called
 export const addBlog = (blogInfo,token) => {
+    console.log('blogInfo',blogInfo)
     return async dispatch => {
         const res = await blogService.createBlog(blogInfo,token)
         dispatch(newBlog(res))

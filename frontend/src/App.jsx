@@ -16,6 +16,7 @@ import { setToken } from "./reducers/tokenSlice";
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import { Box, Theme, Section, Container, Flex } from "@radix-ui/themes"
+import styles from "./App.module.css"
 
 export const NAV_MODE = {
     LOG_IN: "loggedIn",
@@ -45,8 +46,8 @@ const App = () => {
                 appearance={appearance}
                 accentColor="bronze"
             >
-            <Flex direction="column" p="0" m="0" style={{ minHeight: "100vh" }}>
-                <Section position="sticky" top="0" height="4em" padding="1em" size="1" py="2" px="2" style={{  zIndex: 10, background: "var(--accent-4)" }} >
+            <Flex className={styles.page} direction="column" p="0" m="0">
+                <Section className={styles.nav} position="sticky" top="0" height="4em" padding="1em" size="1" py="2" px="2">
                     {loggedinUser.token.length === 0 ?
                         (<Nav 
                             mode={NAV_MODE.LOG_OUT} 
@@ -59,7 +60,7 @@ const App = () => {
                             setAppearance={setAppearance}/>)
                     }
                 </Section>
-                <Section flexGrow="1" mx="2" style={{ display: "flex", flexDirection: "column"}}>
+                <Section className={styles.main} flexGrow="1" mx="2">
                     <Routes>
                         <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
                         <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/home"/>}/>
@@ -90,7 +91,7 @@ const App = () => {
                         }/>
                     </Routes>
                 </Section>
-                <Section align="center" justify="center" py="2em" style={{ background: "var(--accent-3)"}}>
+                <Section className={styles.footer} align="center" justify="center" py="2em">
                     <Footer/>
                 </Section>
             </Flex>

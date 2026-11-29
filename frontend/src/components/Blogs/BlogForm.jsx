@@ -4,13 +4,16 @@ import { addBlog } from "../../reducers/blogSlice";
 import { setAllThreeToBlank } from "../../reducers/blogInfoSlice";
 import { Box, Button, Heading, Text, TextField } from "@radix-ui/themes"
 
-const BlogForm = ({ setOpen }) => {
+const BlogForm = ({ setOpen, setError }) => {
     const dispatch = useDispatch();
     const { title, author, url } = useSelector(state => state.blogInfo)
     const token = useSelector(state => state.token)
-    function handleSubmit(event){
+    async function handleSubmit(event){
+        event.preventDefault()
+        if(!title || !author || !url){
+            
+        }
         try {
-            event.preventDefault()
             const blogInfo = {
                 title: title,
                 author: author,
@@ -18,11 +21,15 @@ const BlogForm = ({ setOpen }) => {
                 likes: 0,
                 user: null,
             };
-            dispatch(addBlog(blogInfo,token))
-            dispatch(setAllThreeToBlank())
+            await dispatch(addBlog(blogInfo,token))
+            await dispatch(setAllThreeToBlank())
             setOpen(prev => !prev)
         } catch (e){
-            console.warn(e.message)
+            console.log('e',e)
+            setError(e.message)
+            setTimeout(() => {
+                setError("")
+            },5000)
         }
     }
     

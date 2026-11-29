@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { TextField, IconButton, Flex, Text } from "@radix-ui/themes"
 import { EyeNoneIcon, EyeOpenIcon } from "@radix-ui/react-icons"
+import styles from "./PasswordInput.module.css"
 
 const PasswordInput = ({ password, setPassword }) => {
     const [hidden,setHidden] = useState(true)
@@ -11,7 +12,7 @@ return (
             onChange={(e) => setPassword(e.target.value)}
             type={hidden ? "password" : 'text'} 
             placeholder="Password"
-            style={{ width: "10rem" }}
+            className={styles.root}
         >
         <TextField.Slot>
             <Text as="span" variant="ghost" onClick={() => setHidden(prev => !prev)}>

@@ -1,11 +1,14 @@
 import { describe, test, expect, beforeEach, vi } from 'vitest'
-import { render, screen, fireEvent } from "@testing-library/react";
-import Blog from "./Blog";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import Blog from "../components/Blogs/Blog";
+
+const user = userEvent.setup();
 
 describe.skip("testing blog", () => {
     let container;
 
-    const user = {
+    const blogUser = {
         username: "Username",
     };
 
@@ -21,7 +24,7 @@ describe.skip("testing blog", () => {
 
     beforeEach(() => {
         container = render(
-            <Blog blog={blog} user={user} handleLike={mockHandler} />,
+            <Blog blog={blog} user={blogUser} handleLike={mockHandler} />,
         ).container;
     });
 
@@ -36,7 +39,7 @@ describe.skip("testing blog", () => {
     test("renders author,url,likes when details are clicked", async () => {
         const button = screen.getByText("view details");
         // screen.debug()
-        fireEvent.click(button);
+        await user.click(button);
 
         screen.debug();
 
@@ -53,11 +56,11 @@ describe.skip("testing blog", () => {
 
     test("when like button clicked, event handler is called", async () => {
         const detailsButton = screen.getByText("view details");
-        fireEvent.click(detailsButton);
+        await user.click(detailsButton);
 
         const likeButton = screen.getByText("like");
-        fireEvent.click(likeButton);
-        fireEvent.click(likeButton);
+        await user.click(likeButton);
+        await user.click(likeButton);
         // screen.debug();
 
         expect(mockHandler.mock.calls).toHaveLength(2);

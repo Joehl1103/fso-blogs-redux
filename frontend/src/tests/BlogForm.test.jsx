@@ -1,5 +1,6 @@
 import { test, expect, vi } from 'vitest'
-import { render, fireEvent, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { Provider } from 'react-redux'
 import { configureStore } from '@reduxjs/toolkit'
 
@@ -12,6 +13,8 @@ vi.mock('../reducers/blogSlice.js', async () => {
         addBlog: vi.fn(() => ({ type: 'blogs/addBlogMock' }))
     }
 })
+
+const user = userEvent.setup()
 
 test('submitting the blog form dispatches addBlog with entered fields', async () => {
     const blogSlice = await import('../reducers/blogSlice.js')
@@ -32,12 +35,11 @@ test('submitting the blog form dispatches addBlog with entered fields', async ()
         </Provider>
     )
 
-    fireEvent.change(screen.getByTestId('title'), { target: { value: 'Title' } })
-    fireEvent.change(screen.getByTestId('author'), { target: { value: 'Author' } })
-    fireEvent.change(screen.getByTestId('url'), { target: { value: 'url' } })
+    await user.type(screen.getByTestId('title'), 'Title')
+    await user.type(screen.getByTestId('author'), 'Author')
+    await user.type(screen.getByTestId('url'), 'url')
 
-    const submitButton = screen.getByTestId('createBlogButton')
-    fireEvent.submit(submitButton.closest('form'))
+    await user.click(screen.getByTestId('createBlogButton'))
 
     expect(blogSlice.addBlog).toHaveBeenCalledTimes(1)
     expect(blogSlice.addBlog).toHaveBeenCalledWith(

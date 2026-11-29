@@ -8,8 +8,10 @@ import { Box, Button, Flex, Heading, IconButton, Table, Text } from "@radix-ui/t
 import { Dialog } from "radix-ui"
 import { TrashIconButton } from "../Util/icons";
 import { PlusCircledIcon } from "@radix-ui/react-icons";
+import Notification from "../Util/Notification";
 // import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import styles from "./index.module.css"
 
 
 const BlogDisplay = () => {
@@ -26,28 +28,6 @@ const BlogDisplay = () => {
         }
     }
     
-
-    const overlayStyle = {
-        backgrounColor: "var(--bronze-12)",
-        position: "fixed",
-        inset: "0",
-    }
-
-    const contentStyle = {
-        backgroundColor: "var(--gray-1)",
-        borderRadius: "6px",
-        boxShadow: "var(--shadow-6)",
-        position: "fixed",
-        top: "50%",
-        left: "50%",
-        transform: "translate(-50%, -50%)",
-        width: "90vw",
-        maxWidth: "500px",
-        maxHeight: "85vh",
-        padding: "25px",
-        animation: "contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1)",
-    }
-
     return (
         <Flex data-testid="blog-list" direction="column" gap="2">
             <Flex gap="2" align="center" justify="center">
@@ -57,11 +37,12 @@ const BlogDisplay = () => {
                         <IconButton size="1" variant="ghost" title="add a new blog" data-testid="add-blog"><PlusCircledIcon/></IconButton>
                     </Dialog.Trigger>
                     <Dialog.Portal>
-                        <Dialog.Overlay style={overlayStyle}/>
-                        <Dialog.Content style={contentStyle}>
+                        <Dialog.Overlay className={styles.overlay}/>
+                        <Dialog.Content className={styles.content}>
                             <Dialog.Title>Add new blog</Dialog.Title>
+                            {error.length > 0 ? <Notification errorMessage={error}/> : null}
                             <Dialog.Description></Dialog.Description>
-                            <BlogForm setOpen={setOpen}/>
+                            <BlogForm setOpen={setOpen} setError={setError}/>
                             <Dialog.Close asChild>
                                 <Button>Close</Button>
                             </Dialog.Close>
@@ -80,6 +61,7 @@ const BlogDisplay = () => {
                 <Table.Body data-testid="blog-list">
                     {
                         blogs && blogs.map((blog) => {
+                            console.log('blog',blog)
                             const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
                             const canDelete = blogUserId && loggedinUser.id === blogUserId
                             return (

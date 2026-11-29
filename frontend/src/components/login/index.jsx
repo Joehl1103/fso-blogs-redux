@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router'
 import DemoCredentials from "./DemoCredentials"
 import Notification from "../Util/Notification.jsx";
 import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
+import styles from "./index.module.css"
 
 const LoginForm = () => {
     const dispatch = /** @type {typeof store.dispatch} */ (useDispatch())
@@ -60,7 +61,7 @@ const LoginForm = () => {
                             name="Username"
                             placeholder="username"
                             onChange={({ target }) => setUsername(target.value)}
-                            style={{ width: "10rem" }}
+                            className={styles.username}
                         />
                         <Text as="label" data-testid="password-label">Password:</Text>
                         <PasswordInput
