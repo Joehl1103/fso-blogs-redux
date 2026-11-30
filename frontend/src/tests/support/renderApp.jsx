@@ -14,20 +14,16 @@ import usersReducer from "../../reducers/usersSlice"
 import tokenReducer from "../../reducers/tokenSlice"
 
 export async function renderApp(initialPath, store, mockedBlogs = undefined, mockedUsers = undefined) {
-    console.log('mockedUsers',mockedUsers)
-    console.log('mockedBlogs',mockedBlogs)
     if(!mockedUsers){
         vi.spyOn(usersService, "getUsers").mockResolvedValue([])
     } else {
-        vi.spyOn(usersService, "getUsers").mockResolvedValue([mockedUsers])
+        vi.spyOn(usersService, "getUsers").mockResolvedValue(mockedUsers)
     }
     if(!mockedBlogs){
         vi.spyOn(blogsService, "getAll").mockResolvedValue([])
     } else {
-        vi.spyOn(blogsService, "getAll").mockResolvedValue([mockedBlogs])
+        vi.spyOn(blogsService, "getAll").mockResolvedValue(mockedBlogs)
     }
-
-    console.log("store",store.getState())
 
     await act(async () => {
         render(
@@ -40,12 +36,12 @@ export async function renderApp(initialPath, store, mockedBlogs = undefined, moc
     })
 }
 
-export function loggedInPrelude(){
+export function loggedInPrelude(userId){
      const loggedInUser = {
                 token: "test-token",
                 username: "testuser",
                 name: "Test User",
-                id: "user-id",
+                id: userId ? userId : "user-id",
             }
 
      localStorage.setItem("loggedinUser", JSON.stringify(loggedInUser))

@@ -20,7 +20,7 @@ describe("blogs", () => {
     describe("blog list", () => {
 
         beforeEach(async () => {
-            await renderApp("/blogs", loggedInStore, mockBlog, blogUser)
+            await renderApp("/blogs", loggedInStore, [mockBlog], [blogUser])
         })
 
         test("blog list renders blogs", async () => {
@@ -91,7 +91,7 @@ describe("blogs", () => {
 
     describe("individual blog", () => {
         beforeEach(async () => {
-            await renderApp(`/blogs/${mockBlog.id}`, loggedInStore, mockBlog, blogUser)
+            await renderApp(`/blogs/${mockBlog.id}`, loggedInStore, [mockBlog], [blogUser])
             screen.debug(undefined, Infinity)
         })
 
