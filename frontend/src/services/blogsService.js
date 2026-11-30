@@ -43,15 +43,11 @@ const deleteBlog = async (id, token) => {
     const config = {
         headers: { Authorization: token },
     };
-    try {
-        const response = await axios.delete(
-            `${BASE_URL}/api/blogs/${id}`,
-            config,
-        );
-        return response.data;
-    } catch (e) {
-        console.error('Failed to delete blog:', e);
-    }
+    const response = await axios.delete(
+        `${BASE_URL}/api/blogs/${id}`,
+        config,
+    );
+    return response.data;
 };
 
 // todo add token to every updateBlog

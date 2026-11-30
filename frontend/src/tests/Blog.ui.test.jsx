@@ -64,27 +64,30 @@ describe("deleting", () => {
             }
         }]
 
-    const users = [
-        {
-            _id: "2",
-            username: "Username",
-            blogs: [blog]
-        },
-        {
+        const users = [
+            {
+                _id: "2",
+                username: "Username",
+                blogs: [blog]
+            },
+            {
 
-            _id: "1",
-            username: "Username",
-            blogs: []
-        }
-    ]
+                _id: "1",
+                username: "Username",
+                blogs: []
+            }
+        ]
 
-    vi.spyOn(commentService,"getAllComments").mockResolvedValue([])
-
-    const loggedInStore = loggedInPrelude("1")
-    await renderApp("/blogs/1",loggedInStore,blog,users)
-    expect(screen.getByText(/Title/i)).toBeVisible();
-    expect(screen.getByText(/Author/i)).toBeVisible();
-    expect(screen.queryByTestId("delete-button")).not.toBeInTheDocument();
-    })   
+        vi.spyOn(commentService,"getAllComments").mockResolvedValue([])
+        const deleteBlogMockHandler = vi.spyOn(blogsService,"deleteBlog").mockResolvedValue([])
+        const loggedInStore = loggedInPrelude("1")
+        await renderApp("/blogs/1",loggedInStore,blog,users)
+        expect(screen.getByText(/Title/i)).toBeVisible();
+        expect(screen.getByText(/Author/i)).toBeVisible();
+        const confirm = vi.spyOn(window, "confirm").mockReturnValue(true)
+        await user.click(screen.getByTestId("delete-button"))
+        expect(confirm).toHaveBeenCalledOnce()
+        expect(deleteBlogMockHandler).toHaveBeenCalledOnce()
+    })
 })
 
