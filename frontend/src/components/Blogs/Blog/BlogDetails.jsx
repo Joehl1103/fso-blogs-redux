@@ -14,7 +14,7 @@ function BlogDetails({
     return (
         <Box>
             <Box>
-                <Flex gap="2" justify="center" align="center">
+                <Flex gap="2" justify="center" align="center" mt="5" mb="3">
                     <Heading as="h3" align="center" data-testid={blog.id + "-blog-title"}>{blog.title}</Heading>
                     <Box>
                             {blogUserIsLoggedInUser ? (

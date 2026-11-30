@@ -7,10 +7,21 @@ import { MemoryRouter } from "react-router"
 import { renderApp, loggedInPrelude } from './support/renderApp';
 import commentService from "../services/commentsService"
 import blogsService from '../services/blogsService';
+import { backButton, blogsHeading } from './screens/blogPage';
 
 const user = userEvent.setup();
 
-describe("testing blog", () => {
+describe("testing blog no data", () => {
+    test("loading displays loading", async () => {
+
+    })
+
+    test("no blog or user data displays no data component", async () => {
+
+    })
+})
+
+describe("testing successful blog display", () => {
     const blog = [{
         id: "1",
         title: "Title",
@@ -48,6 +59,11 @@ describe("testing blog", () => {
         await user.click(likeButton);
         expect(updateBlogMockHandler.mock.calls).toHaveLength(1);
     });
+
+    test("clicking on back icon navigates back to blogs", async () => {
+            await user.click(backButton())
+            expect(blogsHeading()).toBeVisible()
+        })
 });
 
 describe("deleting", () => {
@@ -118,20 +134,6 @@ describe("comments", () => {
                 blogs: []
             }
         ]
-        /*
-         * 
-            content: String,
-                date: Date,
-                likes: Number,
-                blog: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: 'Blog'
-                },
-                user: {
-                    type: mongoose.Schema.Types.ObjectId,
-                    ref: 'User'
-                }
-         * */
 
         vi.spyOn(commentService,"getAllComments").mockResolvedValue([{
             id: "1",

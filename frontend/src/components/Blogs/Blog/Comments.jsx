@@ -42,7 +42,7 @@ function Comments({
 
 
     return (
-        <Box>
+        <Flex mt="5">
             <Box>
                 <Flex gap="2" align="center">
                 <Heading as="h2">Comments</Heading>
@@ -75,7 +75,7 @@ function Comments({
                         null)
                 }
             </Box>
-        </Box>
+        </Flex>
     )
 }
 

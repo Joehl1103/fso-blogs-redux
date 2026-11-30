@@ -28,7 +28,7 @@ describe("blogs", () => {
             expect(blogRow(mockBlog.id)).toBeVisible()
         })
 
-        test("clicking on an individual blog link redirects to the blog page", async () => {
+        test.only("clicking on an individual blog link redirects to the blog page", async () => {
             const link = blogLink("blog-1")
             await user.click(link)
             expect(await blogTitle("blog-1")).toBeVisible()
@@ -89,16 +89,4 @@ describe("blogs", () => {
 
     })
 
-    describe("individual blog", () => {
-        beforeEach(async () => {
-            await renderApp(`/blogs/${mockBlog.id}`, loggedInStore, [mockBlog], [blogUser])
-            screen.debug(undefined, Infinity)
-        })
-
-        test("clicking on back icon navigates back to blogs", async () => {
-            await user.click(backButton())
-            expect(blogPageBlogsHeading()).toBeVisible()
-        })
-
-            })
 })

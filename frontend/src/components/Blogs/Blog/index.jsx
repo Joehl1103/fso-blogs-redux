@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { deleteBlog, upLike } from "../../../reducers/blogSlice";
 import RootRedirect from "../../Routes/RootRedirect";
 import { getAllCommentsAndFilterById } from "./blog.helpers.js"
-import { Box, Grid, IconButton } from "@radix-ui/themes"
+import { Flex, Box, Grid, IconButton } from "@radix-ui/themes"
 import { ArrowLeftIcon } from "@radix-ui/react-icons"
 import BlogDetails from "./BlogDetails.jsx";
 import Comments from "./Comments.jsx";
@@ -79,25 +79,29 @@ const Blog = ({
     }
 
     return (
-        <Grid rows="1fr auto 1fr">
+        <Flex direction="column">
             <Box>
                 <IconButton data-testid="back-button" onClick={() => navigate("/blogs")}><ArrowLeftIcon/></IconButton>
             </Box>
-            <BlogDetails
-                blog={blog}
-                blogUserIsLoggedInUser={blogUserIsLoggedInUser}
-                blogUser={blogUser}
-                handleBlogDelete={handleBlogDelete}
-                handleLike={handleLike}
-            />
-            <Comments
-                blogId={blogId}
-                setRefreshTrigger={setRefreshTrigger}
-                token={token}
-                blogComments={blogComments}
-                loggedinUser={loggedinUser}
-            />
-        </Grid>
+            <Box>
+                <BlogDetails
+                    blog={blog}
+                    blogUserIsLoggedInUser={blogUserIsLoggedInUser}
+                    blogUser={blogUser}
+                    handleBlogDelete={handleBlogDelete}
+                    handleLike={handleLike}
+                />
+            </Box>
+            <Box>
+                <Comments
+                    blogId={blogId}
+                    setRefreshTrigger={setRefreshTrigger}
+                    token={token}
+                    blogComments={blogComments}
+                    loggedinUser={loggedinUser}
+                />
+            </Box>
+        </Flex>
     );
 };
 
