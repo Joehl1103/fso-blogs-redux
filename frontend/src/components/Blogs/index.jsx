@@ -1,17 +1,15 @@
 import { useState } from "react";
-import BlogForm from "./BlogForm";
+import BlogForm from "./BlogForm/index";
 import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from 'react-router-dom'
 import { deleteBlog } from "../../reducers/blogSlice";
 import { Box, Button, Flex, Heading, IconButton, Table, Text, Theme } from "@radix-ui/themes"
+import DialogTemplate from "../Util/DialogTemplate"
 import { Dialog } from "radix-ui"
 import { Cross2IconButton, LinkWithIcon, TrashIconButton } from "../Util/icons";
 import { PlusCircledIcon, Cross2Icon } from "@radix-ui/react-icons";
 import Notification from "../Util/Notification";
-// import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
-// import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import styles from "./index.module.css"
 
 
 const BlogDisplay = () => {
@@ -28,34 +26,17 @@ const BlogDisplay = () => {
         }
     }
 
-    function DialogForm(){
-
-    }
-
-    return (
+       return (
         <Flex data-testid="blog-list" direction="column" gap="2">
             <Flex gap="2" align="center" justify="center">
                 <Heading as="h2" >Blogs</Heading>
-                <Dialog.Root open={open} onOpenChange={setOpen}>
-                    <Dialog.Trigger asChild>
-                        <IconButton size="3" variant="ghost" title="add a new blog" data-testid="add-blog"><PlusCircledIcon/></IconButton>
-                    </Dialog.Trigger>
-                    <Dialog.Portal>
-                        <Dialog.Overlay className={styles.overlay}/>
-                        <Dialog.Content className={styles.content}>
-                            <Theme>
-                                <Dialog.Title align="center">Add new blog</Dialog.Title>
-                                {error.length > 0 ? <Notification errorMessage={error}/> : null}
-                                <Dialog.Description></Dialog.Description>
-                                <BlogForm setOpen={setOpen} setError={setError}>
-                                    <Dialog.Close asChild>
-                                        <Cross2IconButton size="1">Close</Cross2IconButton>
-                                    </Dialog.Close>
-                                </BlogForm>
-                            </Theme>
-                        </Dialog.Content>
-                    </Dialog.Portal>
-                </Dialog.Root>
+                <DialogTemplate open={open} setOpen={setOpen} setError={setError} error={error}>
+                    <BlogForm setOpen={setOpen} setError={setError}>
+                        <Dialog.Close asChild>
+                            <Cross2IconButton size="1">Close</Cross2IconButton>
+                        </Dialog.Close>
+                    </BlogForm>
+                </DialogTemplate>
             </Flex>
             <Table.Root>
                 <Table.Header>
