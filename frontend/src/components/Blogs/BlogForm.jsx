@@ -2,9 +2,11 @@ import { setTitle, setAuthor, setUrl,} from '../../reducers/blogInfoSlice.js'
 import { useSelector, useDispatch } from 'react-redux';
 import { addBlog } from "../../reducers/blogSlice";
 import { setAllThreeToBlank } from "../../reducers/blogInfoSlice";
-import { Box, Button, Heading, Text, TextField } from "@radix-ui/themes"
+import { Box, Button, Flex, Grid, Heading, Text, TextField } from "@radix-ui/themes"
+import styles from "./BlogForm.module.css"
+import { CheckIconButton } from '../Util/icons.jsx';
 
-const BlogForm = ({ setOpen, setError }) => {
+const BlogForm = ({ setOpen, setError, children }) => {
     const dispatch = useDispatch();
     const { title, author, url } = useSelector(state => state.blogInfo)
     const token = useSelector(state => state.token)
@@ -36,11 +38,11 @@ const BlogForm = ({ setOpen, setError }) => {
             },5000)
         }
     }
-    
 
     return (
         <form data-testid="blog-form" onSubmit={handleSubmit}>
-            <Box>
+            <Flex direction="column" gap="2">
+            <Grid columns="auto 1fr" gap="5px" justify="center" className={styles.grid}>
                 <Text as="label">Title:</Text>
                 <TextField.Root
                     data-testid="title"
@@ -48,31 +50,33 @@ const BlogForm = ({ setOpen, setError }) => {
                     name="title"
                     value={title}
                     onChange={({ target }) => dispatch(setTitle(target.value))}
+                    style={{ width: "100%"}}
                 />
-            </Box>
-            <Box>
-                <Text as="label">Author:</Text>
+<Text as="label">Author:</Text>
                 <TextField.Root
                     data-testid="author"
                     type="text"
                     name="author"
                     value={author}
                     onChange={({ target }) => dispatch(setAuthor(target.value))}
+                    style={{ width: "100%"}}
                 />
-            </Box>
-            <Box>
-                <Text as="label">Url:</Text>
+<Text as="label">Url:</Text>
                 <TextField.Root
                     data-testid="url"
                     type="text"
                     name="url"
                     value={url}
                     onChange={({ target }) => dispatch(setUrl(target.value))}
+                    style={{ width: "100%"}}
                 />
-            </Box>
-            <Button onClick={handleSubmit} data-testid="createBlogButton" type="submit">
-                Save
-            </Button>
+
+            </Grid>
+            <Flex gap="2" justify="center">
+                <CheckIconButton onClick={handleSubmit} data-testid="createBlogButton" size="1"  />
+                {children}
+            </Flex>
+        </Flex>
         </form>
     );
 };

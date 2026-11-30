@@ -14,7 +14,6 @@ export const blogSlice = createSlice({
             if(action.payload !== undefined){
                 return state.concat(action.payload)
             }
-            console.log('payload',action.payload)
             throw new Error('Payload is undefined')
         },
         delBlog: (state, action) => {
@@ -48,7 +47,6 @@ export const initializeBlogs = () => {
 
 // todo add the global state of the token when addblog is called
 export const addBlog = (blogInfo,token) => {
-    console.log('blogInfo',blogInfo)
     return async dispatch => {
         const res = await blogService.createBlog(blogInfo,token)
         dispatch(newBlog(res))

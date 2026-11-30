@@ -1,10 +1,9 @@
-import { useState } from 'react'
 import { useDispatch } from 'react-redux'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
 import { AlertDialog, Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
 import { SunIcon, MoonIcon, ExitIcon, Cross2Icon } from "@radix-ui/react-icons"
-import { CheckIconButton } from "./Util/icons"
+import { CheckIconButton, Cross2IconButton } from "./Util/icons"
 import { NAV_MODE } from '../App'
 
 const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
@@ -32,7 +31,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                             "Are you sure that you want to logout?"
                         </AlertDialog.Description>
                         <AlertDialog.Cancel color="gray">
-                            <IconButton size="1"><Cross2Icon/></IconButton>
+                            <Cross2IconButton size="1"/>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action size="1" color="red">
                             <CheckIconButton onClick={handleLogout}/>

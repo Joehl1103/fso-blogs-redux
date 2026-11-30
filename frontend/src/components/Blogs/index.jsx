@@ -4,10 +4,10 @@ import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from 'react-router-dom'
 import { deleteBlog } from "../../reducers/blogSlice";
-import { Box, Button, Flex, Heading, IconButton, Table, Text } from "@radix-ui/themes"
+import { Box, Button, Flex, Heading, IconButton, Table, Text, Theme } from "@radix-ui/themes"
 import { Dialog } from "radix-ui"
-import { TrashIconButton } from "../Util/icons";
-import { PlusCircledIcon } from "@radix-ui/react-icons";
+import { Cross2IconButton, TrashIconButton } from "../Util/icons";
+import { PlusCircledIcon, Cross2Icon } from "@radix-ui/react-icons";
 import Notification from "../Util/Notification";
 // import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
 // import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -39,13 +39,16 @@ const BlogDisplay = () => {
                     <Dialog.Portal>
                         <Dialog.Overlay className={styles.overlay}/>
                         <Dialog.Content className={styles.content}>
-                            <Dialog.Title>Add new blog</Dialog.Title>
-                            {error.length > 0 ? <Notification errorMessage={error}/> : null}
-                            <Dialog.Description></Dialog.Description>
-                            <BlogForm setOpen={setOpen} setError={setError}/>
-                            <Dialog.Close asChild>
-                                <Button>Close</Button>
-                            </Dialog.Close>
+                            <Theme>
+                                <Dialog.Title align="center">Add new blog</Dialog.Title>
+                                {error.length > 0 ? <Notification errorMessage={error}/> : null}
+                                <Dialog.Description></Dialog.Description>
+                                <BlogForm setOpen={setOpen} setError={setError}>
+                                    <Dialog.Close asChild>
+                                        <Cross2IconButton size="1">Close</Cross2IconButton>
+                                    </Dialog.Close>
+                                </BlogForm>
+                            </Theme>
                         </Dialog.Content>
                     </Dialog.Portal>
                 </Dialog.Root>
@@ -61,7 +64,6 @@ const BlogDisplay = () => {
                 <Table.Body data-testid="blog-list">
                     {
                         blogs && blogs.map((blog) => {
-                            console.log('blog',blog)
                             const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
                             const canDelete = blogUserId && loggedinUser.id === blogUserId
                             return (

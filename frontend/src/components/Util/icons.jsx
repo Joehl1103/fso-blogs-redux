@@ -1,5 +1,5 @@
 import { IconButton } from "@radix-ui/themes"
-import { CheckIcon, TrashIcon } from "@radix-ui/react-icons"
+import { CheckIcon, TrashIcon, Cross2Icon } from "@radix-ui/react-icons"
 
 function TrashIconButton(props) {
     return (
@@ -17,4 +17,12 @@ function CheckIconButton(props) {
     )
 }
 
-export { TrashIconButton, CheckIconButton }
+function Cross2IconButton(props){
+    return (
+        <IconButton {...props}>
+            <Cross2Icon />
+    </IconButton>
+    ) 
+}
+
+export { TrashIconButton, CheckIconButton, Cross2IconButton }
