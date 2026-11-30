@@ -2,7 +2,7 @@ import { Dialog } from "radix-ui"
 import { IconButton, Theme } from "@radix-ui/themes"
 import { PlusCircledIcon } from "@radix-ui/react-icons"
 import Notification from "./Notification"
-import styles from "../Blogs/BlogForm/BlogForm.module.css"
+import styles from "./DialogTemplate.module.css"
  function DialogTemplate({
     open,
     setOpen,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import BlogForm from "./BlogForm/index";
+import BlogForm from "./BlogForm";
 import Togglable from "../Util/Togglable";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from 'react-router-dom'
