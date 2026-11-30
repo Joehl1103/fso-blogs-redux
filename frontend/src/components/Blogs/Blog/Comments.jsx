@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, Fragment } from "react"
 import commentsService from "../../../services/commentsService"
 import { formatDate } from "./blog.helpers"
 import { Box, Button, Card, Em, Flex, Heading, Quote, Separator, Strong, Text } from "@radix-ui/themes"
@@ -59,23 +59,26 @@ function Comments({
             </Box>
             <Flex direction="column" gap="5" align="left" pl="5" data-testid="comments">
                 {blogComments && blogComments.length > 0 ? (
-                    blogComments.map(c => {
+                    blogComments.map((c,i) => {
                         console.log('c',c)
                         return (
-                            <Card variant="ghost" highContrast={true} className={styles.card} key={c.id}>
-                                <Flex direction="row" gap="3" align="center" className={styles.textAndDelete}>
-                                    <Flex align="center" className={styles.dateText}>
-                                        <Text weight="light" mb="0">
-                                            <Strong>{c.user?.username ?? 'unknown'}</Strong>
-                                        </Text>
-                                        <DotFilledIcon/>
-                                        <Text>{formatDate(new Date(c.date))}</Text>
+                            <Fragment key={c.id}>
+                                <Card variant="ghost" highContrast={true} className={styles.card} >
+                                    <Flex direction="row" gap="3" align="center" className={styles.textAndDelete}>
+                                        <Flex align="center" className={styles.dateText}>
+                                            <Text weight="light" mb="0">
+                                                <Strong>{c.user?.username ?? 'unknown'}</Strong>
+                                            </Text>
+                                            <DotFilledIcon/>
+                                            <Text>{formatDate(new Date(c.date))}</Text>
+                                        </Flex>
+                                        {c.user?._id === loggedinUser.id && <TrashIconButton className={styles.deleteButton} variant="ghost" onClick={() => handleCommentDelete(c.id)}/>}
                                     </Flex>
-                                    {c.user?._id === loggedinUser.id && <TrashIconButton className={styles.deleteButton} variant="ghost" onClick={() => handleCommentDelete(c.id)}/>}
-                                </Flex>
-                                <Text wrap="pretty" className={styles.content} size="1">{c.content}</Text>
-                            </Card>
-                        )
+                                    <Text wrap="pretty" className={styles.content} size="1">{c.content}</Text>
+                                </Card>
+                                {i < blogComments.length - 1 && <Separator size="4"/>}
+                            </Fragment>
+                            )
                     }))
                     : (
                         null)
