@@ -10,6 +10,7 @@ commentsRouter.get('/', async (request, response) => {
 })
 
 commentsRouter.post('/', middleware.userExtractor, async (request, response) => {
+    console.log('here')
     let { content, date, blogId } = request.body
     const user = request.user
     const comment = new Comment({

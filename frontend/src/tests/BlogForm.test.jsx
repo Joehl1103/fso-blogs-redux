@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { Provider } from 'react-redux'
 import { configureStore } from '@reduxjs/toolkit'
 
-import BlogForm from './../components/Blogs/BlogForm'
+import BlogForm from '../components/Blogs/BlogForm.jsx'
 import blogInfoReducer from '../reducers/blogInfoSlice.js'
 import tokenReducer from '../reducers/tokenSlice.js'
 
