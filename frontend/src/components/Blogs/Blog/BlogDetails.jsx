@@ -2,7 +2,7 @@ import { faThumbsUp } from "@fortawesome/free-solid-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Box, Flex, Heading, IconButton, Link as ThemeLink, Text } from "@radix-ui/themes"
 import { Link } from "react-router-dom"
-import { TrashIconButton } from "../../Util/icons"
+import { LinkWithIcon, TrashIconButton } from "../../Util/icons"
 
 function BlogDetails({
     blog,
@@ -23,8 +23,14 @@ function BlogDetails({
                     </Box>
                 </Flex>
                 <Box>
-                    <Box><Text as="span">Author: <Link to={`/users/${blogUser._id}`}>{blogUser.username}</Link></Text></Box>
-                    <Box>Url: <ThemeLink href={blog.url}>{blog.url}</ThemeLink></Box>
+                    <Flex gap="2" align="center">
+                        <Text as="span">Author: </Text>
+                        <Link to={`/users/${blogUser._id}`}><LinkWithIcon>{blogUser.username}</LinkWithIcon></Link>
+                    </Flex>
+                    <Box>
+                        <Text>Url: </Text>
+                        <ThemeLink href={blog.url}>{blog.url}</ThemeLink>
+                    </Box>
                     <Flex gap="2" align="center">
                         <Text>Likes: {blog.likes}</Text>
                         <IconButton variant="ghost" size="1" data-testid={"like-button"} onClick={() => handleLike(blog)}>

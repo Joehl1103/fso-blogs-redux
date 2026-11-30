@@ -9,8 +9,7 @@ const CommentForm = ({ setOpen, setError, children, blogId, token, reloadComment
     async function handleSubmit(event) {
         event.preventDefault()
         if (!content) {
-            const arr = [[content, "content"]]
-            setError(`The following fields are missing from the form: ${arr.map(i => !i[0] ? i[1] : "").join(", ")}`)
+            setError("Please add content to post a comment.")
             setTimeout(() => {
                 setError("")
             }, 5000)

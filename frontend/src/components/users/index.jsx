@@ -18,7 +18,7 @@ const UserView = () => {
                     {users.map(u => {
                         return(
                             <Table.Row key={u._id}>
-                                <Table.Cell><Link to={`/users/${u._id}`}><LinkWithIcon text={u.username}/></Link></Table.Cell>
+                                <Table.Cell><Link to={`/users/${u._id}`}><LinkWithIcon>{u.username}</LinkWithIcon></Link></Table.Cell>
                                 <Table.Cell justify="end">{u.blogs.length}</Table.Cell>
                             </Table.Row>
                         )

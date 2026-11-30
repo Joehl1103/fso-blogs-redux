@@ -80,11 +80,11 @@ describe("comments", () => {
             expect(formError()).toBeVisible()
         })
 
-        test("adding a comment with missing fields displays fields in error", async () => {
+        test("adding a comment with no content displays error", async () => {
             await user.click(screen.getByTestId("add-comment"))
             await user.click(screen.getByTestId("createCommentButton"))
             expect(screen.getByTestId("comment-form")).toBeVisible()
-            expect(formError()).toHaveTextContent("The following fields are missing from the form: content")
+            expect(formError()).toHaveTextContent("Please add content to post a comment.")
         })
     })
 })

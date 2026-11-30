@@ -1,11 +1,13 @@
 import { useState } from "react"
 import commentsService from "../../../services/commentsService"
 import { formatDate } from "./blog.helpers"
-import { Box, Button, Em, Flex, Heading, Quote, Separator } from "@radix-ui/themes"
+import { Box, Button, Card, Em, Flex, Heading, Quote, Separator, Strong, Text } from "@radix-ui/themes"
 import { Dialog } from "radix-ui"
 import DialogTemplate from "../../Util/DialogTemplate.jsx"
-import { Cross2IconButton } from "../../Util/icons.jsx"
+import { Cross2IconButton, TrashIconButton } from "../../Util/icons.jsx"
 import CommentForm from "./CommentForm.jsx"
+import styles from "./Comments.module.css"
+import { DotFilledIcon } from "@radix-ui/react-icons"
 
 function Comments({
     setRefreshTrigger,
@@ -29,8 +31,8 @@ function Comments({
 
 
     return (
-        <Flex mt="5">
-            <Box>
+        <Flex direction="column" mt="5">
+            <Box mb="5">
                 <Flex gap="2" align="center">
                     <Heading as="h2">Comments</Heading>
                     <DialogTemplate
@@ -55,27 +57,30 @@ function Comments({
                     </DialogTemplate>
                 </Flex>
             </Box>
-            <Box data-testid="comments">
+            <Flex direction="column" gap="5" align="left" pl="5" data-testid="comments">
                 {blogComments && blogComments.length > 0 ? (
                     blogComments.map(c => {
                         console.log('c',c)
                         return (
-                            <Box key={c.id}>
-                                <Separator/>
-                                <Box><Quote>{c.content}</Quote></Box>
-                                <Box><Em>on {formatDate(new Date(c.date))} by {c.user?.username ?? 'unknown'}</Em>
-                                    {c.user?._id === loggedinUser.id &&
-                                        <Button onClick={() => handleCommentDelete(c.id)}>
-                                            delete
-                                        </Button>}
-                                </Box>
-                            </Box>
+                            <Card variant="ghost" highContrast={true} className={styles.card} key={c.id}>
+                                <Flex direction="row" gap="3" align="center" className={styles.textAndDelete}>
+                                    <Flex align="center" className={styles.dateText}>
+                                        <Text weight="light" mb="0">
+                                            <Strong>{c.user?.username ?? 'unknown'}</Strong>
+                                        </Text>
+                                        <DotFilledIcon/>
+                                        <Text>{formatDate(new Date(c.date))}</Text>
+                                    </Flex>
+                                    {c.user?._id === loggedinUser.id && <TrashIconButton className={styles.deleteButton} variant="ghost" onClick={() => handleCommentDelete(c.id)}/>}
+                                </Flex>
+                                <Text wrap="pretty" className={styles.content} size="1">{c.content}</Text>
+                            </Card>
                         )
                     }))
                     : (
                         null)
                 }
-            </Box>
+            </Flex>
         </Flex>
     )
 }

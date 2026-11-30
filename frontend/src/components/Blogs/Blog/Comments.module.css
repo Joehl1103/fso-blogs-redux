@@ -1,0 +1,17 @@
+.card {
+   padding-top: 10px;
+    width: 500px;
+}
+
+
+.textAndDelete {
+    padding-bottom: 15px;
+}
+
+.dateText {
+    font-size: 10px;
+    font-family: Helvetica;
+}
+
+.dateContent {
+}

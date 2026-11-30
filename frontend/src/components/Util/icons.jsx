@@ -26,8 +26,13 @@ function Cross2IconButton(props){
     ) 
 }
 
-function LinkWithIcon({text}){
-    return <Flex direction="row" align="center" gap="1"><Text>{text}</Text><Flex flexShrink="0"><ExternalLinkIcon/></Flex></Flex>
+function LinkWithIcon({children}){
+    return (
+        <Flex direction="row" align="center" gap="1">
+            <Text>{children}</Text>
+            <Flex flexShrink="0"><ExternalLinkIcon/></Flex>
+        </Flex>
+    )
 }
 
 export { TrashIconButton, CheckIconButton, Cross2IconButton, LinkWithIcon }

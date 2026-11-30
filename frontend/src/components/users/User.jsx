@@ -32,7 +32,7 @@ const User = () => {
                         <Box>This user has no blogs to his name</Box>
                     ) : (
                         userBlogs.map(b => (
-                            <li key={b.id}><Link to={`/blogs/${b.id}`}><LinkWithIcon text={b.title}/></Link></li>
+                            <li key={b.id}><Link to={`/blogs/${b.id}`}><LinkWithIcon>{b.title}</LinkWithIcon></Link></li>
                         ))
                     )
                 }

@@ -54,7 +54,7 @@ const BlogDisplay = () => {
                             return (
                                 <Table.Row data-testid={blog.id} key={blog.id} >
                                     <Table.RowHeaderCell>{blog.author}</Table.RowHeaderCell>
-                                    <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}><LinkWithIcon text={blog.title}/></Link></Table.RowHeaderCell>
+                                    <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}><LinkWithIcon>{blog.title}</LinkWithIcon></Link></Table.RowHeaderCell>
                                     <Table.RowHeaderCell>
                                     {
                                         canDelete 

@@ -82,7 +82,7 @@ const Blog = ({
     }
 
     return (
-        <Flex direction="column">
+        <Flex direction="column" mx="4">
             <Box>
                 <IconButton data-testid="back-button" onClick={() => navigate("/blogs")}><ArrowLeftIcon/></IconButton>
             </Box>

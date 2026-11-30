@@ -11,7 +11,7 @@ const getAllCommentsAndFilterById = async (blogId) =>{
 const formatDate = (date) =>{
     const dateInLocale = date.toLocaleString()
     const split = dateInLocale.split(',')
-    return `${split[0]} at ${split[1]}`
+    return `${split[0]}`
 }
 
 export { getAllCommentsAndFilterById, formatDate }
