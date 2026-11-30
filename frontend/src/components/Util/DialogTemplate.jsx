@@ -7,18 +7,21 @@ import styles from "./DialogTemplate.module.css"
     open,
     setOpen,
     error,
-    children
+    children,
+    dialogTitle = "Add new blog",
+    triggerTestId = "add-blog",
+    triggerTitle = "add a new blog",
  }){
         return (
             <Dialog.Root open={open} onOpenChange={setOpen}>
                 <Dialog.Trigger asChild>
-                    <IconButton size="3" variant="ghost" title="add a new blog" data-testid="add-blog"><PlusCircledIcon/></IconButton>
+                    <IconButton size="3" variant="ghost" title={triggerTitle} data-testid={triggerTestId}><PlusCircledIcon/></IconButton>
                 </Dialog.Trigger>
                 <Dialog.Portal>
                     <Dialog.Overlay className={styles.overlay}/>
                     <Dialog.Content className={styles.content}>
                         <Theme>
-                            <Dialog.Title align="center">Add new blog</Dialog.Title>
+                            <Dialog.Title align="center">{dialogTitle}</Dialog.Title>
                             {error.length > 0 ? <Notification errorMessage={error}/> : null}
                             <Dialog.Description></Dialog.Description>
                             {children}

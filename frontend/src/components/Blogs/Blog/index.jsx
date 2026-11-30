@@ -27,18 +27,21 @@ const Blog = ({
 
     const [blogComments, setBlogComments] = useState([])
 
+    async function reloadComments() {
+        try {
+            const comments = await getAllCommentsAndFilterById(blogId)
+            setBlogComments(comments)
+        } catch (e) {
+            console.error('Failed to load comments:', e)
+            setBlogComments([])
+        }
+    }
+
     useEffect(() => {
         if (loggedinUser.token.length === 0) {
             return
         }
-        getAllCommentsAndFilterById(blogId)
-            .then(r => {
-                setBlogComments(r)
-            })
-            .catch((e) => {
-                console.error('Failed to load comments:', e)
-                setBlogComments([])
-            })
+        reloadComments()
     }, [blogId, loggedinUser.token, refreshTrigger])
 
     //TODO: replace this and all others with a loading component
@@ -99,6 +102,7 @@ const Blog = ({
                     token={token}
                     blogComments={blogComments}
                     loggedinUser={loggedinUser}
+                    reloadComments={reloadComments}
                 />
             </Box>
         </Flex>
