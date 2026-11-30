@@ -1,5 +1,6 @@
 import { IconButton } from "@radix-ui/themes"
-import { CheckIcon, TrashIcon, Cross2Icon } from "@radix-ui/react-icons"
+import { CheckIcon, TrashIcon, Cross2Icon, ExternalLinkIcon } from "@radix-ui/react-icons"
+import { Flex, Text } from "@radix-ui/themes"
 
 function TrashIconButton(props) {
     return (
@@ -25,4 +26,8 @@ function Cross2IconButton(props){
     ) 
 }
 
-export { TrashIconButton, CheckIconButton, Cross2IconButton }
+function LinkWithIcon({text}){
+    return <Flex direction="row" align="center" gap="1"><Text>{text}</Text><Flex flexShrink="0"><ExternalLinkIcon/></Flex></Flex>
+}
+
+export { TrashIconButton, CheckIconButton, Cross2IconButton, LinkWithIcon }

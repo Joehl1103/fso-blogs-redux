@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom'
 import { deleteBlog } from "../../reducers/blogSlice";
 import { Box, Button, Flex, Heading, IconButton, Table, Text, Theme } from "@radix-ui/themes"
 import { Dialog } from "radix-ui"
-import { Cross2IconButton, TrashIconButton } from "../Util/icons";
+import { Cross2IconButton, LinkWithIcon, TrashIconButton } from "../Util/icons";
 import { PlusCircledIcon, Cross2Icon } from "@radix-ui/react-icons";
 import Notification from "../Util/Notification";
 // import { faThumbsUp } from "@fortawesome/free-regular-svg-icons";
@@ -34,7 +34,7 @@ const BlogDisplay = () => {
                 <Heading as="h2" >Blogs</Heading>
                 <Dialog.Root open={open} onOpenChange={setOpen}>
                     <Dialog.Trigger asChild>
-                        <IconButton size="1" variant="ghost" title="add a new blog" data-testid="add-blog"><PlusCircledIcon/></IconButton>
+                        <IconButton size="3" variant="ghost" title="add a new blog" data-testid="add-blog"><PlusCircledIcon/></IconButton>
                     </Dialog.Trigger>
                     <Dialog.Portal>
                         <Dialog.Overlay className={styles.overlay}/>
@@ -69,7 +69,7 @@ const BlogDisplay = () => {
                             return (
                                 <Table.Row data-testid={blog.id} key={blog.id} >
                                     <Table.RowHeaderCell>{blog.author}</Table.RowHeaderCell>
-                                    <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}>{blog.title}</Link></Table.RowHeaderCell>
+                                    <Table.RowHeaderCell ><Link data-testid={blog.id + "-link"} to={"/blogs/" + blog.id}><LinkWithIcon text={blog.title}/></Link></Table.RowHeaderCell>
                                     <Table.RowHeaderCell>
                                     {
                                         canDelete 

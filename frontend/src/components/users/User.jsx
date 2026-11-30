@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { Box, Heading, Flex, Text } from "@radix-ui/themes"
 import { ExternalLinkIcon } from "@radix-ui/react-icons"
+import { LinkWithIcon } from "../Util/icons";
 
 const User = () => {
     const userId = useParams().id   
@@ -31,7 +32,7 @@ const User = () => {
                         <Box>This user has no blogs to his name</Box>
                     ) : (
                         userBlogs.map(b => (
-                            <li key={b.id}><Link to={`/blogs/${b.id}`}><Flex direction="row" align="center" gap="1"><Text>{b.title}</Text><ExternalLinkIcon/></Flex></Link></li>
+                            <li key={b.id}><Link to={`/blogs/${b.id}`}><LinkWithIcon text={b.title}/></Link></li>
                         ))
                     )
                 }
