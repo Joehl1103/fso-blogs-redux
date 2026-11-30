@@ -1,7 +1,6 @@
 import { test, expect, describe, beforeEach, afterEach } from "vitest"
 import userEvent from "@testing-library/user-event"
-import { renderApp } from "./support/renderApp"
-import { loggedInPrelude } from "./support/loggedInPrelude"
+import { renderApp, loggedInPrelude } from "./support/renderApp"
 import { nav, homeHeading, blogsHeading, usersHeading } from "./screens/nav"
 
 const user = userEvent.setup()

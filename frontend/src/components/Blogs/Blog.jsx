@@ -16,9 +16,14 @@ const Blog = ({
     loggedinUser,
 }) => {
     const blogId = useParams().id
+    //TODO: replace with a correct error boundary
+    if(!blogId){
+        throw new Error('No blog id')
+    }
     const blogs = useSelector(state => state.blogs)
     const users = useSelector(state => state.users)
     const token = useSelector(state => state.token)
+
 
     const [refreshTrigger, setRefreshTrigger] = useState(0)
     const dispatch = useDispatch()
@@ -51,14 +56,21 @@ const Blog = ({
     if (loggedinUser.token.length === 0) {
         return <RootRedirect loggedinUser={loggedinUser} />
     }
-
-    if (!users || users.length === 0 || !blogs) {
-        return <Box>...loading</Box>
+    //TODO: replace this and all others with a loading component
+    console.log('users',users)
+    console.log('blogs',blogs)
+    if(!blogs){
+        return <Box>NO BLOGS</Box>
     }
-
+    if (!users || users.length === 0) {
+        return <Box>NO USERS</Box>
+    }
+    
+    //TODO: this is shitty; replace with a correct filtering that assumes there may be several blogs
+    console.log('blogId',blogId)
     const blog = blogs.filter(b => b.id === blogId)[0]
     if (!blog) {
-        return <Box>...loading</Box>
+        return <Box>NO BLOG WITH ID {blogId}</Box>
     }
 
     const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id

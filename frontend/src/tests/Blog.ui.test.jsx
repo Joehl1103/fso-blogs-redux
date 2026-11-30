@@ -2,38 +2,46 @@ import { describe, test, expect, beforeEach, vi } from 'vitest'
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Blog from "../components/Blogs/Blog";
+import { Provider } from 'react-redux';
+import { MemoryRouter } from "react-router"
+import { renderApp, loggedInPrelude } from './support/renderApp';
+import commentService from "../services/commentsService"
 
 const user = userEvent.setup();
 
-describe.skip("testing blog", () => {
+describe("testing blog", () => {
     let container;
 
-    const blogUser = {
-        username: "Username",
-    };
-
     const blog = {
+        id: "1",
         title: "Title",
         author: "Author",
-        username: "",
         url: "https:blog.com",
         likes: 2,
+        user: {
+            _id: "1",
+            username: "Username",
+        }
     };
 
-    const mockHandler = vi.fn();
+    const blogUser = {
+        _id: "1",
+        username: "Username",
+        blogs: [blog]
+    };
 
-    beforeEach(() => {
-        container = render(
-            <Blog blog={blog} user={blogUser} handleLike={mockHandler} />,
-        ).container;
-    });
+    vi.spyOn(commentService,"getAllComments").mockResolvedValue([])
+
+    const mockHandler = vi.fn();
+    const loggedInStore = loggedInPrelude()
+    beforeEach(async () => {
+        await renderApp("/blogs/1",loggedInStore,blog,blogUser)
+   });
 
     test("renders title and author by default", () => {
-        // screen.debug()
-        const element = screen.getByText("Title by Author");
-        expect(element).toBeDefined();
-        const details = container.querySelector(".details");
-        expect(details).toHaveStyle("display: none");
+        screen.debug(undefined,Infinity)
+        expect(screen.getByText(/Title/i)).toBeVisible();
+        expect(screen.getByText(/Author/i)).toBeVisible();
     });
 
     test("renders author,url,likes when details are clicked", async () => {
@@ -49,7 +57,7 @@ describe.skip("testing blog", () => {
         expect(screen.getByText(/Author: Author/)).toBeInTheDocument();
         expect(screen.getByText(/https:blog.com/)).toBeInTheDocument();
         expect(screen.getByText(/Likes: 2/)).toBeInTheDocument();
-
+        
         const hideDetails = container.querySelector(".hideDetails");
         expect(hideDetails).toBeVisible();
     });

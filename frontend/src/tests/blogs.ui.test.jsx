@@ -4,8 +4,7 @@ import userEvent from "@testing-library/user-event"
 import blogsService from "../services/blogsService.js"
 import commentsService from "../services/commentsService.js"
 import axios from "axios"
-import { renderApp } from "./support/renderApp"
-import { loggedInPrelude } from "./support/loggedInPrelude"
+import { renderApp, loggedInPrelude } from "./support/renderApp"
 import { mockBlog, blogUser } from "./support/blogFixtures"
 import { blogsHeading, blogRow, blogLink, addBlogButton } from "./screens/blogList"
 import { blogForm, blogFormQuery, fillOutFormAndSubmit, formError } from "./screens/blogForm"
@@ -79,7 +78,7 @@ describe("blogs", () => {
                 expect(formError()).toBeVisible()
             })
 
-            test.only("adding a blog with missing fields displays fields in error", async () => {
+            test("adding a blog with missing fields displays fields in error", async () => {
                 await user.click(screen.getByTestId("add-blog"))
                 await user.click(screen.getByTestId("createBlogButton"))
                 expect(blogForm()).toBeVisible()
