@@ -1,7 +1,8 @@
 import { useState } from "react"
 import commentsService from "../../../services/commentsService"
 import { formatDate } from "./blog.helpers"
-import { Box, Heading, Flex, Button, Em, Quote} from "@radix-ui/themes"
+import { Box, Button, Em, Flex, Heading, Quote, Separator, TextArea } from "@radix-ui/themes"
+import { PlusCircledIcon } from "@radix-ui/react-icons"
 import Togglable from "../../Util/Togglable.jsx"
 
 function Comments({
@@ -53,9 +54,10 @@ function Comments({
                 </Togglable>
                 </Flex>
             </Box>
-            <Box>
+            <Box data-testid="comments">
                 {blogComments && blogComments.length > 0 ? (
                     blogComments.map(c => {
+                        console.log('c',c)
                         return (
                             <Box key={c.id}>
                                 <Separator/>

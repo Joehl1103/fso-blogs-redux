@@ -91,3 +91,58 @@ describe("deleting", () => {
     })
 })
 
+describe("comments", () => {
+    test('a comment is displayed', async () => {
+          const blog = [{
+            id: "1",
+            title: "Title",
+            author: "Author",
+            url: "https:blog.com",
+            likes: 2,
+            user: {
+                _id: "1",
+                username: "Username",
+            }
+        }]
+
+        const users = [
+            {
+                _id: "2",
+                username: "Username",
+                blogs: [blog]
+            },
+            {
+
+                _id: "1",
+                username: "Username",
+                blogs: []
+            }
+        ]
+        /*
+         * 
+            content: String,
+                date: Date,
+                likes: Number,
+                blog: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: 'Blog'
+                },
+                user: {
+                    type: mongoose.Schema.Types.ObjectId,
+                    ref: 'User'
+                }
+         * */
+
+        vi.spyOn(commentService,"getAllComments").mockResolvedValue([{
+            id: "1",
+            content: "Comment",
+            date: new Date(),
+            likes: 0,
+            blog: blog[0],
+            user: users[1]
+        }])
+        const loggedInStore = loggedInPrelude("1")
+        await renderApp("/blogs/1",loggedInStore,blog,users)
+        expect(screen.getByTestId("comments")).toHaveTextContent(/Comment/i)
+    })
+})
