@@ -15,3 +15,7 @@ export function blogLink(id) {
 export function addBlogButton() {
     return screen.getByTestId("add-blog")
 }
+
+export function blogTitle(){
+    return screen.getByRole("heading", { name: "Blogs"})
+}

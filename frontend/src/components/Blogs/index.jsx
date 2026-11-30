@@ -27,7 +27,11 @@ const BlogDisplay = () => {
             dispatch(deleteBlog(id, token))
         }
     }
-    
+
+    function DialogForm(){
+
+    }
+
     return (
         <Flex data-testid="blog-list" direction="column" gap="2">
             <Flex gap="2" align="center" justify="center">

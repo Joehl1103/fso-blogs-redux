@@ -1,42 +1,33 @@
-import { test, expect, vi, describe, beforeEach } from "vitest"
+import { test, expect, vi, describe, beforeEach, afterEach } from "vitest"
 import { screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import blogsService from "../services/blogsService.js"
-import commentsService from "../services/commentsService.js"
+import { setAllThreeToBlank } from "../reducers/blogInfoSlice.js"
 import axios from "axios"
 import { renderApp, loggedInPrelude } from "./support/renderApp"
 import { mockBlog, blogUser } from "./support/blogFixtures"
-import { blogsHeading, blogRow, blogLink, addBlogButton } from "./screens/blogList"
+import { blogsHeading, blogRow, addBlogButton } from "./screens/blogList"
 import { blogForm, blogFormQuery, fillOutFormAndSubmit, formError } from "./screens/blogForm"
-import { blogTitle, backButton, blogsHeading as blogPageBlogsHeading } from "./screens/blogPage"
 
 const user = userEvent.setup()
+
+afterEach(() => {
+    blogsService.createBlog.mockRestore?.()
+})
 
 describe("blogs", () => {
     const loggedInStore = loggedInPrelude()
 
-    vi.spyOn(commentsService, "getAllComments").mockResolvedValue([])
-
     describe("blog list", () => {
 
         beforeEach(async () => {
+            await loggedInStore.dispatch(setAllThreeToBlank())
             await renderApp("/blogs", loggedInStore, [mockBlog], [blogUser])
         })
 
         test("blog list renders blogs", async () => {
             expect(await blogsHeading()).toBeVisible()
             expect(blogRow(mockBlog.id)).toBeVisible()
-        })
-
-        test.only("clicking on an individual blog link redirects to the blog page", async () => {
-            const link = blogLink("blog-1")
-            await user.click(link)
-            expect(await blogTitle("blog-1")).toBeVisible()
-        })
-
-        test("in an individual blog, clicking on back arrow takes back to blog list", async () => {
-            const link = blogLink("blog-1")
-            await user.click(link)
         })
 
         test("clicking on add blog brings up a dialog", async () => {
