@@ -81,6 +81,7 @@ blogsRouter.delete(
 )
 
 blogsRouter.put('/:id', async (request, response) => {
+    console.log('here')
     const id = request.params.id
     const body = request.body
     const blogToBeUpdated = await Blog.findById(id)

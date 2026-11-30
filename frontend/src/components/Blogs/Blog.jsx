@@ -21,7 +21,9 @@ const Blog = ({
         throw new Error('No blog id')
     }
     const blogs = useSelector(state => state.blogs)
+    console.log('blogs',blogs)
     const users = useSelector(state => state.users)
+    console.log('users',users)
     const token = useSelector(state => state.token)
 
 
@@ -57,8 +59,6 @@ const Blog = ({
         return <RootRedirect loggedinUser={loggedinUser} />
     }
     //TODO: replace this and all others with a loading component
-    console.log('users',users)
-    console.log('blogs',blogs)
     if(!blogs){
         return <Box>NO BLOGS</Box>
     }
@@ -67,14 +67,19 @@ const Blog = ({
     }
     
     //TODO: this is shitty; replace with a correct filtering that assumes there may be several blogs
-    console.log('blogId',blogId)
     const blog = blogs.filter(b => b.id === blogId)[0]
+    console.log('blog',blog)
     if (!blog) {
         return <Box>NO BLOG WITH ID {blogId}</Box>
     }
 
     const blogUserId = typeof blog.user === 'string' ? blog.user : blog.user?._id
-    const blogUser = blogUserId ? users.find(u => u._id === blogUserId) : undefined
+    console.log('blogUserId',typeof blogUserId)
+    console.log('loggedinUser',loggedinUser)
+    const blogUserIsLoggedInUser = blogUserId === loggedinUser.id
+
+    const blogUser = users.find(u => u._id === blog.user._id)
+    console.log('blogUser',blogUser)
 
     const handleBlogDelete = async (id, title, author) => {
         if (window.confirm(`Are you sure that you want to delete ${title} by ${author}?`,)) {
@@ -88,7 +93,12 @@ const Blog = ({
             ...blog,
             likes: blog.likes + 1,
         }
+        try {
+        console.log('token',token)
         dispatch(upLike(blog.id, newBlogObject, token))
+        } catch(e){
+            console.log(e.message)
+        }
     }
 
     const handleCommentSubmit = async (event) => {
@@ -132,8 +142,8 @@ const Blog = ({
                     <Flex gap="2" justify="center" align="center">
                         <Heading as="h3" align="center" data-testid={blog.id + "-blog-title"}>{blog.title}</Heading>
                         <Box>
-                                {blogUserId && loggedinUser.id === blogUserId ? (
-                                    <TrashIconButton onClick={() => handleBlogDelete(blog.id, blog.title, blog.author)} />
+                                {blogUserIsLoggedInUser ? (
+                                    <TrashIconButton data-testid="delete-button" onClick={() => handleBlogDelete(blog.id, blog.title, blog.author)} />
                                 ) : null}
                         </Box>
                     </Flex>
@@ -142,7 +152,7 @@ const Blog = ({
                         <Box>Url: <ThemeLink href={blog.url}>{blog.url}</ThemeLink></Box>
                         <Flex gap="2" align="center">
                             <Text>Likes: {blog.likes}</Text>
-                            <IconButton variant="ghost" Button size="1" data-testid={"like-button"} onClick={() => handleLike(blog)}>
+                            <IconButton variant="ghost" size="1" data-testid={"like-button"} onClick={() => handleLike(blog)}>
                                 <FontAwesomeIcon icon={faThumbsUp}/>
                             </IconButton>
                         </Flex>

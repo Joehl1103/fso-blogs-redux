@@ -59,16 +59,13 @@ const updateBlog = async (blogObject, id, token) => {
     const config = {
         headers: { Authorization: token },
     };
-    try {
-        const response = await axios.put(
-            `${BASE_URL}/api/blogs/${id}`,
-            blogObject,
-            config,
-        );
-        return response.data;
-    } catch (e) {
-        console.error('Failed to update blog:', e);
-    }
+    console.log('config',config)
+    const response = await axios.put(
+        `${BASE_URL}/api/blogs/${id}`,
+        blogObject,
+        config,
+    );
+    return response.data;
 };
 
 export default { getAll, createBlog, deleteBlog, updateBlog };
