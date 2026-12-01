@@ -57,6 +57,8 @@ jobs:
         defaults:
             run:
                 working-directory: frontend
+        env:
+            VITE_DC_DEV_ACCESS_PW: ${{ secrets.DC_DEV_ACCESS_PW }}
         steps:
             - uses: actions/checkout@v4
             - uses: actions/setup-node@v4
