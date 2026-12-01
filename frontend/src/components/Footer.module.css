@@ -1,0 +1,9 @@
+.createdBy {
+    padding-bottom: 0;
+    margin-bottom: 5px;
+}
+
+.bottomText:global(.rt-Link) {
+    font-size: 12px;
+}
+

@@ -1,0 +1,19 @@
+:global(.dark) .card.card::before {
+    background-color: var(--crimson-a3);
+}
+
+:global(.light) .card.card::before {
+    background-color: var(--blue-a3);
+}
+
+:global(.dark) .avatar :global(.rt-AvatarImage) {
+    filter: invert(1);
+}
+
+.card {
+    margin-top: 50px;
+}
+
+ul, li {
+    font-size: 12px;
+}

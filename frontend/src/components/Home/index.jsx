@@ -1,5 +1,5 @@
-import { Flex, Heading, Text } from "@radix-ui/themes";
-import { GrokBotIcon, HeadshotIcon } from "../Util/icons"
+import { Avatar, Card, Flex, Heading, Link, Separator, Text } from "@radix-ui/themes";
+import styles from "./index.module.css"
 
 function Home(){
     return(
@@ -17,9 +17,35 @@ function Home(){
                     </Text>
                 </Flex>
             </Flex>
-        <GrokBotIcon/>
-        <HeadshotIcon/>
-        </Flex>
+            <Card size="1" mt="9" mx="9" color="accent" className={styles.card}>
+                <Text as="h4">Stack</Text><br/>
+                <Text size="1">Frontend</Text>
+                <ul>
+                        <li>JavaScript / React.js</li>
+                        <li>axios / React Router</li>
+                        <li>Vite / Vitest / React Testing Library</li>
+                        <li>components and icons: radix-ui / Font Awesome; font: open-props</li>
+                </ul>
+                <Separator size="4"/>
+                <Text size="1">Backend</Text>
+                <ul>
+                    <li>Node.js / Express / JWT / Bcrypt</li>
+                    <li>MongoDB / Mongoose</li>
+                    <li>Supertest</li>
+                </ul>
+            </Card>
+            <Card size="1" mt="2" mx="9" color="accent" className={styles.card}>
+                <Flex gap="2" align="center">
+                    <Text size="1">Contributors</Text>
+                    <Link  href="https://grok.com/product/bot" target="_blank" rel="noreferrer" underline="none" title="grokbot">
+                        <Avatar className={styles.avatar} size="1" src="/grokbot.svg" fallback="G" alt="Grok Bot" />
+                    </Link>
+                    <Link href="https://github.com/Joehl1103" target="_blank" rel="noreferrer" underline="none" title="joseph loomis">
+                        <Avatar className={styles.avatar} size="1" src="/headshot.svg" fallback="J" alt="Joseph Loomis" />
+                    </Link>
+                </Flex>
+            </Card>
+       </Flex>
     )
 }
 
