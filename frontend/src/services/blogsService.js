@@ -55,7 +55,6 @@ const updateBlog = async (blogObject, id, token) => {
     const config = {
         headers: { Authorization: token },
     };
-    console.log('config',config)
     const response = await axios.put(
         `${BASE_URL}/api/blogs/${id}`,
         blogObject,

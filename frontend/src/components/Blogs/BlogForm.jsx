@@ -3,7 +3,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { addBlog } from "../../reducers/blogSlice.js";
 import { setAllThreeToBlank } from "../../reducers/blogInfoSlice.js";
 import { Box, Button, Flex, Grid, Heading, Text, TextField } from "@radix-ui/themes"
-import styles from "./index.module.css"
+import styles from "./BlogForm.module.css"
 import { CheckIconButton } from '../Util/icons.jsx';
 
 const BlogForm = ({ setOpen, setError, children }) => {
