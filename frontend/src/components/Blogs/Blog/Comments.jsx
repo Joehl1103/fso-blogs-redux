@@ -60,10 +60,9 @@ function Comments({
             <Flex direction="column" gap="5" align="left" pl="5" data-testid="comments">
                 {blogComments && blogComments.length > 0 ? (
                     blogComments.map((c,i) => {
-                        console.log('c',c)
                         return (
                             <Fragment key={c.id}>
-                                <Card variant="ghost" highContrast={true} className={styles.card} >
+                                <Card variant="ghost" className={styles.card} >
                                     <Flex direction="row" gap="3" align="center" className={styles.textAndDelete}>
                                         <Flex align="center" className={styles.dateText}>
                                             <Text weight="light" mb="0">

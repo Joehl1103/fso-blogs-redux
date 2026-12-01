@@ -3,9 +3,10 @@ import styles from "./index.module.css"
 
 function Home(){
     return(
-        <Flex direction="column">
+        <Flex direction="column" align="center">
+            <Heading as="h1" mb="6">Redux Blog Listing</Heading>
             <Flex direction="column" gap="3" maxWidth="40rem" mx="5"> 
-                <Flex direction="column" gap="3" mt="3">
+                <Flex direction="column" gap="3" mt="3" align="">
                     <Text as="p">
                         This is a shared list of blogs. Sign in to add a post, open one, and see who else is writing.
                     </Text>
@@ -35,7 +36,7 @@ function Home(){
                 </ul>
             </Card>
             <Card size="1" mt="2" mx="9" color="accent" className={styles.card}>
-                <Flex gap="2" align="center">
+                <Flex gap="2" justify="center" align="center">
                     <Text size="1">Contributors</Text>
                     <Link  href="https://grok.com/product/bot" target="_blank" rel="noreferrer" underline="none" title="grokbot">
                         <Avatar className={styles.avatar} size="1" src="/grokbot.svg" fallback="G" alt="Grok Bot" />

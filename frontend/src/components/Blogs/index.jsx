@@ -10,6 +10,7 @@ import { Dialog } from "radix-ui"
 import { Cross2IconButton, LinkWithIcon, TrashIconButton } from "../Util/icons";
 import { PlusCircledIcon, Cross2Icon } from "@radix-ui/react-icons";
 import Notification from "../Util/Notification";
+import styles from "./index.module.css"
 
 
 const BlogDisplay = () => {
@@ -27,8 +28,8 @@ const BlogDisplay = () => {
     }
 
        return (
-        <Flex data-testid="blog-list" direction="column" gap="2">
-            <Flex gap="2" align="center" justify="center">
+        <Flex data-testid="blog-list" direction="column" align="center" justify="center" gap="2" px="5" className={styles.main}>
+            <Flex gap="2" align="center">
                 <Heading as="h2" >Blogs</Heading>
                 <DialogTemplate open={open} setOpen={setOpen} setError={setError} error={error}>
                     <BlogForm setOpen={setOpen} setError={setError}>

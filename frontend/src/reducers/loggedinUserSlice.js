@@ -44,7 +44,9 @@ export const loginAndSetLoggedinUser = (username, password) => {
 
 export const logoutAndClearLoggedinUser = () => {
     return async dispatch => {
+        const appearance = localStorage.getItem("appearance")
         localStorage.clear()
+        if (appearance) localStorage.setItem("appearance", appearance)
         dispatch(clearLoggedinUserState())
         dispatch(clearToken())
     }

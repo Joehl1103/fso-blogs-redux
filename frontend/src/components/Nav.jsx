@@ -2,7 +2,7 @@ import { useDispatch } from 'react-redux'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
 import { AlertDialog, Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
-import { SunIcon, MoonIcon, ExitIcon, Cross2Icon, EnterIcon } from "@radix-ui/react-icons"
+import { SunIcon, MoonIcon, ExitIcon, EnterIcon } from "@radix-ui/react-icons"
 import { CheckIconButton, Cross2IconButton } from "./Util/icons"
 import AlertDialogTemplate from './Util/AlertDialogTemplate'
 import { NAV_MODE } from '../App'
@@ -23,7 +23,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
 
     function Logout(){
         return (
-            <AlertDialogTemplate button={<IconButton data-testid="logout-button" size="1" ><ExitIcon/></IconButton>}>
+            <AlertDialogTemplate button={<IconButton data-testid="logout-button" size="1" ><ExitIcon color="red"/></IconButton>}>
                 <Flex gap="3" justify="center" data-testid="logout-screen">
                     <AlertDialog.Description>
                         "Are you sure that you want to logout?"
@@ -41,7 +41,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
 
     function LogIn(){
         return (
-            <AlertDialogTemplate button={<IconButton data-testid="login-button" size="1"><EnterIcon/></IconButton>}>
+            <AlertDialogTemplate button={<IconButton data-testid="login-button" size="1"><EnterIcon color="green"/></IconButton>}>
                     <LoginForm/>
             </AlertDialogTemplate>
         )
@@ -69,7 +69,6 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                 }
             </Box>
             <Flex direction="column" align="center">
-                <Text as="h2" align="center">Redux Blog Listing</Text>
                 {mode === NAV_MODE.LOG_IN &&
                     <Box display="contents">
                         <TabNav.Root size="1">
@@ -83,7 +82,6 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                                 })
                             }
                         </TabNav.Root>
-                        
                     </Box>
                 }
                 {}

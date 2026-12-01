@@ -20,7 +20,7 @@ import styles from "./DialogTemplate.module.css"
                 <Dialog.Portal>
                     <Dialog.Overlay className={styles.overlay}/>
                     <Dialog.Content className={styles.content}>
-                        <Theme>
+                        <Theme className={styles.panel}>
                             <Dialog.Title align="center">{dialogTitle}</Dialog.Title>
                             {error.length > 0 ? <Notification errorMessage={error}/> : null}
                             <Dialog.Description></Dialog.Description>

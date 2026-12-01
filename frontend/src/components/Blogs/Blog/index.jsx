@@ -77,12 +77,12 @@ const Blog = ({
         try {
         dispatch(upLike(blog.id, newBlogObject, token))
         } catch(e){
-            console.log(e.message)
+            throw new Error(`Unable to handle like: ${e.message}`)
         }
     }
 
     return (
-        <Flex direction="column" mx="4">
+        <Flex direction="column">
             <Box>
                 <IconButton data-testid="back-button" onClick={() => navigate("/blogs")}><ArrowLeftIcon/></IconButton>
             </Box>

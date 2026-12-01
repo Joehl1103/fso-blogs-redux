@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Flex, Grid, Text, TextArea } from "@radix-ui/themes"
+import { Flex, TextArea } from "@radix-ui/themes"
 import { CheckIconButton } from "../../Util/icons.jsx"
 import commentsService from "../../../services/commentsService"
 
@@ -36,15 +36,12 @@ const CommentForm = ({ setOpen, setError, children, blogId, token, reloadComment
     return (
         <form data-testid="comment-form" onSubmit={handleSubmit}>
             <Flex direction="column" gap="2">
-                <Grid columns="auto 1fr" gap="5px" justify="center">
-                    <Text as="label">Content:</Text>
-                    <TextArea
-                        data-testid="content"
-                        name="content"
-                        value={content}
-                        onChange={({ target }) => setContent(target.value)}
-                    />
-                </Grid>
+                <TextArea
+                    data-testid="content"
+                    name="content"
+                    value={content}
+                    onChange={({ target }) => setContent(target.value)}
+                />
                 <Flex gap="2" justify="center">
                     <CheckIconButton onClick={handleSubmit} data-testid="createCommentButton" size="1" />
                     {children}

@@ -2,11 +2,12 @@ import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { Box, Table } from "@radix-ui/themes"
 import { LinkWithIcon } from '../Util/icons'
+import styles from "./index.module.css"
 
 const UserView = () => {
     const users = useSelector(state => state.users)
     return (
-        <Box>
+        <Box align="center" className={styles.main}>
             <Table.Root>
                 <Table.Header>
                     <Table.Row>

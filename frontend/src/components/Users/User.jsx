@@ -1,8 +1,7 @@
 import { useParams } from "react-router-dom"
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { Box, Heading, Flex, Text } from "@radix-ui/themes"
-import { ExternalLinkIcon } from "@radix-ui/react-icons"
+import { Box, Heading } from "@radix-ui/themes"
 import { LinkWithIcon } from "../Util/icons";
 
 const User = () => {
@@ -17,7 +16,7 @@ const User = () => {
     const user = users.filter(u => u._id === userId)[0]
     const userBlogs = blogs.filter(b => (typeof b.user === 'string' ? b.user : b.user?._id) === userId)
     return (
-        <>
+        <Box>
             <Heading as="h2">User</Heading>
             <Box>
                 <ul>
@@ -37,7 +36,7 @@ const User = () => {
                     )
                 }
             </ul>
-        </>
+        </Box>
     )
 }
 

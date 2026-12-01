@@ -4,9 +4,6 @@
 }
 
 .content {
-  background-color: var(--gray-1);
-  border-radius: 6px;
-  box-shadow: var(--shadow-6);
   position: fixed;
   top: 50%;
   left: 50%;
@@ -14,6 +11,13 @@
   width: 70vw;
   max-width: 500px;
   max-height: 85vh;
-  padding: 25px;
   animation: contentShow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.panel {
+  background-color: var(--gray-1);
+  color: var(--gray-12);
+  border-radius: 6px;
+  box-shadow: var(--shadow-6);
+  padding: 25px;
 }

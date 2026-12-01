@@ -12,6 +12,7 @@
 
 .card {
     margin-top: 50px;
+    min-width: 404px;
 }
 
 ul, li {
