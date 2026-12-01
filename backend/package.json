@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "test": "NODE_ENV=test node --watch --test",
+    "test": "NODE_ENV=test node --watch --test --test-concurrency=1",
+    "test:only": "ODE_ENV=test node --test --test-only --watch",
     "test:blog": "NODE_ENV=test node --test tests/blog_api.test.js",
     "test:only:blog": "NODE_ENV=test node --test --test-only tests/blog_api.test.js",
     "test:users": "NODE_ENV=test node --test tests/user_api.test.js",
@@ -16,7 +17,7 @@
     "start:test": "NODE_ENV=test node --watch index.js",
     "start:test:playwright": "NODE_ENV=test node index.js",
     "dev": "NODE_ENV=development node --watch index.js",
-    "prettier-watch": "onchange \"**/*\" -- prettier --write --ignore-unknown {{changed}}"
+    "lint": "npx eslint ."
   },
   "repository": {
     "type": "git",
@@ -41,7 +42,6 @@
   "devDependencies": {
     "@stylistic/eslint-plugin": "^4.4.0",
     "eslint": "^9.27.0",
-    "globals": "^16.2.0",
-    "prettier": "3.6.2"
+    "globals": "^16.2.0"
   }
 }

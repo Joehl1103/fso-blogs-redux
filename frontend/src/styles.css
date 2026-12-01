@@ -1,13 +1,19 @@
-.footer {
-    color: #9e0812;
-    background: #ffa3a5;
-    position: fixed;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    padding: 10px;
-    height: 35px;
-    justify-content: center;
-    align-items:center;
-    display: flex;
+@import "https://unpkg.com/open-props";
+
+.radix-themes {
+  --default-font-family: var(--font-classical-humanist);
+/*   --heading-font-family: Georgia, serif; */
+/*   --default-font-size: var(--font-size-2); */
+/*   --default-font-weight: var(--font-weight-regular); */
+/*   --default-line-height: 1.6; */
+/*   --default-letter-spacing: 0.01em; */
+}
+
+body {
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
 }

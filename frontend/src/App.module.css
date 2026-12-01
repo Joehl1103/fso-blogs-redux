@@ -1,0 +1,17 @@
+.page {
+    min-height: 100vh;
+}
+
+.nav {
+    z-index: 10;
+    background: var(--accent-4);
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer {
+    background: var(--accent-3);
+}

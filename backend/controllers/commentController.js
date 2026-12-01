@@ -3,15 +3,14 @@ const Comment = require('../models/comment')
 const middleware = require('../utils/middleware')
 
 commentsRouter.get('/', async (request, response) => {
-    console.log('entering get for comments')
     const comments = await Comment.find({})
-        .populate('user', {_id: 1, username: 1})
-        .populate('blog', {_id: 1})
+        .populate('user', { _id: 1, username: 1 })
+        .populate('blog', { _id: 1 })
     response.status(200).json(comments)
 })
 
 commentsRouter.post('/', middleware.userExtractor, async (request, response) => {
-    console.log('entering post for comments')
+    console.log('here')
     let { content, date, blogId } = request.body
     const user = request.user
     const comment = new Comment({
@@ -27,9 +26,8 @@ commentsRouter.post('/', middleware.userExtractor, async (request, response) => 
 
 commentsRouter.delete('/:id', async (request, response) => {
     const id = request.params.id
-    console.log('id in delete',id)
     try {
-        await Comment.deleteOne({ _id: id})
+        await Comment.deleteOne({ _id: id })
     } catch (e){
         console.error(`error while deleting blog with mongoose: ${e.message}`)
     }

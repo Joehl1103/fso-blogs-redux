@@ -1,6 +1,9 @@
 import { useParams } from "react-router-dom"
 import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
+import { Box, Heading, Flex, Text } from "@radix-ui/themes"
+import { ExternalLinkIcon } from "@radix-ui/react-icons"
+import { LinkWithIcon } from "../Util/icons";
 
 const User = () => {
     const userId = useParams().id   
@@ -15,25 +18,25 @@ const User = () => {
     const userBlogs = blogs.filter(b => (typeof b.user === 'string' ? b.user : b.user?._id) === userId)
     return (
         <>
-         <h2 className="header">User</h2>
-            <div className="flex-col">
+            <Heading as="h2">User</Heading>
+            <Box>
                 <ul>
                     <li><u>Name:</u> {user?.name}</li>
                     <li><u>Username:</u> {user?.username}</li>
                 </ul>
-            </div>
-         <h2 className="header">Added blogs</h2>
-         <ul>
-            {userBlogs.length === 0 ?
-            (
-                <div>This user has no blogs to his name</div>
-            ) : (
-                userBlogs.map(b => (
-                    <li className="link" key={b.id}><Link to={`/blogs/${b.id}`}>{b.title}</Link></li>
-                ))
-            )
-           }
-         </ul>
+            </Box>
+            <Heading as="h2">Added blogs</Heading>
+            <ul>
+                {userBlogs.length === 0 ?
+                    (
+                        <Box>This user has no blogs to his name</Box>
+                    ) : (
+                        userBlogs.map(b => (
+                            <li key={b.id}><Link to={`/blogs/${b.id}`}><LinkWithIcon>{b.title}</LinkWithIcon></Link></li>
+                        ))
+                    )
+                }
+            </ul>
         </>
     )
 }
