@@ -13,7 +13,7 @@ function TrashIconButton(props) {
 
 const CheckIconButton = forwardRef(function CheckIconButton(props,ref) {
     return (
-        <IconButton ref={ref} {...props}>
+        <IconButton data-testid="confirm-button" ref={ref} {...props}>
             <CheckIcon />
         </IconButton>
     )
@@ -21,7 +21,7 @@ const CheckIconButton = forwardRef(function CheckIconButton(props,ref) {
 
 const Cross2IconButton = forwardRef(function Cross2IconButton(props,ref) {
     return (
-        <IconButton ref={ref} {...props}>
+        <IconButton data-testid="cancel-button" ref={ref} {...props}>
             <Cross2Icon />
         </IconButton>
     )

@@ -31,7 +31,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                         <AlertDialog.Description>
                             "Are you sure that you want to logout?"
                         </AlertDialog.Description>
-                        <AlertDialog.Cancel color="gray">
+                        <AlertDialog.Cancel size="1" color="gray">
                             <Cross2IconButton/>
                         </AlertDialog.Cancel>
                         <AlertDialog.Action size="1" color="red">
