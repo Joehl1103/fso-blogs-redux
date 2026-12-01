@@ -2,8 +2,9 @@ import { useDispatch } from 'react-redux'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { logoutAndClearLoggedinUser } from '../reducers/loggedinUserSlice'
 import { AlertDialog, Box, Button, Flex, Grid, IconButton, Strong, TabNav, Text } from "@radix-ui/themes"
-import { SunIcon, MoonIcon, ExitIcon, Cross2Icon } from "@radix-ui/react-icons"
+import { SunIcon, MoonIcon, ExitIcon, Cross2Icon, EnterIcon } from "@radix-ui/react-icons"
 import { CheckIconButton, Cross2IconButton } from "./Util/icons"
+import AlertDialogTemplate from './Util/AlertDialogTemplate'
 import { NAV_MODE } from '../App'
 
 const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
@@ -21,25 +22,24 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
 
     function Logout(){
         return (
-            <AlertDialog.Root>
-                <AlertDialog.Trigger>
-                    <IconButton size="1" ><ExitIcon size="1"/></IconButton>
-                </AlertDialog.Trigger>
-                <AlertDialog.Content>
-                    <Flex gap="3" justify="center">
-                        <AlertDialog.Description>
-                            "Are you sure that you want to logout?"
-                        </AlertDialog.Description>
-                        <AlertDialog.Cancel color="gray">
-                            <Cross2IconButton size="1"/>
-                        </AlertDialog.Cancel>
-                        <AlertDialog.Action size="1" color="red">
-                            <CheckIconButton onClick={handleLogout}/>
-                        </AlertDialog.Action>
-                    </Flex>
-                </AlertDialog.Content>
-            </AlertDialog.Root>
+            <AlertDialogTemplate button={<ExitIcon/>}>
+                <Flex gap="3" justify="center">
+                    <AlertDialog.Description>
+                        "Are you sure that you want to logout?"
+                    </AlertDialog.Description>
+                    <AlertDialog.Cancel color="gray">
+                        <Cross2IconButton size="1"/>
+                    </AlertDialog.Cancel>
+                    <AlertDialog.Action size="1" color="red">
+                        <CheckIconButton onClick={handleLogout}/>
+                    </AlertDialog.Action>
+                </Flex>
+            </AlertDialogTemplate>
         )
+    }
+
+    function LogIn(){
+
     }
 
     const NAV_LINKS = [
@@ -83,11 +83,14 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                 }
                 {}
             </Flex>
-            {mode === NAV_MODE.LOG_IN && 
-                <Flex gap="2" align="center" justify="end">
+            {mode === NAV_MODE.LOG_OUT
+                ? <Flex justify="end">
+                    <IconButton size="1"><EnterIcon/></IconButton>
+                  </Flex>
+                : <Flex gap="2" align="center" justify="end">
                     <Text size="1">Logged in as <Strong>{loggedinUser.username}</Strong></Text>
                     <Logout/>
-                </Flex>
+                  </Flex>
             }
         </Grid>
     )

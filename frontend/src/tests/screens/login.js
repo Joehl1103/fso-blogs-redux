@@ -1,5 +1,6 @@
 import { screen, within } from "@testing-library/react"
-
+import userEvent from "@testing-library/user-event"
+const user = userEvent.setup()
 export function loginForm() {
     return screen.getByTestId("login-form")
 }
@@ -27,4 +28,9 @@ export function loginError() {
 
 export function loginErrorQuery() {
     return screen.queryByTestId("error-notification")
+}
+
+export async function openLogin(){
+    const nav = screen.getByTestId("nav")
+    await user.click(within(nav).getByTestId("login-button"))
 }

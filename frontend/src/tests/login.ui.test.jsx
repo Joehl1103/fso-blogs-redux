@@ -1,11 +1,11 @@
 import { test, expect, vi, describe, beforeEach } from "vitest"
-import { waitForElementToBeRemoved } from "@testing-library/react"
+import { waitForElementToBeRemoved, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import store from "../store"
 import loginService from "../services/loginService.js"
 import axios from "axios"
 import { renderApp } from "./support/renderApp"
-import { loginForm, loginField, loginButton, submitLogin, loginError, loginErrorQuery } from "./screens/login"
+import { openLogin, loginForm, loginField, loginButton, submitLogin, loginError, loginErrorQuery } from "./screens/login"
 import { demoCredentials } from "./screens/demoCredentials"
 
 const user = userEvent.setup()
@@ -15,7 +15,8 @@ describe("login page", () => {
     beforeEach(async() => {
         await renderApp("/login", store)
     })
-    test("App on login renders login form and demo credentials", async () => {
+    test("App on login click renders login form and demo credentials", async () => {
+        // await openLogin()
         const form = loginForm()
         expect(form).toBeVisible()
         for (const el of ["username", "password"]){
@@ -28,6 +29,7 @@ describe("login page", () => {
     })
 
     test("demo credentials includes a test credential toggle with password", async () => {
+        // await openLogin()
         const demo = demoCredentials()
         const dcToggleButton = demo.toggle()
         expect(dcToggleButton).toBeVisible()
@@ -51,6 +53,8 @@ describe("login page", () => {
                     { status: 404, data: { error: "invalid username and password" }},
             )
         )
+
+        // await openLogin()
         await submitLogin(user, "wrong", "wrong")
         const callout = loginError()
         expect(callout).toHaveTextContent("Invalid username and password")
