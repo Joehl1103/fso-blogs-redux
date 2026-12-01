@@ -22,19 +22,24 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
 
     function Logout(){
         return (
-            <AlertDialogTemplate button={<ExitIcon/>}>
-                <Flex gap="3" justify="center">
-                    <AlertDialog.Description>
-                        "Are you sure that you want to logout?"
-                    </AlertDialog.Description>
-                    <AlertDialog.Cancel color="gray">
-                        <Cross2IconButton size="1"/>
-                    </AlertDialog.Cancel>
-                    <AlertDialog.Action size="1" color="red">
-                        <CheckIconButton onClick={handleLogout}/>
-                    </AlertDialog.Action>
-                </Flex>
-            </AlertDialogTemplate>
+            <AlertDialog.Root>
+                <AlertDialog.Trigger>
+                    <IconButton data-testid="logout-button" size="1" ><ExitIcon/></IconButton>
+                </AlertDialog.Trigger>
+                <AlertDialog.Content>
+                    <Flex gap="3" justify="center" data-testid="logout-screen">
+                        <AlertDialog.Description>
+                            "Are you sure that you want to logout?"
+                        </AlertDialog.Description>
+                        <AlertDialog.Cancel color="gray">
+                            <Cross2IconButton/>
+                        </AlertDialog.Cancel>
+                        <AlertDialog.Action size="1" color="red">
+                            <CheckIconButton onClick={handleLogout}/>
+                        </AlertDialog.Action>
+                    </Flex>
+                </AlertDialog.Content>
+            </AlertDialog.Root>
         )
     }
 
@@ -66,7 +71,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
             <Flex direction="column">
                 <Text as="h2">Redux Blog Listing</Text>
                 {mode === NAV_MODE.LOG_IN &&
-                    <Box data-testid="nav" display="contents">
+                    <Box display="contents">
                         <TabNav.Root size="1">
                             {
                                 links.map(link => {

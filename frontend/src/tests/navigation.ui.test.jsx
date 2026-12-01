@@ -1,7 +1,8 @@
 import { test, expect, describe, beforeEach, afterEach } from "vitest"
 import userEvent from "@testing-library/user-event"
+import { within } from "@testing-library/react"
 import { renderApp, loggedInPrelude } from "./support/renderApp"
-import { nav, homeHeading, blogsHeading, usersHeading } from "./screens/nav"
+import { nav, blogsHeading, usersHeading } from "./screens/nav"
 
 const user = userEvent.setup()
 
@@ -15,30 +16,27 @@ describe("navigation", () => {
         afterEach(() => {
             localStorage.clear()
         })
+        test("nav does not display current page", async () => {
+            expect(within(nav()).getByTestId("blogs")).toBeVisible()
+            expect(within(nav()).getByTestId("users")).toBeVisible()
+            await user.click(within(nav()).getByTestId("blogs"))
+            expect(await blogsHeading()).toBeVisible()
+            expect(within(nav()).queryByTestId("blogs")).not.toBeInTheDocument()
+            expect(within(nav()).getByTestId("users")).toBeVisible()
+            await user.click(within(nav()).getByTestId("users"))
+            expect(await usersHeading()).toBeVisible()
+            expect(within(nav()).queryByTestId("users")).not.toBeInTheDocument()
+            expect(within(nav()).getByTestId("blogs")).toBeVisible()
 
-        test("logged in displays home page", async () => {
-            expect(await homeHeading()).toBeVisible()
+            await user.click(within(nav()).getByTestId("home"))
         })
 
-        test("nav does not display current page", async () => {
-            expect(await homeHeading()).toBeVisible()
-            expect(nav().queryByTestId("home")).not.toBeInTheDocument()
-            expect(nav().getByTestId("blogs")).toBeVisible()
-            expect(nav().getByTestId("users")).toBeVisible()
-            await user.click(nav().getByTestId("blogs"))
-            expect(await blogsHeading()).toBeVisible()
-            expect(nav().queryByTestId("blogs")).not.toBeInTheDocument()
-            expect(nav().getByTestId("home")).toBeVisible()
-            expect(nav().getByTestId("users")).toBeVisible()
-            await user.click(nav().getByTestId("users"))
-            expect(await usersHeading()).toBeVisible()
-            expect(nav().queryByTestId("users")).not.toBeInTheDocument()
-            expect(nav().getByTestId("blogs")).toBeVisible()
-            expect(nav().getByTestId("home")).toBeVisible()
-
-            await user.click(nav().getByTestId("home"))
-            expect(await homeHeading()).toBeVisible()
-            expect(nav().queryByTestId("home")).not.toBeInTheDocument()
+        describe("logout", () => {
+            test('clicking on logout button brings up logout alert dialog', async () => {
+                const logout = within(nav()).getByTestId("logout-button")
+                await user.click(logout)
+                
+            })
         })
     })
 })

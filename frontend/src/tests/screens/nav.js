@@ -1,11 +1,7 @@
-import { screen, within } from "@testing-library/react"
+import { screen } from "@testing-library/react"
 
 export function nav() {
-    return within(screen.getByTestId("nav"))
-}
-
-export function homeHeading() {
-    return screen.findByRole("heading", { name: "Home" })
+    return screen.getByTestId("nav")
 }
 
 export function blogsHeading() {

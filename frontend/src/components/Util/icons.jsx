@@ -1,6 +1,7 @@
 import { IconButton } from "@radix-ui/themes"
 import { CheckIcon, TrashIcon, Cross2Icon, ExternalLinkIcon } from "@radix-ui/react-icons"
 import { Flex, Text } from "@radix-ui/themes"
+import { forwardRef } from "react"
 
 function TrashIconButton(props) {
     return (
@@ -10,21 +11,21 @@ function TrashIconButton(props) {
     )
 }
 
-function CheckIconButton(props) {
+const CheckIconButton = forwardRef(function CheckIconButton(props,ref) {
     return (
-        <IconButton {...props}>
+        <IconButton ref={ref} {...props}>
             <CheckIcon />
         </IconButton>
     )
-}
+})
 
-function Cross2IconButton(props){
+const Cross2IconButton = forwardRef(function Cross2IconButton(props,ref) {
     return (
-        <IconButton {...props}>
+        <IconButton ref={ref} {...props}>
             <Cross2Icon />
-    </IconButton>
-    ) 
-}
+        </IconButton>
+    )
+})
 
 function LinkWithIcon({children}){
     return (

@@ -29,7 +29,7 @@ describe("login page", () => {
     })
 
     test("demo credentials includes a test credential toggle with password", async () => {
-        // await openLogin()
+        await openLogin()
         const demo = demoCredentials()
         const dcToggleButton = demo.toggle()
         expect(dcToggleButton).toBeVisible()
@@ -54,7 +54,7 @@ describe("login page", () => {
             )
         )
 
-        // await openLogin()
+        await openLogin()
         await submitLogin(user, "wrong", "wrong")
         const callout = loginError()
         expect(callout).toHaveTextContent("Invalid username and password")
