@@ -98,9 +98,9 @@ const mostBlogs = (blogs) => {
 }
 
 module.exports = {
-  dummy,
-  totalLikes,
-  mostLikes,
-  mostLikesObject,
-  mostBlogs,
-};
+    dummy,
+    totalLikes,
+    mostLikes,
+    mostLikesObject,
+    mostBlogs,
+}
