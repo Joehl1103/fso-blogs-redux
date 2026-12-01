@@ -56,31 +56,38 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
     const links = NAV_LINKS.filter((link) => !inSection(pathname,link.section))
 
     return (
-        <Grid columns="minmax(0,1fr) auto minmax(0,1fr)">
+        <Grid columns="minmax(0,1fr) auto minmax(0,1fr)" align="start">
             <Box>
                 {appearance === "light" 
                     ? <Button size="1" onClick={handleToggle}><MoonIcon/></Button>
                     : <Button size="1" onClick={handleToggle}><SunIcon/></Button>
                 }
             </Box>
-            {mode === NAV_MODE.LOG_IN &&
-                <Box data-testid="nav" display="contents">
-                    <TabNav.Root size="1">
-                        {
-                            links.map(link => {
-                                return (
-                                    <TabNav.Link key={link.to} data-testid={link.testId} asChild>
-                                        <Link to={link.to}>{link.label}</Link>
-                                    </TabNav.Link>
-                                )
-                            })
-                        }
-                    </TabNav.Root>
-                    <Flex gap="2" align="center" justify="end">
-                        <Text size="1">Logged in as <Strong>{loggedinUser.username}</Strong></Text>
-                        <Logout/>
-                    </Flex>
-                </Box>
+            <Flex direction="column">
+                <Text as="h2">Redux Blog Listing</Text>
+                {mode === NAV_MODE.LOG_IN &&
+                    <Box data-testid="nav" display="contents">
+                        <TabNav.Root size="1">
+                            {
+                                links.map(link => {
+                                    return (
+                                        <TabNav.Link key={link.to} data-testid={link.testId} asChild>
+                                            <Link to={link.to}>{link.label}</Link>
+                                        </TabNav.Link>
+                                    )
+                                })
+                            }
+                        </TabNav.Root>
+                        
+                    </Box>
+                }
+                {}
+            </Flex>
+            {mode === NAV_MODE.LOG_IN && 
+                <Flex gap="2" align="center" justify="end">
+                    <Text size="1">Logged in as <Strong>{loggedinUser.username}</Strong></Text>
+                    <Logout/>
+                </Flex>
             }
         </Grid>
     )

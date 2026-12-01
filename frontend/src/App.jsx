@@ -47,7 +47,7 @@ const App = () => {
                 accentColor="bronze"
             >
             <Flex className={styles.page} direction="column" p="0" m="0">
-                <Section className={styles.nav} position="sticky" top="0" height="4em" padding="1em" size="1" py="2" px="2">
+                <Section className={styles.nav} position="sticky" top="0" height="6em" padding="1em" size="1" py="2" px="2">
                     {loggedinUser.token.length === 0 ?
                         (<Nav 
                             mode={NAV_MODE.LOG_OUT} 
