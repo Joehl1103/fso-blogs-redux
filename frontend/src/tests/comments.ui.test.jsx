@@ -4,7 +4,6 @@ import userEvent from "@testing-library/user-event"
 import commentsService from "../services/commentsService.js"
 import axios from "axios"
 import { renderApp, loggedInPrelude } from "./support/renderApp"
-import { formError } from "./screens/blogForm"
 
 const user = userEvent.setup()
 
@@ -77,14 +76,14 @@ describe("comments", () => {
             await user.type(within(form).getByTestId("content"), "new comment")
             await user.click(within(form).getByTestId("createCommentButton"))
             expect(screen.getByTestId("comment-form")).toBeVisible()
-            expect(formError()).toBeVisible()
+            expect(screen.getByTestId("error-notification")).toBeVisible()
         })
 
         test("adding a comment with no content displays error", async () => {
             await user.click(screen.getByTestId("add-comment"))
             await user.click(screen.getByTestId("createCommentButton"))
             expect(screen.getByTestId("comment-form")).toBeVisible()
-            expect(formError()).toHaveTextContent("Please add content to post a comment.")
+            expect(screen.getByTestId("error-notification")).toHaveTextContent("Please add content to post a comment.")
         })
     })
 })
