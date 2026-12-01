@@ -1,21 +1,19 @@
-import { useState } from "react";
-import PasswordInput from "../Util/PasswordInput";
-import { useDispatch } from "react-redux";
-import store from "../../store.js";
-import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
+import { useState } from "react"
 import { setTimeoutForLogout } from "../../utils/helper.js";
-import { useNavigate } from 'react-router'
-import DemoCredentials from "./DemoCredentials"
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { loginAndSetLoggedinUser } from '../../reducers/loggedinUserSlice.js'
+import styles from "./LoginForm.module.css"
+import { Button, Flex, Grid, Text, TextField } from "@radix-ui/themes";
+import PasswordInput from "../Util/PasswordInput.jsx";
 import Notification from "../Util/Notification.jsx";
-import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
-import styles from "./index.module.css"
-import Home from "../Home/index.jsx";
+import DemoCredentials from "./DemoCredentials.jsx";
 
-const LoginForm = () => {
-    const dispatch = /** @type {typeof store.dispatch} */ (useDispatch())
+function LoginForm(){
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
     const [isLoading, setIsLoading] = useState(false)
+    const dispatch = /** @type {typeof store.dispatch} */ (useDispatch())
     const navigate = useNavigate()
     const [errorMessage,setErrorMessage] = useState("")
 
@@ -38,21 +36,12 @@ const LoginForm = () => {
         }
     }
 
-    return (
-        <Flex 
-            direction="column"
-            align="center" 
-            justify="center"
-            width="100%"
-            flexGrow="1"
-            gap="2"
-        >
+ return (
+        <Flex>
+        
+
             {errorMessage.length > 0 ? <Notification errorMessage={errorMessage}/> : null}
-            <Home/>
-            <Box>
-                <Box>Hi there! Welcome to my app! Please log-in:</Box>
-            </Box>
-            <form data-testid="login-form" onSubmit={handleLogin}>
+    <form data-testid="login-form" onSubmit={handleLogin}>
                 <Flex direction="column" align="center" gap="2">
                     <Grid columns="max-content 10rem" gap="2" align="center">
                         <Text as="label" data-testid="username-label">Username:</Text>
@@ -75,10 +64,10 @@ const LoginForm = () => {
                         {isLoading ? 'Loading...' : 'login'}
                     </Button>
                 </Flex>
+                <DemoCredentials/>
             </form>
-            <DemoCredentials/>
-        </Flex>
-    );
-};
+ </Flex>
+ )
+}
 
-export default LoginForm;
+export default LoginForm

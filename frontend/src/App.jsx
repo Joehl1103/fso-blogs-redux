@@ -2,7 +2,6 @@ import { useState,useEffect } from "react";
 import BlogDisplay from "./components/Blogs/index";
 import Blog from './components/Blogs/Blog/index'
 import Home from "./components/Home/index"
-import LoginForm from "./components/Login/index";
 import { useSelector, useDispatch } from 'react-redux'
 import { setLoggedinUserState, logoutAndClearLoggedinUser } from "./reducers/loggedinUserSlice"
 import { Routes, Route, Navigate } from 'react-router-dom'
@@ -63,7 +62,7 @@ const App = () => {
                 <Section className={styles.main} flexGrow="1" mx="2">
                     <Routes>
                         <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
-                        <Route path="/login" element={loggedinUser.token.length === 0 ? <LoginForm/> : <Navigate to="/home"/>}/>
+                        <Route path="/login" element={loggedinUser.token.length === 0 ? <Home/> : <Navigate to="/home"/>}/>
                         <Route path="/home" element={
                             <ProtectedRoute loggedinUser={loggedinUser}>
                                 <Home/>

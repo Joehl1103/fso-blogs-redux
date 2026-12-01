@@ -1,5 +1,5 @@
 import { test, expect, vi, describe, beforeEach } from "vitest"
-import { waitForElementToBeRemoved, within } from "@testing-library/react"
+import { waitForElementToBeRemoved } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import store from "../store"
 import loginService from "../services/loginService.js"
@@ -16,7 +16,7 @@ describe("login page", () => {
         await renderApp("/login", store)
     })
     test("App on login click renders login form and demo credentials", async () => {
-        // await openLogin()
+        await openLogin()
         const form = loginForm()
         expect(form).toBeVisible()
         for (const el of ["username", "password"]){
