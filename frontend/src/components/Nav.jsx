@@ -41,7 +41,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
 
     function LogIn(){
         return (
-            <AlertDialogTemplate button={<IconButton size="1"><EnterIcon/></IconButton>}>
+            <AlertDialogTemplate button={<IconButton data-testid="login-button" size="1"><EnterIcon/></IconButton>}>
                     <LoginForm/>
             </AlertDialogTemplate>
         )
@@ -89,7 +89,7 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                 {}
             </Flex>
             {mode === NAV_MODE.LOG_OUT
-                ? <Flex justify="end">
+                ? <Flex justify="end" >
                     <LogIn/>
                   </Flex>
                 : <Flex gap="2" align="center" justify="end">

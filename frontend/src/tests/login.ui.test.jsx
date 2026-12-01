@@ -21,7 +21,7 @@ describe("login page", () => {
             expect(screen.getByTestId(`${el}-label`)).toBeVisible()
             expect(screen.getByTestId(`${el}-input`)).toBeVisible()
         }
-        expect(within(form).getByTestId("login-button")).toBeVisible()
+        expect(within(form).getByTestId("confirm-button")).toBeVisible()
         expect(screen.getByTestId("demo-credentials")).toBeVisible()
     })
 
@@ -39,25 +39,44 @@ describe("login page", () => {
         expect(within(screen.getByTestId("demo-credentials")).getByTestId("dc-dev-credentials")).toBeVisible()
     })
 
-    test("incorrect login display callout", async () => {
-        vi.spyOn(loginService, "login").mockRejectedValue(
+    describe("incorrect login display callout", () => {
+        test("invalid username / pw combo displays invalid username / pw", async () => {
+                vi.spyOn(loginService, "login").mockRejectedValue(
+                    new axios.AxiosError(
+                        "Request failed with status code 400",
+                        "ERR_BAD_REQUEST",
+                        undefined,
+                        undefined,
+                        { status: 400, data: { error: "Please provide login credentials." }},
+                    )
+                )
+
+                await user.click(within(screen.getByTestId("nav")).getByTestId("login-button"))
+                await user.click(screen.getByTestId("confirm-button"))
+                const callout = screen.getByTestId("error-notification")
+                expect(callout).toHaveTextContent("Please provide login credentials.")
+                await waitForElementToBeRemoved(callout, { timeout: 5000 })
+                expect(screen.queryByTestId("error-notification")).not.toBeInTheDocument()
+
+        }, 10000)
+
+        test("invalid username / pw combo displays invalid username / pw", async () => {
+            vi.spyOn(loginService, "login").mockRejectedValue(
                 new axios.AxiosError(
                     "Request failed with status code 404",
                     "ERR_BAD_REQUEST",
                     undefined,
                     undefined,
                     { status: 404, data: { error: "invalid username and password" }},
+                )
             )
-        )
 
-        await user.click(within(screen.getByTestId("nav")).getByTestId("login-button"))
-        await user.type(screen.getByTestId("username-input"), "wrong")
-        await user.type(screen.getByTestId("password-input"), "wrong")
-        await user.click(screen.getByTestId("login-button"))
-        const callout = screen.getByTestId("error-notification")
-        expect(callout).toHaveTextContent("Invalid username and password")
-        await waitForElementToBeRemoved(callout, { timeout: 5000 })
-        expect(screen.queryByTestId("error-notification")).not.toBeInTheDocument()
-
-    }, 10000)
+            await user.click(within(screen.getByTestId("nav")).getByTestId("login-button"))
+            await user.type(screen.getByTestId("username-input"), "wrong")
+            await user.type(screen.getByTestId("password-input"), "wrong")
+            await user.click(screen.getByTestId("confirm-button"))
+            const callout = screen.getByTestId("error-notification")
+            expect(callout).toHaveTextContent("Invalid username and password")
+            })
+        })
 })
