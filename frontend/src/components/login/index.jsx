@@ -9,6 +9,7 @@ import DemoCredentials from "./DemoCredentials"
 import Notification from "../Util/Notification.jsx";
 import { Box, Button, Text, TextField, Flex, Grid } from "@radix-ui/themes"
 import styles from "./index.module.css"
+import Home from "../Home/index.jsx";
 
 const LoginForm = () => {
     const dispatch = /** @type {typeof store.dispatch} */ (useDispatch())
@@ -47,6 +48,7 @@ const LoginForm = () => {
             gap="2"
         >
             {errorMessage.length > 0 ? <Notification errorMessage={errorMessage}/> : null}
+            <Home/>
             <Box>
                 <Box>Hi there! Welcome to my app! Please log-in:</Box>
             </Box>
