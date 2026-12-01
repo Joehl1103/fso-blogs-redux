@@ -7,7 +7,6 @@ import { MemoryRouter } from "react-router"
 import { renderApp, loggedInPrelude } from './support/renderApp';
 import commentService from "../services/commentsService"
 import blogsService from '../services/blogsService';
-import { backButton, blogsHeading } from './screens/blogPage';
 
 const user = userEvent.setup();
 
@@ -61,8 +60,8 @@ describe("testing successful blog display", () => {
     });
 
     test("clicking on back icon navigates back to blogs", async () => {
-            await user.click(backButton())
-            expect(blogsHeading()).toBeVisible()
+            await user.click(screen.getByTestId("back-button"))
+            expect(screen.getByRole("heading", { name: "Blogs" })).toBeVisible()
         })
 });
 

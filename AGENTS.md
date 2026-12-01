@@ -99,7 +99,7 @@ Run commands from `frontend/`. Tailwind is not installed. Do not add it.
 | `frontend/src/components/Routes/` | `RootRedirect`, `ProtectedRoute` |
 | `frontend/src/components/Util/` | `PasswordInput`, `Notification`, `Togglable`, shared icon buttons |
 | `frontend/src/services/` | Axios calls for login, blogs, users, and comments |
-| `frontend/src/tests/` | Vitest. Harness in `support/`, queries in `screens/` |
+| `frontend/src/tests/` | Vitest. Shared harness in `support/`. Queries stay in the test file. |
 
 There is no notification reducer. Login and form errors are component state.
 The session is `localStorage` key `loggedinUser`. The token slice starts
@@ -209,6 +209,8 @@ and demo credentials can both match it. Scope the query with `within`.
 `BlogForm` needs `setOpen` and `setError`. A create that should update the
 list spies `blogsService.createBlog` and resolves a blog object. The
 `addBlog` thunk passes that object to the reducer.
+
+Keep each test's queries in that file. Do not add a function whose only job is to return one `screen` or `within` query, and do not put those wrappers in another file. Extract a function in the same test file only when the same multi-step sequence is used more than once.
 
 `frontend/testSetup.js` installs a constructable `ResizeObserver`. Radix
 `ScrollArea` calls `new ResizeObserver`. An arrow-function stub throws.

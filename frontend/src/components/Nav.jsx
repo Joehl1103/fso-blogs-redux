@@ -6,6 +6,7 @@ import { SunIcon, MoonIcon, ExitIcon, Cross2Icon, EnterIcon } from "@radix-ui/re
 import { CheckIconButton, Cross2IconButton } from "./Util/icons"
 import AlertDialogTemplate from './Util/AlertDialogTemplate'
 import { NAV_MODE } from '../App'
+import LoginForm from './Login/LoginForm'
 
 const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
     const dispatch = useDispatch()
@@ -22,29 +23,28 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
 
     function Logout(){
         return (
-            <AlertDialog.Root>
-                <AlertDialog.Trigger>
-                    <IconButton data-testid="logout-button" size="1" ><ExitIcon/></IconButton>
-                </AlertDialog.Trigger>
-                <AlertDialog.Content>
-                    <Flex gap="3" justify="center" data-testid="logout-screen">
-                        <AlertDialog.Description>
-                            "Are you sure that you want to logout?"
-                        </AlertDialog.Description>
-                        <AlertDialog.Cancel size="1" color="gray">
-                            <Cross2IconButton/>
-                        </AlertDialog.Cancel>
-                        <AlertDialog.Action size="1" color="red">
-                            <CheckIconButton onClick={handleLogout}/>
-                        </AlertDialog.Action>
-                    </Flex>
-                </AlertDialog.Content>
-            </AlertDialog.Root>
+            <AlertDialogTemplate button={<IconButton data-testid="logout-button" size="1" ><ExitIcon/></IconButton>}>
+                <Flex gap="3" justify="center" data-testid="logout-screen">
+                    <AlertDialog.Description>
+                        "Are you sure that you want to logout?"
+                    </AlertDialog.Description>
+                    <AlertDialog.Cancel size="1" color="gray">
+                        <Cross2IconButton/>
+                    </AlertDialog.Cancel>
+                    <AlertDialog.Action size="1" color="red">
+                        <CheckIconButton onClick={handleLogout}/>
+                    </AlertDialog.Action>
+                </Flex>
+        </AlertDialogTemplate>
         )
     }
 
     function LogIn(){
-
+        return (
+            <AlertDialogTemplate button={<IconButton data-testid="login-button" size="1"><EnterIcon/></IconButton>}>
+                    <LoginForm/>
+            </AlertDialogTemplate>
+        )
     }
 
     const NAV_LINKS = [
@@ -68,8 +68,8 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                     : <Button size="1" onClick={handleToggle}><SunIcon/></Button>
                 }
             </Box>
-            <Flex direction="column">
-                <Text as="h2">Redux Blog Listing</Text>
+            <Flex direction="column" align="center">
+                <Text as="h2" align="center">Redux Blog Listing</Text>
                 {mode === NAV_MODE.LOG_IN &&
                     <Box display="contents">
                         <TabNav.Root size="1">
@@ -89,8 +89,8 @@ const Nav = ({ mode, loggedinUser, appearance, setAppearance }) => {
                 {}
             </Flex>
             {mode === NAV_MODE.LOG_OUT
-                ? <Flex justify="end">
-                    <IconButton size="1"><EnterIcon/></IconButton>
+                ? <Flex justify="end" >
+                    <LogIn/>
                   </Flex>
                 : <Flex gap="2" align="center" justify="end">
                     <Text size="1">Logged in as <Strong>{loggedinUser.username}</Strong></Text>
