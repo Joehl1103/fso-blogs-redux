@@ -23,9 +23,16 @@ export const NAV_MODE = {
 }
 
 const App = () => {
-    const [appearance,setAppearance] = useState("light")
+    const [appearance,setAppearance] = useState(() => {
+        const stored = window.localStorage.getItem("appearance")
+        return stored === "dark" ? "dark" : "light"
+    })
     const loggedinUser = useSelector(state => state.loggedinUser)
     const dispatch = useDispatch()
+
+    useEffect(() => {
+        window.localStorage.setItem("appearance", appearance)
+    }, [appearance])
 
     useEffect(() => {
         const loggedInUser = window.localStorage.getItem("loggedinUser")
@@ -59,7 +66,7 @@ const App = () => {
                             setAppearance={setAppearance}/>)
                     }
                 </Section>
-                <Section className={styles.main} flexGrow="1" mx="2">
+                <Section className={styles.main} flexGrow="1" mx="5" mb="2" pt="6">
                     <Routes>
                         <Route path="/" element={<RootRedirect loggedinUser={loggedinUser}/>}/>
                         <Route path="/login" element={loggedinUser.token.length === 0 ? <Home/> : <Navigate to="/home"/>}/>
