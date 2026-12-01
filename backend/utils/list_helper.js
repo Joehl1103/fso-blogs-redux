@@ -111,6 +111,4 @@ module.exports = {
   mostLikes,
   mostLikesObject,
   mostBlogs,
-  createAndSaveNewUser,
-  generateToken,
 };
